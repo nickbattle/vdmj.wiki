@@ -1,1 +1,1 @@
-###Welcome to the vdmj wiki!
+###Welcome to the VDMJ wiki!
