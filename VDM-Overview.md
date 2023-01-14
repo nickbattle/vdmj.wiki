@@ -84,5 +84,5 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 _Interesting. OK, so I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
 
-**That's a different [conversation](VDMJ-Overview).
+**That's a different [conversation](VDMJ-Overview).**
 
