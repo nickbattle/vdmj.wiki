@@ -52,3 +52,36 @@ _That sounds too good to be true!_
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
+**Well, for example, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests and so on, agreed?**
+
+_Okay, yes._
+
+**And typically, moving from state to state should produce changes that can be described. So if you remove a database record, it should no longer be present; or if you add something to a basket, the basket will be contain the item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
+
+_Yes, I suppose so._
+
+**And you may also be able to find things that are always true in the system, "constraints". Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can ever drive the system into a state where these things are not true, there is a problem.**
+
+_Like raising the undercarriage when you're parked on the runway._
+
+**Serious mistake, yes.**
+
+_So these things are encoded somehow in the specification?_
+
+**Yes.**
+
+_And somehow we can show that the actions of the system will never violate these rules?_
+
+**Yes, in principle at least. So we can run ad-hoc simulations of specific scenarios, or we can generate thousands of scenarios, or we can use a proof assistant to show that every conceivable scenario will meet the constraints in the specification.**
+
+_In principle?_
+
+**Yes, the more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do.**
+
+_I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
+
+**Oh yes, unless you generate code from the formal model, though that only works for very low level parts of a system.**
+
+_Interesting. OK, so I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
+
+
