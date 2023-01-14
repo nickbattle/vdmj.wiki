@@ -36,7 +36,7 @@ _Yeah, okay, so it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps?_
 
-**Well, by writing down how you intend it to work, that forces you to think carefully about what you really mean. Then the tools will help you to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
+**Well, by writing down how you intend it to work, that forces you to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
 
 _Before it's written?_
 
@@ -48,6 +48,7 @@ _Doesn't that just slow everything down? Time is money._
 
 _That sounds too good to be true!_
 
-**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that is there to help.**
+**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that can help, especially if the cost of faults in your system are large.**
 
+_Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
