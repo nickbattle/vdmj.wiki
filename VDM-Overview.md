@@ -1,12 +1,12 @@
 _OK, so what is this thing all about?_
 
-**VDMJ you mean?**
+**VDM you mean?**
 
 _That's why we're here, yeah._
 
-**Right. Well, do you know what VDM is - the _Vienna Development Method_?**
+**Right. Well, do you know what VDM stands for - the _Vienna Development Method_?**
 
-_Something about Austria? LOL, okay I have some idea, it's something to do with formal development?_
+_Something to do with Austria? LOL, okay I have some idea, it's something to do with formal development?_
 
 **That's right. It was originally developed at the IBM Laboratories in Vienna in the 1970s. It's a way to formally specify computer systems.**
 
@@ -32,7 +32,7 @@ _And then do what with it? I mean, why would I bother?_
 
 _Yeah, okay, so it must be condensed somehow, or not cover everything?_
 
-**Yes. We call it an abstract model: it describes some aspects of your system, but not every little detail.**
+**Yes. We call it an abstract model: it describes the important aspects of your system, but not every little detail.**
 
 _Still not seeing why that helps?_
 
@@ -42,9 +42,9 @@ _Before it's written?_
 
 **Yes, ideally. Sometimes you might write models in parallel with the development, or to help unpick something that has been developed. But ideally you want to produce the model first.**
 
-_Doesn't that just slow everything down? Time is money._
+_Doesn't that just slow everything down? Time is money, after all._
 
-**It's time well spent. If you stumble into a development without understanding something fundamental about what you need to do, there is a good chance that you will have to throw away a lot of code. The later that happens, the more expensive it is. Formal modelling gives you confidence that you are building something that does what you want, without nasty surprises.**
+**It's time well spent. If you stumble into a development without understanding something fundamental about what you need to do, there is a good chance that you will have to throw away a lot of code. The later that happens in a project, the more expensive it is. Formal modelling gives you confidence that you are building something that does what you want, without any nasty surprises.**
 
 _That sounds too good to be true!_
 
@@ -56,11 +56,11 @@ _Hmm. Okay, so give me an example of what I could do with VDM and how that helps
 
 _Okay, yes._
 
-**And typically, moving from state to state should produce changes that can be described. So if you remove a database record, it should no longer be present; or if you add something to a basket, the basket will be contain the item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
+**And typically, moving from state to state should produce changes that can be described. So if you remove an account record, it should no longer be present in the database; or if you add something to a basket, the basket will contain the item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
 
 _Yes, I suppose so._
 
-**And you may also be able to find things that are always true in the system, "constraints". Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can ever drive the system into a state where these things are not true, there is a problem.**
+**And you may also be able to find things that are always true in the system. Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can ever push the system into a state where these things are not true, there is a serious problem.**
 
 _Like raising the undercarriage when you're parked on the runway._
 
@@ -76,13 +76,13 @@ _And somehow we can show that the actions of the system will never violate these
 
 _In principle?_
 
-**Yes, the more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do.**
+**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, and they are often vague.**
 
 _I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
 
 **Oh yes, unless you generate code from the formal model, though that only works for very low level parts of a system.**
 
-_Interesting. OK, so I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
+_Interesting. OK, I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
 
-**That's a different [conversation](VDMJ-Overview).**
+**Right! That's a different [conversation](VDMJ-Overview).**
 
