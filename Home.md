@@ -56,8 +56,8 @@ _Promise._
 
 **Right, so where do you want to start?**
 
-_How about we start with something simple, like you explaining the whole idea of what VDMJ is about?_
+_How about we start with something simple, like you explaining the whole idea of what VDM is about?_
 
 **And you'll write that up?**
 
-_Yes. In fact I'll put it [here](VDMJ-Overview)_
+_Yes. In fact I'll put it [here](VDM-Overview)_
