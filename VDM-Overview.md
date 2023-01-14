@@ -48,7 +48,11 @@ _Doesn't that just slow everything down? Time is money, after all._
 
 _That sounds too good to be true!_
 
-**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that can help, especially if the cost of faults in your system are large.**
+**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that can help, especially if the cost of faults in your system are large. It also means you can show your system to the people who will ultimately use it early.**
+
+_But we haven't written it yet?_
+
+**Yes, exactly. So rather than wasting lots of time writing something the ultimate user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
@@ -56,15 +60,15 @@ _Hmm. Okay, so give me an example of what I could do with VDM and how that helps
 
 _Okay, yes._
 
-**And typically, moving from state to state should produce changes that can be described. So if you remove an account record, it should no longer be present in the database; or if you add something to a basket, the basket will contain the item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
+**And typically, moving from state to state should produce changes that can be described. So if you remove an account record, it should no longer be present in the database; or if you add something to a basket, the basket will contain the new item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
 
 _Yes, I suppose so._
 
-**And you may also be able to find things that are always true in the system. Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can ever push the system into a state where these things are not true, there is a serious problem.**
+**And you may also be able to find things that are always true in the system. Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can find a way to push the system into a state where these things are not true, there is a serious problem.**
 
 _Like raising the undercarriage when you're parked on the runway._
 
-**Serious mistake, yes.**
+**Serious problem, yes.**
 
 _So these things are encoded somehow in the specification?_
 
