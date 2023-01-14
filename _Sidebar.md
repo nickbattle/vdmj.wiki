@@ -1,3 +1,4 @@
 ## Conversations
 - [TL;DR](Home)
-- [VDMJ Overview](VDMJ_Overview)
+- [VDM Overview](VDM-Overview)
+- [VDMJ Overview](VDMJ-Overview)
