@@ -60,4 +60,4 @@ _How about we start with something simple, like you explaining the whole idea of
 
 **And you'll write that up?**
 
-_Yes. In fact I'll put it [here](VDMJ_Overview)_
+_Yes. In fact I'll put it [here](VDMJ Overview)_
