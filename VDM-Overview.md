@@ -32,7 +32,7 @@ _And then do what with it? I mean, why would I bother?_
 
 _Yeah, okay, so it must be condensed somehow, or not cover everything?_
 
-**Yes. We call it an abstract model: it describes some aspect of your system, but not every little detail.**
+**Yes. We call it an abstract model: it describes some aspects of your system, but not every little detail.**
 
 _Still not seeing why that helps?_
 
@@ -84,4 +84,5 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 _Interesting. OK, so I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
 
+**That's a different [conversation](VDMJ-Overview).
 
