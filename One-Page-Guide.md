@@ -1,0 +1,9 @@
+_I can probably guess what the VDMJ one page guide is for._
+
+**Yes, it was an idea to produce a single page that allowed people to start the VDMJ command line.**
+
+_Though looking at it, there's not much there. Does it really help?_
+
+**Probably not much, to be honest. But it doesn't waste people's time much either.**
+
+_Fair enough._
