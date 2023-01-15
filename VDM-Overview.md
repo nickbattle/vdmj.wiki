@@ -20,15 +20,15 @@ _Ah, right. So I could learn about formal specifications with VDM and then move 
 
 _Formalisms?_
 
-**Ways of developing formal specifications and analysing them, so usually a language plus the tools and methods to use it.**
+**Ways of developing formal specifications and analysing them, so that usually means a language plus the tools and methods to use it.**
 
 _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
 **I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. There are others.**
 
-_Okay, so if I understand this, I can use VDM to write a specification of a system in a special language?_
+_So if I understand this, I can use VDM to write a specification of a system in a special language?_
 
-**Yes. You can choose one of three dialects of VDM to use.**
+**Yes. You can choose one of three dialects of VDM.**
 
 _Dialects?_
 
@@ -42,21 +42,21 @@ _Okay, so it must be condensed somehow, or not cover everything?_
 
 **Yes. We call it an abstract model: it describes the important aspects of your system, but not every little detail.**
 
-_Still not seeing why that helps?_
+_Still not seeing why that helps though?_
 
-**Well, by writing down how you intend it to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
+**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
 
 _Before it's written?_
 
 **Yes, ideally. Sometimes you might write models in parallel with the development, or to help unpick something that has been developed. But ideally you want to produce the model first.**
 
-_Doesn't that just slow everything down? Time is money, after all._
+_Doesn't that just slow the project down? Time is money, after all._
 
 **It's time well spent. If you stumble into a development without understanding something fundamental about what you need to do, there is a good chance that you will have to throw away a lot of code. The later that happens in a project, the more expensive it is. Formal modelling gives you confidence that you are building something that does what you want, without any nasty surprises.**
 
 _That sounds too good to be true!_
 
-**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that can help, especially if the cost of faults in your system are large. It also means you can show your system to the people who will ultimately use it early.**
+**You can still get things wrong, or spend too much time modelling. It's not foolproof. But it's a technique that can help, especially if the cost of faults in your system is large. It also means you can show your system to the people who will ultimately use it early.**
 
 _But we haven't written it yet?_
 
@@ -76,7 +76,7 @@ _Yes, I suppose so._
 
 _Like raising the undercarriage when you're parked on the runway._
 
-**Serious problem, yes.**
+**That's a serious problem, yes.**
 
 _So these things are encoded somehow in the specification?_
 
@@ -92,7 +92,7 @@ _In principle?_
 
 _I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
 
-**Oh yes, unless you generate code from the formal model, though that only works for very low level parts of a system.**
+**Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system.**
 
 _Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
