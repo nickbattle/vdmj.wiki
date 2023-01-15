@@ -2,9 +2,13 @@ _So VDMJ is a tool for working with [VDM](VDM-Overview) specifications?_
 
 **Yes, that's right.**
 
-_And I think I read somewhere that it's just a command line tool?_
+_Why 'J'?_
 
-**It has a command line interface built-in, yes. But you can also use it via an IDE, like Eclipse or VSCode.**
+**It just indicates that the tool is written in Java.**
+
+_And I think I read somewhere that it's a command line tool?_
+
+**It has a command line interface built-in, yes. But you can also use it via an IDE, like [Eclipse](https://www.overturetool.org/) or [VSCode](https://marketplace.visualstudio.com/items?itemName=overturetool.vdm-vscode).**
 
 _OK, sounds good. So what can it do?_
 
@@ -16,11 +20,11 @@ _Hold on, I haven't written anything yet. Doesn't it let me do that?_
 
 _Okay, that's pretty basic though? A syntax check, I mean?_
 
-**Yes, sure. But it's a good start! After that, it will typecheck the specification.**
+**Yes, sure. But it's a good start. After that, it will typecheck the specification.**
 
 _Typecheck?_
 
-**Yes. A VDM specification is a set of functions that act on data of particular types. You can only do certain things with values of certain types.**
+**Yes. A VDM specification is a group of functions that act on data of particular types. You can only do certain things with values of certain types.**
 
 _You mean types like numbers and strings?_
 
