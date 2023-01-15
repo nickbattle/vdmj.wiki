@@ -1,6 +1,6 @@
 _I can probably guess what the VDMJ [One Page Guide](/vdmj/documentation/OnePageGuide.pdf "One Page Guide") is for._
 
-**Yes, it was an idea to produce a single page that allowed people to start the VDMJ command line.**
+**Yes, it was an idea to produce a single page that allowed people to get going quickly with the VDMJ command line.**
 
 _Though looking at it, there's not much there. Does it really help?_
 
