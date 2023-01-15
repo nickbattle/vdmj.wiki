@@ -20,7 +20,7 @@ _Okay, that's pretty basic though? A syntax check, I mean?_
 
 _Typecheck?_
 
-**Yes. A VDM specification is a set of functions that act on data of a given type. You can only do certain things with values of certain types. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
+**Yes. A VDM specification is a set of functions that act on data of particular types. You can only do certain things with values of certain types. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
 
 _That sounds like the checking that a normal compiler does._
 
