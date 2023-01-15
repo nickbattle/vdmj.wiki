@@ -12,13 +12,17 @@ _Something to do with Austria? LOL, okay I have some idea, it's something to do 
 
 _Sounds ancient._
 
-**I suppose so, yes. But the theory that underpins it is still sound. And it's quite easy to learn and use.**
+**I suppose so, yes. But remember the 'C' language came out around then too. Besides, the theory that underpins VDM is still sound. And it's quite easy to learn and use.**
 
-_Ah, right, so I could learn about formal specification quickly with VDM and then move on to something else?_
+_Ah, right. So I could learn about formal specifications with VDM and then move on to something else?_
 
-**Exactly.**
+**Exactly. Most of the principles you'll use with VDM apply to other formalisms.**
 
-_So lots of places teach VDM for that reason?_
+_Formalisms?_
+
+**Ways of developing formal specifications and analysing them, so usually a language plus tools and methods to use it.**
+
+_Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
 **I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. There are others.**
 
@@ -30,13 +34,13 @@ _And then do what with it? I mean, why would I bother?_
 
 **So the first thing to understand is that your specification will be a lot smaller than the final system that you write your programs in.**
 
-_Yeah, okay, so it must be condensed somehow, or not cover everything?_
+_Okay, so it must be condensed somehow, or not cover everything?_
 
 **Yes. We call it an abstract model: it describes the important aspects of your system, but not every little detail.**
 
 _Still not seeing why that helps?_
 
-**Well, by writing down how you intend it to work, that forces you to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
+**Well, by writing down how you intend it to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
 
 _Before it's written?_
 
@@ -52,7 +56,7 @@ _That sounds too good to be true!_
 
 _But we haven't written it yet?_
 
-**Yes, exactly. So rather than wasting lots of time writing something the ultimate user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
+**Yes, exactly. So rather than wasting lots of time writing something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
@@ -80,7 +84,7 @@ _And somehow we can show that the actions of the system will never violate these
 
 _In principle?_
 
-**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, and they are often vague.**
+**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, and they are often vague or ambiguous.**
 
 _I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
 
