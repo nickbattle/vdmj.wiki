@@ -28,11 +28,15 @@ _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
 _Okay, so if I understand this, I can use VDM to write a specification of a system in a special language?_
 
-**Yes.**
+**Yes. You can choose one of three dialects of VDM to use.**
 
-_And then do what with it? I mean, why would I bother?_
+_Dialects?_
 
-**So the first thing to understand is that your specification will be a lot smaller than the final system that you write your programs in.**
+**Different forms of the same language. The original dialect is called VDM-SL; there is an object-oriented extension to it called VDM++; and there is a real time extension of that, called VDM-RT.**
+
+_Okay, so I write a specification in one of these dialects. But then what do I do with it? I mean, why would I bother?_
+
+**So the first thing to understand is that your specification will be a LOT smaller than the final system that you write your programs in.**
 
 _Okay, so it must be condensed somehow, or not cover everything?_
 
@@ -60,7 +64,7 @@ _But we haven't written it yet?_
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
-**Well, for example, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests and so on, agreed?**
+**Well, for example, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests and so on. Agreed?**
 
 _Okay, yes._
 
@@ -78,7 +82,7 @@ _So these things are encoded somehow in the specification?_
 
 **Yes.**
 
-_And somehow we can show that the actions of the system will never violate these rules?_
+_And somehow we can show that the actions of the system will never break these rules?_
 
 **Yes, in principle at least. So we can run ad-hoc simulations of specific scenarios, or we can generate thousands of scenarios, or we can use a proof assistant to show that every conceivable scenario will meet the constraints in the specification.**
 
