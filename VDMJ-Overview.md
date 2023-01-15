@@ -28,7 +28,7 @@ _Typecheck?_
 
 _You mean types like numbers and strings?_
 
-**Right. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
+**Right. So, for example, you can add numbers together but you can't add strings or sets in the same way; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
 
 _That sounds like the checking that a normal compiler does._
 
@@ -54,7 +54,7 @@ _That sounds really slow?_
 
 **It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, the VDM model simulations are really slow. But that doesn't matter: we only want to know that the logic is valid.**
 
-_Hmm. So if all of the simulations and tests pass, you know that the specification of the system is valid, in a sense?_
+_Hmm. So if all of the simulations and tests pass, you know that the specification of the system is valid, in some sense?_
 
 **Yes. It means that if you implement what was specified, and the inputs meet all of the preconditions you defined, the system will behave in a way that meets all of the postconditions you defined, without violating any of the constraints. That's a very strong position to be in, when you start implementing something.**
 
