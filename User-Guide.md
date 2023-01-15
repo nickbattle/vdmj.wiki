@@ -50,5 +50,92 @@ _So, without listing them all, what sorts of other things can you do in the inte
 
 **You can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions and save that as a document; you can reload the specification; or you can quit.**
 
+_Wow! That's a lot. You did that from memory?_
+
+**No, I read the User Guide :-P**
+
+_Okay, fair enough. So does the Guide cover anything else?_
+
+**Yeah, after the section about the interpreter, it describes how to use the debugger.**
+
+_Right. So you mentioned this before. You can debug a specification, a bit like a normal program?**
+
+**Yes, though remember a VDM evaluation is more complicated than running a simple program: lots of things are being checked for you along the way.**
+
+_These are the pre/postconditions and other things, right?_
+
+**That's right. We usually talk about "model constraints". These are being checked all the time as the functions are evaluated.**
+
+_But I can still stop at a breakpoint in the usual way?_
+
+**Roughly, yes. But when you step forward you may see unusual things happening. So if you try to call a function with a precondition, it will jump there first, then enter the function; if you try to create a value of a type with an invariant, its value will be checked; if you have state invariants, then changing state values will jump to those checks, and so on.**
+
+_It sounds very confusing!_
+
+**At first, perhaps. But it is a fundamental part of what the specification is doing for you... checking that everything is consistent. Wait till you try to debug a specification with multiple threads!**
+
+_You can define threads in VDM?_
+
+**In the VDM++ and VDM-RT dialects, yes.**
+
+_So that raises a lot of questions... but let's stick to the User Guide for now. What comes after the debugging section?_
+
+**It briefly describes "sessions", which the intuitive idea that the state of a specification evolves as you call successive functions, rather than perhaps always starting from scratch. It's only mentioned because it gets more subtle if you have threads running.**
+
+_Yeah, I bet. But let's stick to the Guide. Is there any more?_
+
+**It quickly describes how to interrupt evaluations that seem to be looping. That's obviously useful, if things seem to be stuck.**
+
+_Okay._
+
+**Then it describes the three standard libraries that you can use.**
+
+_Right, hold on. How can a specification use a library? It specifies my own system, not a "standard" one, surely?_
+
+**I'm glad you find it slightly odd. But for example, quite a lot of specifications find that they want to do mathematical operations that are not built into the language. You can do the obvious arithmetic operations on numbers, but you cannot calculate a square root, for example. So there is a `MATH` library with a function called `sqrt`.**
+
+_Ah! Okay, I get it, that makes more sense._
+
+**Right. Then there is a section on JUnit testing.**
+
+_But... you've lost me. JUnit is for Java code testing, it's got nothing to do with VDM?_
+
+**True. But there is a feature of VDMJ that allows you to evaluate VDM functions from within a JUnit test. So, for example, you could write JUnit tests within a Maven framework and have those automatically executed to test your VDM model as part of the construction of your system.**
+
+_So hold on... the real system is written in Java. The specification is written in VDM. And I can run tests of both of them from the same Maven POMs?_
+
+**Yes, using the feature described in the User Guide, though I admit this would be a more sophisticated user. The really interesting idea is to try to compare the results of the VDM tests with the equivalent tests in the real system.**
+
+_But they're different things?_
+
+**Well, yes and no. The specification describes the system; the system implements the specification. So it ought to be possible to compare the behaviour of the model with the real system automatically. Of course, you would have to interpret the abstract results of the VDM to compare them with the real results.**
+
+_But doesn't that mean that the continuous integration build would keep failing, if the system didn't..._
+
+**Yeah, you've got it. It means you couldn't check in code that doesn't match the formal specification. Cool huh?**
+
+_That's... interesting! But again, let's stick to the User Guide for now. Is there more?_
+
+**Yup. Combinatorial Testing is described.**
+
+_So what's that?_
+
+**Read the Guide! But seriously, you can add "traces" to a specification, which allows you to generate thousands or millions of tests. The section describes how to write and execute tests. But it's really just an overview. There is a much more detailed Combinatorial Testing Guide available.**
+
+_Okay, my head is spinning a bit now. Is there anything else in the Guide?_
+
+**There's a section that introduces annotations, but there is a more detailed Annotation Guide that covers those.**
+
+_So quickly, what's an annotation?_
+
+**They're a way to inject functionality into a specification without changing what the specification means. So for example you can use an `@Warning` annotation to suppress particular warnings, if you are sure they are harmless.**
+
+_Okay, is there anything else?_
+
+**The final section covers internationalization. There are command line options to allow specifications to be written in different encodings, so the tool can be used by Japanese users, say.**
+
+_And that all?_
+
+**A couple of appendixes, but yes, that's all.**
 
 
