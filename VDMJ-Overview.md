@@ -20,7 +20,11 @@ _Okay, that's pretty basic though? A syntax check, I mean?_
 
 _Typecheck?_
 
-**Yes. A VDM specification is a set of functions that act on data of particular types. You can only do certain things with values of certain types. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
+**Yes. A VDM specification is a set of functions that act on data of particular types. You can only do certain things with values of certain types.**
+
+_You mean types like numbers and strings?_
+
+** Right. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
 
 _That sounds like the checking that a normal compiler does._
 
@@ -30,9 +34,9 @@ _And then?_
 
 **After a successful typecheck, the tool can run simulations or generate tests to be executed by an interpreter.**
 
-_So that's just like a normal language interpreter running a program?_
+_So that's like a normal language interpreter running a program?_
 
-**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and the tool allows you to look at the state of the evaluation and its variables, to find out why you violated a rule.**
+**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at the state of the evaluation and its variables, to find out why you violated a rule.**
 
 _Which sounds like a debugger?_
 
@@ -44,9 +48,13 @@ _It's something that will become a program?_
 
 _That sounds really slow?_
 
-**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, the VDM model simulations are really slow.**
+**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, the VDM model simulations are really slow. But that doesn't matter: we only want to know that the logic is valid.**
 
-_Is there anything else VDMJ can do?_
+_Hmm. So if all of the simulations and tests pass, you know that the specification of the system is valid, in a sense?_
+
+**Yes. It means that if you implement what was specified, and the inputs meet all of the preconditions you defined, the system will behave in a way that meets all of the postconditions you defined, without violating any of the constraints. That's a very strong position to be in, when you start implementing something.**
+
+_Yeah, I can see that! So, is there anything else VDMJ can do?_
 
 **Lots of things, yes. But we're really creeping into what is covered in the [User Guide](User-Guide) now.**
 
