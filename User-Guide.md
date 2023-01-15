@@ -12,23 +12,23 @@ _I imagine IDEs are much easier to use! So who would ever want to use the comman
 
 _OK, I see. So obviously I could read the User Guide for the details, but roughly what does the document tell me?_
 
-**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on.**
+**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by not passing any.**
 
 _And presumably I pass the names of the specification files that I want to use too?_
 
-**Normally, yes. Though if you don't have any sources, you can still start an interpreter and evaluate expressions, which is perhaps useful when you first start using VDM.**
+**Normally, yes. Though if you don't have any sources, you can still start an interpreter and evaluate expressions, which is useful when you first start writing VDM.**
 
-_Okay. And the VDM sources are just plain text files?_
+_Okay. And VDM specification files are just plain text?_
 
 **That's the default, yes. Though VDMJ can also extract VDM source from other formats, like LaTeX papers or Word documents.**
 
 _That sounds strange. Why would anyone do that?_
 
-**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. So you could print the document to read as normal, but you could also pass the same document to VDMJ and run simulations.**
+**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could print the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix.**
 
 _Oh yes, nice. And this is described in the User Guide?_
 
-**Briefly, yes. Seven formats are supported, but the tool can be extended to add more, easily.**
+**Briefly, yes. Seven formats are supported, but the tool can be extended to add more, easily. There's another document about that.**
 
 _Okay, we can look at that later. But back to the User Guide. What else does it cover?_
 
@@ -48,7 +48,7 @@ _Right. But usually you wouldn't be doing basic arithmetic?_
 
 _So, without listing them all, what sorts of other things can you do in the interpreter?_
 
-**You can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions and save that as a document; you can reload the specification; or you can quit.**
+**Well, a `help`command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can reload the specification; or you can quit.**
 
 _Wow! That's a lot. You did that from memory?_
 
@@ -72,7 +72,7 @@ _But I can still stop at a breakpoint in the usual way?_
 
 _It sounds very confusing!_
 
-**At first, perhaps. But it is a fundamental part of what the specification is doing for you... checking that everything is consistent. Wait till you try to debug a specification with multiple threads!**
+**At first, perhaps. Wait till you try to debug a specification with multiple threads! But it is a fundamental part of what the specification is doing for you: checking that everything is consistent.**
 
 _You can define threads in VDM?_
 
@@ -80,11 +80,11 @@ _You can define threads in VDM?_
 
 _So that raises a lot of questions... but let's stick to the User Guide for now. What comes after the debugging section?_
 
-**It briefly describes "sessions", which the intuitive idea that the state of a specification evolves as you call successive functions, rather than perhaps always starting from scratch. It's only mentioned because it gets more subtle if you have threads running.**
+**It briefly describes "sessions", which is the intuitive idea that the state of a specification evolves as you call successive functions, rather than starting from scratch for each `print`. It's only mentioned because it gets more subtle if you have threads running.**
 
 _Yeah, I bet. But let's stick to the Guide. Is there any more?_
 
-**It quickly describes how to interrupt evaluations that seem to be looping. That's obviously useful, if things seem to be stuck.**
+**It describes how to interrupt and debug evaluations that seem to be looping. That's obviously useful, if things seem to be stuck.**
 
 _Okay._
 
@@ -92,19 +92,19 @@ _Okay._
 
 _Right, hold on. How can a specification use a library? It specifies my own system, not a "standard" one, surely?_
 
-**I'm glad you find it slightly odd. But for example, quite a lot of specifications find that they want to do mathematical operations that are not built into the language. You can do the obvious arithmetic operations on numbers, but you cannot calculate a square root, for example. So there is a `MATH` library with a function called `sqrt`.**
+**Yeah, it is slightly odd. But for example, quite a lot of specifications find that they want to do mathematical operations that are not built into the language. You can do the obvious arithmetic operations on numbers, but you cannot calculate a square root in pure VDM, for example. So there is a `MATH` library with a function called `sqrt`.**
 
 _Ah! Okay, I get it, that makes more sense._
 
 **Right. Then there is a section on JUnit testing.**
 
-_But... you've lost me. JUnit is for Java code testing, it's got nothing to do with VDM?_
+_But... you've lost me again. JUnit is for Java code testing, it's got nothing to do with VDM?_
 
-**True. But there is a feature of VDMJ that allows you to evaluate VDM functions from within a JUnit test. So, for example, you could write JUnit tests within a Maven framework and have those automatically executed to test your VDM model as part of the construction of your system.**
+**True. But there is a feature of VDMJ that allows you to evaluate VDM functions from within a JUnit test. So, for example, you could write JUnit tests within a Maven framework and have those automatically executed to test your VDM model as part of the build of your system.**
 
 _So hold on... the real system is written in Java. The specification is written in VDM. And I can run tests of both of them from the same Maven POMs?_
 
-**Yes, using the feature described in the User Guide, though I admit this would be a more sophisticated user. The really interesting idea is to try to compare the results of the VDM tests with the equivalent tests in the real system.**
+**Yes, using the feature described in the User Guide, though I admit this would be for more sophisticated users. The really interesting idea is to try to compare the results of the VDM tests with the equivalent tests in the real system.**
 
 _But they're different things?_
 
@@ -112,23 +112,23 @@ _But they're different things?_
 
 _But doesn't that mean that the continuous integration build would keep failing, if the system didn't..._
 
-**Yeah, you've got it. It means you couldn't check in code that doesn't match the formal specification. Cool huh?**
+**Yeah, you've got it. It means you can't check in code that doesn't match the formal specification. Cool huh?**
 
 _That's... interesting! But again, let's stick to the User Guide for now. Is there more?_
 
-**Yup. Combinatorial Testing is described.**
+**Yup. Combinatorial Testing is described next.**
 
 _So what's that?_
 
-**Read the Guide! But seriously, you can add "traces" to a specification, which allows you to generate thousands or millions of tests. The section describes how to write and execute tests. But it's really just an overview. There is a much more detailed Combinatorial Testing Guide available.**
+**Read the Guide! But seriously, you can add "traces" to a specification, which allows you to generate thousands or millions of tests. The section describes how to write, execute and debug generated tests. But it's really just an overview. There is a much more detailed [Combinatorial Testing Guide](Combinatorial-Testing-Guide) available.**
 
-_Okay, my head is spinning a bit now. Is there anything else in the Guide?_
+_Okay, my head is spinning a bit now. Is there anything else in the User Guide?_
 
-**There's a section that introduces annotations, but there is a more detailed Annotation Guide that covers those.**
+**There's a section that introduces annotations, but there is a more detailed [Annotation Guide](Annotation-Guide) that covers those too.**
 
 _So quickly, what's an annotation?_
 
-**They're a way to inject functionality into a specification without changing what the specification means. So for example you can use an `@Warning` annotation to suppress particular warnings, if you are sure they are harmless.**
+**They're a way to add functionality to a specification without changing what the specification means. So for example you can use an `@Warning` annotation to suppress particular warnings, if you are sure they are harmless.**
 
 _Okay, is there anything else?_
 
@@ -138,4 +138,4 @@ _And that all?_
 
 **A couple of appendixes, but yes, that's all.**
 
-
+_Phew! So there's a lot in there._
