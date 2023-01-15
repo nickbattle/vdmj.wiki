@@ -32,7 +32,7 @@ _And then?_
 
 _So that's just like a normal language interpreter running a program?_
 
-**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and the tool allows you to look at the state of the specification and its variables, to find out why you violated a rule.**
+**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and the tool allows you to look at the state of the evaluation and its variables, to find out why you violated a rule.**
 
 _Which sounds like a debugger?_
 
