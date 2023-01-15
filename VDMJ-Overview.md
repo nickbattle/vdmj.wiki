@@ -24,7 +24,7 @@ _Typecheck?_
 
 _You mean types like numbers and strings?_
 
-** Right. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
+**Right. So, for example, you can add numbers together but you can't add strings or sets; arguments that you pass to a function have to be a particular type and so on. You can analyse the entire specification for its type use and show that all of the actions will have data of the correct type when they are executed.**
 
 _That sounds like the checking that a normal compiler does._
 
