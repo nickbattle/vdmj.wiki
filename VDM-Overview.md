@@ -92,7 +92,7 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 _Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
-**I'd be happy to give you some pointers, but that's really too complicated for a short discussion. The [Wikipedia VDM](https://en.wikipedia.org/wiki/Vienna_Development_Method) page is a good start.**
+**I'd be happy to give you some pointers, but that's really too complicated for a short discussion. The [Wikipedia VDM](https://en.wikipedia.org/wiki/Vienna_Development_Method) page is a good start, and there are some good books on the subject [here](https://www.overturetool.org/publications/books/).**
 
 _OK, thanks, I'll look at that later. So I think I understand what a VDM model is for. Now, what does the VDMJ tool do with VDM models?_
 
