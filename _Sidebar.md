@@ -11,6 +11,7 @@
   - [VDMJ High Level Design](VDMJ-High-Level-Design)
   - [Annotation Guide](Annotation-Guide)
   - [Library Writer's Guide](Library-Writers-Guide)
+  - [External Format Guide](External-Format-Guide)
 - VDMJ Docs for LSP Developers
   - [LSP High Level Design](High-Level-Design)
   - [LSP Plugin Writer's Guide](Plugin-Writers-Guide)
