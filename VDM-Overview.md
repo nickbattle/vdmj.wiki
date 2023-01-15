@@ -12,7 +12,7 @@ _Something to do with Austria? LOL, okay I have some idea, it's something to do 
 
 _Sounds ancient._
 
-**I suppose so, yes. But remember the 'C' language came out around then too. Besides, the theory that underpins VDM is still sound. And it's quite easy to learn and use.**
+**I suppose so, yes. But remember the 'C' language came out around then too. Some things stand the test of time. Besides, the theory that underpins VDM is still sound. And it's quite easy to learn and use.**
 
 _Ah, right. So I could learn about formal specifications with VDM and then move on to something else?_
 
