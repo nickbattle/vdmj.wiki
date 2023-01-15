@@ -90,7 +90,11 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 **Oh yes, unless you generate code from the formal model, though that only works for very low level parts of a system.**
 
-_Interesting. OK, I think I understand what a VDM model is for. So now, what does the VDMJ tool do with VDM models?_
+_Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
-**Right! That's a different [conversation](VDMJ-Overview).**
+**I'd be happy to give you some pointers, but that's really too complicated for a short discussion. The [Wikipedia VDM](https://en.wikipedia.org/wiki/Vienna_Development_Method) page is a good start.**
+
+_OK, thanks, I'll look at that later. So I think I understand what a VDM model is for. Now, what does the VDMJ tool do with VDM models?_
+
+**Right, good question! That's a different [conversation](VDMJ-Overview).**
 
