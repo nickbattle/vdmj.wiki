@@ -2,11 +2,11 @@
 
 _I'm just being honest. There's just too much documentation for VDMJ. No one is going to read it._
 
-**Yeah, I get that. But we have to have some written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are... 'thin'.**
+**Yeah, I get that. But we have to have some written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are... 'thin'. Besides, regular users won't want to read code.**
 
 _Sure. But there's still a mountain of this stuff. No one knows where to begin!_
 
-**Well, I could write some sort of "Overview", like a meta-doc?**
+**Well, I could write some sort of "Overview" maybe, like a meta-doc?**
 
 _Ugh, that's even worse. It just adds even more documentation._
 
@@ -20,7 +20,7 @@ _Hmmm, even if you recorded some sort of presentation, no one would sit through 
 
 **Hey, are you saying I give boring presentations!?**
 
-_LOL, yeah. Well okay no, not really, but a recorded presentation would still be way too long. People need a short punchy way to get into this system._
+_LOL, yeah. Well okay no, not really, but a recorded presentation would still be way too long. People need a short punchy way to get into the system._
 
 **Like what?**
 
@@ -30,13 +30,13 @@ _Well... I don't know! But when you explain things to people one-to-one, it's re
 
 _Right! That's it. It's good when you explain the basic idea for people, then let them dig into the detail at their own pace._
 
-**Okay, but I'm still not seeing how this can help with documentation.**
+**Okay, but I'm still not seeing how this helps with documentation.**
 
 _How about if you explain it to me?_
 
 **What!?**
 
-_Okay, I mean how about you explain to me what the documents are for and how to use them?_
+_I mean how about you explain to me what the documents are for and how to use them?_
 
 **Yeah... still not seeing how this helps?**
 
