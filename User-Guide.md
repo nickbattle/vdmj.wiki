@@ -58,7 +58,7 @@ _Okay, fair enough. So does the Guide cover anything else?_
 
 **Yeah, after the section about the interpreter, it describes how to use the debugger.**
 
-_Right. So you mentioned this before. You can debug a specification, a bit like a normal program?**
+_Right, you mentioned this before. You can debug a specification, a bit like a normal program?_
 
 **Yes, though remember a VDM evaluation is more complicated than running a simple program: lots of things are being checked for you along the way.**
 
