@@ -1,4 +1,4 @@
-_So there's a User Guide for VDMJ?_
+_So there's a [User Guide](/vdmj/documentation/UserGuide.pdf "User Guide") for VDMJ?_
 
 **Yes. It's just over 50 pages.**
 
@@ -138,4 +138,4 @@ _And that all?_
 
 **A couple of appendixes, but yes, that's all.**
 
-_Phew! So there's a lot in there._
+_Phew! So there's a lot in the User Guide. Thanks for explaining it all._
