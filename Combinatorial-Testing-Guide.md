@@ -1,0 +1,1 @@
+See [Combinatorial Testing Guide](https://github.com/overturetool/documentation/blob/editing/documentation/CombinatorialTesting/CombinatorialTesting.pdf).
