@@ -16,11 +16,11 @@ _Sounds ancient._
 
 _Ah, right. So I could learn about formal specifications with VDM and then move on to something else?_
 
-**Exactly. Most of the principles you'll use with VDM apply to other formalisms.**
+**Yes, most of the principles you'll use with VDM apply to other formalisms.**
 
 _Formalisms?_
 
-**Ways of developing formal specifications and analysing them, so usually a language plus tools and methods to use it.**
+**Ways of developing formal specifications and analysing them, so usually a language plus the tools and methods to use it.**
 
 _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
