@@ -3,5 +3,14 @@
 - [VDM](VDM-Overview)
 - [VDMJ Overview](VDMJ-Overview)
 - VDMJ Docs for Specifiers
-  *  [User Guide](User-Guide)
+  - [One Page Guide](One-Page-Guide)
+  - [User Guide](User-Guide)
+  - [Combinatorial Testing Guide](Combinatorial-Testing-Guide)
+  - [High Precision Guide](High-Precision-Guide)
 - VDMJ Docs for Tool Developers
+  - [VDMJ High Level Design](VDMJ-High-Level-Design)
+  - [Annotation Guide](Annotation-Guide)
+  - [Library Writer's Guide](Library-Writers-Guide)
+- VDMJ Docs for LSP Developers
+  - [LSP High Level Design](High-Level-Design)
+  - [LSP Plugin Writer's Guide](Plugin-Writers-Guide)
