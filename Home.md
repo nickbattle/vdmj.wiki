@@ -14,11 +14,11 @@ _Ugh, that's even worse. It just adds even more documentation._
 
 _It's best if you explain to people personally._
 
-**Oh right, and how am I supposed to find time to do that!?**
+**Oh right, and how am I supposed to find time to do that?**
 
 _Hmmm, even if you recorded some sort of presentation, no one would sit through the whole thing_
 
-**Hey, are you saying I give boring presentations!?**
+**Hey, are you saying I give boring presentations?**
 
 _LOL, yeah. Well okay no, not really, but a recorded presentation would still be way too long. People need a short punchy way to get into the system._
 
@@ -34,13 +34,13 @@ _Right! That's it. It's good when you explain the basic idea for people, then le
 
 _How about if you explain it to me?_
 
-**What!?**
+**What?**
 
-_I mean how about you explain to me what the documents are for and how to use them?_
+_I mean, why don't you explain to me what the documents are for and how to use them?_
 
 **Yeah... still not seeing how this helps?**
 
-_I mean then, after you've explained something, we can write up that **explanation** in the wiki_
+_Well then, after you've explained something, we can write up that **explanation** in the wiki_
 
 **And that helps because... how?**
 
@@ -50,13 +50,13 @@ _Because if you have a conversation with me about what's in the docs, that's rou
 
 _Yeah, if they read that, it's like them talking to you about it. Well, sort of. It's worth a try. It's got to be better than staring at a mountain of documents and not knowing where to start._
 
-**Okay, it's worth a try. And you'll write it up on the wiki? Because I'm thinking that could be as much work as the documents themselves!**
+**Okay, it's worth a try. And you'll write it up on the wiki? Because I'm thinking that could be as much work as the documents themselves.**
 
 _Promise._
 
 **Right, so where do you want to start?**
 
-_How about we start with something simple, like you explaining the whole idea of what VDM is about?_
+_How about we start with something simple, like you explaining what VDM is all about?_
 
 **And you'll write that up?**
 
