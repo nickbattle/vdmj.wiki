@@ -2,17 +2,17 @@
 
 _I'm just being honest. There's just too much documentation for VDMJ. No one is going to read it._
 
-**Yeah, I get that. But we have to have some written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are... 'thin'. Besides, regular users won't want to read code.**
+**Yeah, I get that. But we have to have some written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are 'thin'. Besides, regular users won't want to read code.**
 
 _Sure. But there's still a mountain of this stuff. No one knows where to begin!_
 
-**Well, I could write some sort of "Overview" maybe, like a meta-doc?**
+**I could write some sort of "Overview" maybe, like a meta-doc?**
 
 _Ugh, that's even worse. It just adds even more documentation._
 
 **Yeah okay, but what else can I do?**
 
-_It's best if you explain to people personally._
+_It's best if you explain things to people personally._
 
 **Oh right, and how am I supposed to find time to do that?**
 
@@ -24,7 +24,7 @@ _LOL, yeah. Well okay no, not really, but a recorded presentation would still be
 
 **Like what?**
 
-_Well... I don't know! But when you explain things to people one-to-one, it's really good._
+_I don't know! But when you explain things to people one-to-one, it's really good._
 
 **But that's because I can ask what they need to know and then send them to the right places, and explain the basic idea for them first.**
 
@@ -38,7 +38,7 @@ _How about if you explain it to me?_
 
 _I mean, why don't you explain to me what the documents are for and how to use them?_
 
-**Yeah... still not seeing how this helps?**
+**Yeah... still not seeing how that would help?**
 
 _Well then, after you've explained something, we can write up that **explanation** in the wiki_
 
@@ -50,7 +50,7 @@ _Because if you have a conversation with me about what's in the docs, that's rou
 
 _Yeah, if they read that, it's like them talking to you about it. Well, sort of. It's worth a try. It's got to be better than staring at a mountain of documents and not knowing where to start._
 
-**Okay, it's worth a try. And you'll write it up on the wiki? Because I'm thinking that could be as much work as the documents themselves.**
+**Okay, it's worth a try. And you'll write it up on the wiki? Because that could be as much work as writing the documents themselves.**
 
 _Promise._
 
