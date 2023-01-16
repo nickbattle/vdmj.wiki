@@ -14,4 +14,8 @@ _And the standard libraries are the same?_
 
 **Yes, exactly. So you can look at how they're written as a good example. The document just brings it all together. It isn't very large.**
 
+_Then to use them, you just put them on the classpath, like annotations?_
+
+**Exactly. It's easy!**
+
 _Okay, thanks for that._
