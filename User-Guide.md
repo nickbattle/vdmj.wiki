@@ -6,7 +6,7 @@ _That's way too long to read, unless it's really useful. So who should bother re
 
 **Well, I take your point. It's long, but there is a lot to say. It's intended for people who want to work with the command line version of VDMJ. So it doesn't include anything about the IDEs, Eclipse or VSCode.**
 
-_I imagine IDEs are much easier to use! So who would ever want to use the command line anyway?_
+_I imagine IDEs are much easier to use though. So who would ever want to use the command line anyway?_
 
 **The command line is lightweight, in terms of the load on your machine. Everything comes in a single 2.4Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
 
@@ -24,15 +24,15 @@ _Okay. And VDM specification files are just plain text?_
 
 _That sounds strange. Why would anyone do that?_
 
-**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could print the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix.**
+**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could give people the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix.**
 
 _Oh yes, nice. And this is described in the User Guide?_
 
-**Briefly, yes. Seven formats are supported, but the tool can be extended to add more, easily. There's another document about that.**
+**Briefly, yes. Seven 'external' formats are supported, but the tool can be extended to add more, easily. There's another document about that.**
 
 _Okay, we can look at that later. But back to the User Guide. What else does it cover?_
 
-**It explains that typechecking happens automatically, and that there are no options for that phase.**
+**It explains that syntax and type checking happens automatically, and that there are no options for those phases.**
 
 _Okay._
 
@@ -42,13 +42,13 @@ _Enter?_
 
 **If you use the `-i` command line option, and there are no syntax or type errors, it will start an interactive session where you can evaluate expressions using the interpreter. So if you ask it to `print 1+1` it will say `= 2`. When you've finished your session, you can `quit` to leave the tool.**
 
-_Right. But usually you wouldn't be doing basic arithmetic?_
+_Right. But usually you wouldn't just be doing basic arithmetic?_
 
 **No, with a loaded specification you would typically run a test function, like `print runLifecycle()`. The `print` command is the simplest way to start an evaluation. There are lots of other commands you can use from the interpreter prompt though.**
 
 _So, without listing them all, what sorts of other things can you do in the interpreter?_
 
-**Well, a `help`command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can reload the specification; or you can quit.**
+**Well, a `help` command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can reload a changed specification; or you can quit.**
 
 _Wow! That's a lot. You did that from memory?_
 
@@ -64,7 +64,7 @@ _Right, you mentioned this before. You can debug a specification, a bit like a n
 
 _These are the pre/postconditions and other things, right?_
 
-**That's right. We usually talk about "model constraints". These are being checked all the time as the functions are evaluated.**
+**That's right. We usually talk about "model constraints". These are checked all the time as functions are evaluated.**
 
 _But I can still stop at a breakpoint in the usual way?_
 
@@ -132,7 +132,7 @@ _So quickly, what's an annotation?_
 
 _Okay, is there anything else?_
 
-**The final section covers internationalization. There are command line options to allow specifications to be written in different encodings, so the tool can be used by Japanese users, say.**
+**The final section covers internationalization. There are command line options to allow specifications to be written in different encodings, so the tool can be used by Japanese or Greek users, say.**
 
 _And that all?_
 
