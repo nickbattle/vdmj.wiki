@@ -8,7 +8,7 @@ _It sounds like this is only for people who want to work with the internals or t
 
 _So can you give us a quick overview of the sections?_
 
-**Okay. So it starts with an overview of the Java package structure. That will help you to navigate around the sources. Hopefully the packages are fairly intuitive: `vdmj.lex` does lexical analysis; `vdmj.syntax` does syntax analysis; `vdmj.typechecker` does type checking.**
+**Sure. There are three main sections. The first one has an overview of the Java package structure. That will help you to navigate around the sources. Hopefully the packages are fairly intuitive: `vdmj.lex` does lexical analysis; `vdmj.syntax` does syntax analysis; `vdmj.typechecker` does type checking.**
 
 _Presumably it's not as easy as that?_
 
@@ -16,15 +16,15 @@ _Presumably it's not as easy as that?_
 
 _Okay, so what comes after the package overview?_
 
-**It describes something called "class mapping" after that. It's an important part of the system, and quite unusual. In a nutshell, it means that the parser creates classes under `vdmj.ast`, but these are mapped into classes under `vdmj.tc` to perform type checking, and those in turn are mapped into classes under `vdmj.in` to run the interpreter.**
+**The first section also describes something called "class mapping". It's an important part of the system, and quite unusual. In a nutshell, it means that the parser creates classes under `vdmj.ast`, but these are mapped into classes under `vdmj.tc` to perform type checking, and those in turn are mapped into classes under `vdmj.in` to run the interpreter.**
 
-_There must be a good reason to do that?_
+_That is unusual. There must be a good reason to do that?_
 
-**Yes, it's based on what we learned from the Overture project. They took the original VDMJ sources and tried to implement the same thing using "visitors". That is a sensible thing to do - it means things are nicely separated - but it can also get very ugly when you can have a large number of different AST classes. So class mappping was introduced in VDMJ version 4 to try to solve those problems.**
+**Yes, it's based on what we learned from the Overture project. They took the original VDMJ sources and tried to implement the same thing using "visitors". That is a sensible thing to do - it means things are nicely separated - but it can also get very ugly when you can have a large number of different AST classes. So class mapping was introduced in VDMJ version 4 to try to solve those problems.**
 
 _And does it work?_
 
-**Yes, very nicely as it happens. There's a paper describing the principles and comparative measurements (see [9] in the doc).**
+**Yes, very nicely as it happens. There's a paper describing the principles and comparative measurements (see [9] in the design).**
 
 _Intriguing. Okay, I'll have a look at that. But what else is covered in the design document?_
 
@@ -32,5 +32,36 @@ _Intriguing. Okay, I'll have a look at that. But what else is covered in the des
 
 _Right. So if I wanted to know about the interpreter, I could just go to that section?_
 
-**That's an interesting case, because the interpreter involves the `vdmj.runtime`, `vdmj.scheduler` and `vdmj.values` packages, at least. But yes, in principle you can start with the major package for what you are interested in.**
+**That's an interesting case, because the interpreter involves the `vdmj.runtime`, `vdmj.scheduler`, `vdmj.values` and `vdmj.in` packages. But yes, in principle you can start with the major package for what you are interested in.**
+
+_So section 2 just covers packages?_
+
+**Yes, though there is an important subsection that covers the "Analysis Packages". These are the packages that are involves with class mapping that I mentioned. These are covered in one subsection, because they all have the same "shape", with different versions for the parser, the typechecker and so on.**
+
+_Okay, that that sounds important. Anything else we should know about in section 2?_
+
+**There is a subsection in "Analysis Packages" about the VDMJ visitor framework. That's quite important too.**
+_Hold on, I thought you said that VDMJ uses class mapping instead of visitors?_
+
+**It does for the main analyses. But visitors are still very useful for small tasks, so there is a framework to support that.**
+
+_Ah, okay. Anything else?_
+
+**No, that's the important parts of section 2.**
+
+_So what's in the final section 3?_
+
+**Section 3 is very small and describes the way that VDMJ can call "out" to native Java code, and how a VDMJ interpreter can be created and controlled from a Java program, rather than from the command line.**
+
+_So is that how libraries are implemented?_
+
+**Often, yes. Though not all libraries make native calls.**
+
+_Okay. And why would you be interested in a Java program running the interpreter?_
+
+**Well, for example, this would allow you to create a GUI simulation in Java, with buttons and controls that look like the final environment of your system. But when you click on those GUI controls, you can make VDM function calls to a model and get results back that tell you how to update the GUI. So it's about being able to put a friendly front-end on a model, which would allow end-users to try it out without special skills.**
+
+_Oh, I see. That's quite useful then?_
+
+**Only a few projects have used this feature, but yes, in principle it can be very useful.**
 
