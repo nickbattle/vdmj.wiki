@@ -24,10 +24,13 @@ _There must be a good reason to do that?_
 
 _And does it work?_
 
-**Yes, very nicely as it happens. There's a paper describing the principles and comparative measurements.**
+**Yes, very nicely as it happens. There's a paper describing the principles and comparative measurements (see [9] in the doc).**
 
 _Intriguing. Okay, I'll have a look at that. But what else is covered in the design document?_
 
+**Section 2 goes through each of the packages mention in the overview, and describes them in a bit more detail. The most important classes in each package are explained and so on. Each section also has a "Comments" subheading, where I've added thoughts or reasons for unusual choices, or things we might do in future.**
 
+_Right. So if I wanted to know about the interpreter, I could just go to that section?_
 
+**That's an interesting case, because the interpreter involves the `vdmj.runtime`, `vdmj.scheduler` and `vdmj.values` packages, at least. But yes, in principle you can start with the major package for what you are interested in.**
 
