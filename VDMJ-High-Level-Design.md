@@ -1,4 +1,4 @@
-_So I can probably guess what the [VDMJ High Level Design](/vdmj/documentation/DesignSpec.pdf "High Level Design") is for, but can you explain it anyway?_
+_So I can probably guess what the [VDMJ High Level Design](../blob/master/vdmj/documentation/DesignSpec.pdf "High Level Design") is for, but can you explain it anyway?_
 
 **It's a document that tries to explain the internal structure of the VDMJ tool, at a high level. So it describes the various Java packages and what they do, and it shows how the various parts fit together. But it doesn't describe lines of code, except for a few examples.**
 
