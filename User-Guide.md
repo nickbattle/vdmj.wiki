@@ -12,15 +12,15 @@ _I imagine IDEs are much easier to use though. So who would ever want to use the
 
 _OK, I see. So obviously I could read the User Guide for the details, but roughly what does the document tell me?_
 
-**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by not passing any.**
+**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by not passing any, like `java -jar vdmj-4.n.n.jar`.**
 
-_And presumably I pass the names of the specification files that I want to use too?_
+_And presumably I should pass the names of the specification source files that I want to use too?_
 
-**Normally, yes. Though if you don't have any sources, you can still start an interpreter and evaluate expressions, which is useful when you first start writing VDM.**
+**Normally, yes. Though if you don't have any sources yet, you can still start an interpreter and evaluate expressions, which is useful when you first start writing VDM.**
 
 _Okay. And VDM specification files are just plain text?_
 
-**That's the default, yes. Though VDMJ can also extract VDM source from other formats, like LaTeX papers or Word documents.**
+**That's the default, yes. Though VDMJ can also extract VDM source from other formats, like LaTeX or Word documents.**
 
 _That sounds strange. Why would anyone do that?_
 
