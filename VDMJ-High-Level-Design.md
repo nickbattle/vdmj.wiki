@@ -66,3 +66,8 @@ _Oh, I see. That's quite useful then?_
 
 **Only a few projects have used this feature, but yes, in principle it can be very useful.**
 
+_Anything else I should know about the design doc?_
+
+**No, that's about it.**
+
+_Cool, thanks!_
