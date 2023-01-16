@@ -1,4 +1,4 @@
-_I can probably guess what the VDMJ [One Page Guide](/vdmj/documentation/OnePageGuide.pdf "One Page Guide") is for._
+_I can probably guess what the VDMJ [One Page Guide](../vdmj/documentation/OnePageGuide.pdf "One Page Guide") is for._
 
 **Yes, it was an idea to produce a single page that allowed people to get going quickly with the VDMJ command line.**
 
