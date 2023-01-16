@@ -4,7 +4,7 @@ _OK, so what is this thing all about?_
 
 _That's why we're here, yeah._
 
-**Right. Well, do you know what VDM stands for - the _Vienna Development Method_?**
+**Right. Well, do you know what VDM stands for: the _Vienna Development Method_?**
 
 _Something to do with Austria? LOL, okay I have some idea, it's something to do with formal development?_
 
@@ -32,7 +32,7 @@ _So if I understand this, I can use VDM to write a specification of a system in 
 
 _Dialects?_
 
-**Different forms of the same language. The original dialect is called VDM-SL; there is an object-oriented extension to it called VDM++; and there is a real time extension of that, called VDM-RT.**
+**Different forms of the same underlying language. The basic dialect is called VDM-SL; there is an object-oriented extension to it called VDM++; and there is a real time extension of that, called VDM-RT.**
 
 _Okay, so I write a specification in one of these dialects. But then what do I do with it? I mean, why would I bother?_
 
@@ -44,15 +44,15 @@ _Okay, so it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent, and ultimately allow you to run simulations of the final system.**
+**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
 **Yes, ideally. Sometimes you might write models in parallel with the development, or to help unpick something that has been developed. But ideally you want to produce the model first.**
 
-_Doesn't that just slow the project down? Time is money, after all._
+_Doesn't that just slow a project down? Time is money, after all._
 
-**It's time well spent. If you stumble into a development without understanding something fundamental about what you need to do, there is a good chance that you will have to throw away a lot of code. The later that happens in a project, the more expensive it is. Formal modelling gives you confidence that you are building something that does what you want, without any nasty surprises.**
+**It's time well spent. If you stumble into a development without understanding something fundamental about what you need to do, there is a good chance that you will have to throw away a lot of code. If that happens late in a project, it can be very expensive. Formal modelling gives you confidence that you are building something that does what you want, without any nasty surprises.**
 
 _That sounds too good to be true!_
 
@@ -64,11 +64,11 @@ _But we haven't written it yet?_
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
-**Well, for example, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests and so on. Agreed?**
+**Well, in general, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests over a network and so on. Agreed?**
 
 _Okay, yes._
 
-**And typically, moving from state to state should produce changes that can be described. So if you remove an account record, it should no longer be present in the database; or if you add something to a basket, the basket will contain the new item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
+**And typically, moving from state to state should produce changes that can be described. So if you remove a user account record, it should no longer be present in the database; or if you add something to a basket, the basket will contain the correct new item afterwards; or if you press a button to eject from a plane, the ejection mechanism should engage. Yes?**
 
 _Yes, I suppose so._
 
@@ -78,7 +78,7 @@ _Like raising the undercarriage when you're parked on the runway._
 
 **That's a serious problem, yes.**
 
-_So these things are encoded somehow in the specification?_
+_So all these things are encoded somehow in the specification?_
 
 **Yes.**
 
