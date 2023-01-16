@@ -41,9 +41,10 @@ _So section 2 just covers packages?_
 _Okay, that that sounds important. Anything else we should know about in section 2?_
 
 **There is a subsection in "Analysis Packages" about the VDMJ visitor framework. That's quite important too.**
+
 _Hold on, I thought you said that VDMJ uses class mapping instead of visitors?_
 
-**It does for the main analyses. But visitors are still very useful for small tasks, so there is a framework to support that.**
+**It does for the main analyses. But visitors are still useful for small tasks, so there is a framework to support that.**
 
 _Ah, okay. Anything else?_
 
