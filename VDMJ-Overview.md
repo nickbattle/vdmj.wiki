@@ -18,9 +18,9 @@ _Hold on, I haven't written anything yet. Doesn't it let me do that?_
 
 **The command line assumes that you have a complete VDM specification already written. Obviously an IDE will allow you to write one on the fly.**
 
-_Okay, that's pretty basic though? A syntax check, I mean?_
+_Okay, but that's pretty basic though? A syntax check, I mean?_
 
-**Yes, sure. But it's a good start. After that, it will typecheck the specification.**
+**Yes, sure. But it's an important start. After that, it will typecheck the specification.**
 
 _Typecheck?_
 
@@ -40,7 +40,7 @@ _And then?_
 
 _So that's like a normal language interpreter running a program?_
 
-**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at the state of the evaluation and its variables, to find out why you violated a rule.**
+**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at the state of the evaluation and its variables, to find out why you broke a rule.**
 
 _Which sounds like a debugger?_
 
@@ -52,9 +52,9 @@ _It's something that will become a program?_
 
 _That sounds really slow?_
 
-**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, the VDM model simulations are really slow. But that doesn't matter: we only want to know that the logic is valid.**
+**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, model simulations are really slow. But that doesn't matter: we only want to know that the logic is valid.**
 
-_Hmm. So if all of the simulations and tests pass, you know that the specification of the system is valid, in some sense?_
+_Hmm. So if all of the test simulations pass, you know that the specification of the system is valid, in some sense?_
 
 **Yes. It means that if you implement what was specified, and the inputs meet all of the preconditions you defined, the system will behave in a way that meets all of the postconditions you defined, without violating any of the constraints. That's a very strong position to be in, when you start implementing something.**
 
