@@ -52,7 +52,7 @@ _Okay, good. But usually you wouldn't just be doing basic arithmetic like `1 + 1
 
 _So, without listing them all, what sorts of other things can you do in the interpreter?_
 
-**Well, a `help` command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can reload a changed specification; or you can quit.**
+**Well, a `help` command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can generate proof obligations; you can reload a changed specification; or you can quit.**
 
 _Wow! That's a lot. You did that from memory?_
 
