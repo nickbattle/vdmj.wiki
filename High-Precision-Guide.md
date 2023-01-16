@@ -1,4 +1,4 @@
-_I thought VDM was all about being precise, so what is the [High Precision Guide](/vdmj/documentation/HighPrecisionGuide.pdf "High Precision Guide") for?_
+_I thought VDM was all about being precise, so what is the [High Precision Guide](../blob/master/vdmj/documentation/HighPrecisionGuide.pdf "High Precision Guide") for?_
 
 **Well, usually VDMJ uses the standard precision numeric types within Java to do calculations. So all of VDM's integer types are held in 64-bit Java `longs`, and real/rational values are held in Java `doubles`. That is fine for 99% of specifications, which don't need to handle extremely large integers or enormous floating point numbers. But in some rare cases, the Java types are not big enough.**
 
