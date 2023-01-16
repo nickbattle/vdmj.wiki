@@ -4,7 +4,7 @@ _I thought VDM was all about being precise, so what is the [High Precision Guide
 
 _That's a surprise! I mean, a 64-bit number is huge._
 
-**Yes, true. But for example, I had to produce a specification recently which had constants that were unsigned 64-bit quantities. Since Java `longs` are always signed, these constants would not fit using the standard precision build. So I had to move the specification over to the high precision build.**
+**Yes, true. But for example, I had to produce a specification recently which had "MAX" constants that were unsigned 64-bit quantities. Since Java `longs` are always signed, these constants would not fit using the standard precision build. So I had to move the specification over to the high precision build.**
 
 _And what is the high precision build, exactly?_
 
@@ -12,7 +12,7 @@ _And what is the high precision build, exactly?_
 
 _So the specification you mentioned works with high precision?_
 
-**Yes. A `BigInteger` can effectively contain arbitrarily large integers, so an unsigned 64-bit value is no problem. Any specification that works in standard precision should work in high precision, but not the other way round.**
+**Yes. A `BigInteger` can contain arbitrarily large integers, so an unsigned 64-bit value is no problem. Any specification that works in standard precision should work in high precision, but not the other way round.**
 
 _Cool. But why do we have to have two separate builds of the tool? Couldn't we do everything with high precision?_
 
