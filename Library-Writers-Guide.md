@@ -4,9 +4,9 @@ _I'm guessing the [Library Writer's Guide](../blob/master/vdmj/documentation/Lib
 
 _Is that a common thing to do?_
 
-**No, actually it's quite rare. You might consider it if you had lots of VDM different specifications that had a common core of functions. Or you might consider writing a VDM library to call a specialised native Java library, so that other VDM writers can access it too.**
+**No, actually it's quite rare. You might consider it if you had lots of VDM different specifications that had a common core of functions. Or you might consider writing a VDM library to call a specialised native Java library, so that other VDM writers can access it too. The guide has some more examples of things you can do with libraries.**
 
-_Is it difficult to do?_
+_Is it difficult to write a library?_
 
 **No, not at all. You have to write functions or operations in a particular way in Java and then match those in VDM using `is not yet specified` as the body. If you want a library to be used by VSCode, you need to also include a META-INF file in a particular format. But that's all.**
 
