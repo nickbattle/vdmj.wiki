@@ -40,9 +40,13 @@ _Okay._
 
 _Enter?_
 
-**If you use the `-i` command line option, and there are no syntax or type errors, it will start an interactive session where you can evaluate expressions using the interpreter. So if you ask it to `print 1+1` it will say `= 2`. When you've finished your session, you can `quit` to leave the tool.**
+**If you use the `-i` command line option, and there are no syntax or type errors, it will start an interactive session where you can evaluate expressions using the interpreter. So if you ask it to `print 1 + 1` it will say `= 2`. When you've finished your session, you can `quit` to leave the tool.**
 
-_Right. But usually you wouldn't just be doing basic arithmetic?_
+_But can I ask it to evaluate one expression without using an interactive prompt - say from a script?_
+
+**Yes, you can pass any expression with the `-e <exp>` option, instead of `-i`. That is equivalent to using `print <exp>` followed by `quit`.**
+
+_Okay, good. But usually you wouldn't just be doing basic arithmetic like `1 + 1`?_
 
 **No, with a loaded specification you would typically run a test function, like `print runLifecycle()`. The `print` command is the simplest way to start an evaluation. There are lots of other commands you can use from the interpreter prompt though.**
 
