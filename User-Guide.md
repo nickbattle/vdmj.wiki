@@ -1,4 +1,4 @@
-_So there's a [User Guide](/vdmj/documentation/UserGuide.pdf "User Guide") for VDMJ?_
+_So there's a [User Guide](../blob/master/vdmj/documentation/UserGuide.pdf "User Guide") for VDMJ?_
 
 **Yes. It's just over 50 pages.**
 
