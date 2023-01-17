@@ -1,4 +1,4 @@
-_You mentioned external formats when we were talking about the [User Guide](User-Guide), but can you tell me more about that?_
+_You mentioned external formats when we were talking about the [User Guide](User-Guide). So I assume the [External Format Guide](../blob/master/vdmj/documentation/ExternalFormatGuide.pdf) tells us more about that?_
 
 **Yes. If you remember, the idea was that you could embed a VDM specification, or parts of one, in a document - perhaps an appendix in a Word document, or as part of a paper written in LaTeX.**
 
