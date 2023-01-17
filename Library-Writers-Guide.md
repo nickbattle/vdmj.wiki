@@ -14,7 +14,11 @@ _And the standard libraries are the same?_
 
 **Yes, exactly. So you can look at how they're written as a good example. The document just brings it all together. It isn't very large.**
 
-_Then to use them, you just put them on the classpath, like annotations?_
+_So briefly, how is the document structured?_
+
+**It starts with an overview and explains how library code is linked with VDMJ. Then it gives detail of how to write the Java and linking VDM functions. There is a section about the META-INF file for VSCode. And lastly there are some examples of what you might use a library for.**
+
+_And to use them, you just put them on the classpath, like annotations?_
 
 **Exactly. It's easy!**
 
