@@ -8,7 +8,7 @@ _Right, that's an interesting idea._
 
 _We've all been there._
 
-**Quite. So out of the box, VDMJ supports various formats - we call the 'external' formats. You can write in Word, LaTeX, ODF, markdown or AsciiDoc.**
+**Quite. So out of the box, VDMJ supports various formats - we call them 'external' formats. You can write in Word, LaTeX, ODF, markdown or AsciiDoc.**
 
 _What's ODF?_
 
