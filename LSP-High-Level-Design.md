@@ -4,7 +4,7 @@ _I imagine the [LSP High Level Design](../blob/master/lsp/documentation/DesignSp
 
 _So you'd better explain what LSP is all about._
 
-**It stands for the Language Server Protocol. It's a way for IDE front ends to communicate with a "server" that does all of the language processing, leaving the front end to worry about presenting a GUI without worrying about all the language details.**
+**It stands for the [Language Server Protocol](https://microsoft.github.io/language-server-protocol/). It's a way for IDE front ends to communicate with a "server" that does all of the language processing, leaving the front end to worry about presenting a GUI without worrying about all the language details.**
 
 _So this supports the IDEs, Eclipse and VSCode?_
 
@@ -20,11 +20,11 @@ _So LSP is much more important?_
 
 _DAP?_
 
-**That's a complementary protocol to LSP, called the _Debug Adapter Protocol_. That allows you to run and debug "programs" that are managed by the server. In our case they are VDM specifications, of course. LSP handles things like syntax and type checking.**
+**That's a complementary protocol to LSP, called the [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/). That allows you to run and debug "programs" that are managed by the server. In our case they are VDM specifications, of course. LSP handles things like syntax and type checking.**
 
 _So is there a DAP server too?_
 
-**In a sense, but LSP and DAP are threads of the same component and covered in the same design.**
+**In a sense, but LSP and DAP are threads of the same server component and covered in the same design.**
 
 _Okay, so we're trying to keep this short, but can you tell us about what is in the LSP HLD?_
 
