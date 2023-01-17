@@ -6,9 +6,9 @@ _Okay, can you quickly describe what an annotation is?_
 
 **They are comments in a VDM specification that are associated with something else, like a function or an expression. They look similar to annotations in Java, with a default syntax like `@SomeName(arg1, arg2)`. When VDMJ is processing whatever has been annotated, it can be influenced by the presence of the annotation.**
 
-_So, for example?_
+_For example?_
 
-**You could add `-- @Warning(5000)` before a definition to suppress warning 5000 (name is unused).**
+**You could add `-- @Warning(5000)` before a definition to suppress warning 5000 (definition is not used).**
 
 _Ah, okay, so that one is affecting the type checker?_
 
@@ -18,7 +18,7 @@ _You said that you can write your own annotations?_
 
 **Yes, and the way to do that is described in the document. You can also look at the source of the standard annotations, of course. Typically they are very small pieces of code. To use them, you just add a jar with your code to the classpath of VDMJ.**
 
-_And then you can just start using them?_
+_And then you can just start adding them to your spec?_
 
 **You have to enable annotations as well, either by passing `-annotations` to the command line, or using `set annotations on` at the interpreter prompt, which will prompt you to reload the specification. If you don't do this, annotations are ignored as harmless comments.**
 
