@@ -64,4 +64,4 @@ _How about we start with something simple, like you explaining what VDM is all a
 
 **And you'll write that up?**
 
-_Yes. In fact I'll put it [here](VDM-Overview)_
+_Yes. In fact I'll put it [here](VDM-Method)_
