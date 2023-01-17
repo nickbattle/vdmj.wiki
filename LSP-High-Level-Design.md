@@ -8,9 +8,9 @@ _So you'd better explain what LSP is all about._
 
 _So this supports the IDEs, Eclipse and VSCode?_
 
-**Just VSCode. Eclipse uses a different protocol called [_XDebug_](https://xdebug.org/), or the _Debug Protocol (DBGP)_.**
+**Just VSCode. Eclipse uses a different protocol called [_XDebug_](https://xdebug.org/), or the _Debug Protocol (DBGp)_.**
 
-_Is there an XDebug HLD somewhere?_
+_Is there an DBGp HLD somewhere?_
 
 **There are a couple of documents you can look at for that, but really this is now a legacy protocol. There's a short [design](../blob/master/dbgp/documentation/DBGPDesign.pdf) and a [guide](../blob/master/dbgpc/documentation/DBGPGuide.pdf) for how to test it via the command line.**
 
@@ -24,23 +24,23 @@ _DAP?_
 
 _So is there a DAP server too?_
 
-**In a sense, but they are regarded as one component and covered in the same design.**
+**In a sense, but LSP and DAP are threads of the same component and covered in the same design.**
 
 _Okay, so we're trying to keep this short, but can you tell us about what is in the LSP HLD?_
 
-**Well, there are three main sections. The first gives an overview of the Java packages and describes what LSP and DAP are and how they fit into the VDMJ architecture. The old DBGP components are shown there too.**
+**Well, there are three main sections. The first gives an overview of the Java packages and describes what LSP and DAP are and how they fit into the VDMJ architecture. The old DBGp components are shown there too.**
 
-_Because DBGP and LSP do the same thing?_
+_Because DBGp and LSP/DAP do the same thing?_
 
 **Roughly, yes. The point is, the architecture separates the communication with an IDE from the language services that check and execute specifications. So in future, we should be able to add yet more protocol adapters without changing much.**
 
 _OK, that makes sense. So then section 2 is the package detail?_
 
-**Quite right. So this is the same format as the main VDMJ HLD, with each package explained and the main classes shown and discussed. It also explains what analysis plugins are all about.**
+**Quite right. So this is the same format as the main VDMJ HLD, with each package explained and the main classes shown and discussed. It also explains what [analysis plugins](Plugin-Writers-Guide) are all about.**
 
 _I'll probably have questions about that too, but let's stick with this document for now. What's in the last section?_
 
-**That has a set of walkthroughs of various common scenarios, discussed in terms of how the flow of control moves through the components and which messages and events are sent. It's trying to make it more "practical".**
+**That has a set of walk-throughs of various common scenarios, discussed in terms of how the flow of control moves through the components and which messages and events are sent. It's trying to make it more "practical".**
 
 _Nice idea! Anything else we need to mention?_
 
@@ -48,4 +48,4 @@ _Nice idea! Anything else we need to mention?_
 
 _History will thank you!_
 
-**(yeah, right)**
+**(Yeah, right)**
