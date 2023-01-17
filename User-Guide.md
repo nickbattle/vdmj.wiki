@@ -20,7 +20,7 @@ _And presumably I should pass the names of the specification source files that I
 
 _Okay. And VDM specification files are just plain text?_
 
-**That's the default, yes. Though VDMJ can also extract VDM source from other formats, like LaTeX or Word documents.**
+**That's the default, yes. Though VDMJ can also extract VDM source [from other formats](External-Format-Guide), like LaTeX or Word documents.**
 
 _That sounds strange. Why would anyone do that?_
 
