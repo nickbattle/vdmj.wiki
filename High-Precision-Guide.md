@@ -10,7 +10,11 @@ _And what is the high precision build, exactly?_
 
 **It's a different build of VDMJ that uses `BigIntegers` and `BigDecimals` to represent integer and floating point numbers. The floating point values additionally have a "precision", which defines the number of significant digits that you want to have. It defaults to 100 decimal places.**
 
-_So the specification you mentioned works with high precision?_
+_Remind me how many decimal places are in a Java double?_
+
+**It's around 15 or 16. So you can see that we're adding a lot of precision by default, and you can set that precision much higher if you need it.**
+
+_I see. So the specification you mentioned works with high precision?_
 
 **Yes. A `BigInteger` can contain arbitrarily large integers, so an unsigned 64-bit value is no problem. Any specification that works in standard precision should work in high precision, but not the other way round.**
 
