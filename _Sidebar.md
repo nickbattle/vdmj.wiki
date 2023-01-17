@@ -1,6 +1,6 @@
 ## Conversations
 - [TL;DR](Home)
-- [VDM](VDM-Overview)
+- [VDM Method](VDM-Method)
 - [VDMJ Overview](VDMJ-Overview)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
