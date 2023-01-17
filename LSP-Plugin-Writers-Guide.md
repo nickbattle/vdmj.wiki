@@ -40,11 +40,11 @@ _Okay. And what comes after the overview?_
 
 _Hook into?_
 
-**Plugins register to handle various event types. So even if the main type check plugin is handling _CheckPrepareEvents_, yours can handle it too and use it to prepare for its own checking phase. The subscribers are invoked in a well defined order.**
+**Plugins register to handle various event types. So even if the main type check plugin is handling _CheckPrepareEvents_, yours can handle it too and use it to prepare for its own checking phase. Event subscribers are invoked in a well defined order.**
 
 _Okay, that sounds useful. What's after that?_
 
-**Section 3 goes into much more detail about how to code a plugin in Java. There is an example plugin in the "examples/lspplugin" folder of VDMJ, which you can play with to see what happens. The example includes all of the important things that you can do from a plugin, like creating a "code lens" and contributing a command to the interpreter console, as well as reacting to events and raising messages for display on the UI.**
+**Section 3 goes into much more detail about how to write a plugin in Java. There is an example plugin in the "examples/lspplugin" folder of VDMJ, which you can play with to see what happens. The example includes all of the important things that you can do from a plugin, like creating a "code lens" and contributing a command to the interpreter console, as well as reacting to events and raising messages for display on the UI.**
 
 _So it sounds like a plugin can really do a lot of things, they're not just background processes that you hardly notice._
 
