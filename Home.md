@@ -44,9 +44,9 @@ _Well then, after you've explained something, we can write up that explanation i
 
 **And that helps because... how?**
 
-_Because if you have a conversation with me about what's in the docs, that's roughly the same conversation you would have with anyone, once you've decided what the person needs to understand._
+_Because if you have a conversation with me about what's in each document, that's roughly the same conversation you would have with anyone, once you've decided what the person needs to understand._
 
-**Ah, so if they read that...**
+**Ah, so if they read that ...**
 
 _Yeah, it's like them talking to you about it. Well, sort of. It's worth a try. It's got to be better than staring at a mountain of documents and not knowing where to start._
 
@@ -54,9 +54,9 @@ _Yeah, it's like them talking to you about it. Well, sort of. It's worth a try. 
 
 _Promise._
 
-**You'd still need to be able to easily see the conversations about the different documents though?**
+**They'll still need to be able to easily find the conversations about the different documents though?**
 
-_Sure, but I can create a table of contents for the wiki. So people can jump around easily._
+_Sure, but I can create a table of contents for the wiki. So people can see what's there and jump around easily._
 
 **Right, so where do you want to start?**
 
