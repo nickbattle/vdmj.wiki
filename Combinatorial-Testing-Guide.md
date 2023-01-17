@@ -20,7 +20,7 @@ _So can you quickly tell us how the document is structured?_
 
 _Always a good idea._
 
-**and uses that to show the basic principles of how a trace is expanded, and how to use variables to define a range of values to test with. It shows what happens when individual tests fail, and how to reduce a very large set of tests while you're working on your trace.**
+**...and uses that to show the basic principles of how a trace is expanded, and how to use variables to define a range of values to test with. It shows what happens when individual tests fail, and how to reduce a very large set of tests while you're working on your trace.**
 
 _Reduce the set of tests?_
 
