@@ -12,6 +12,6 @@ _I see. So who should read this one?_
 
 _That sounds like most people?_
 
-**It is a very important and powerful aspect of the tools, yes. Most specifications would benefit from testing with traces. At the very least you can create a trace which runs each of the one-shot tests that you've created. The tool can be instructed to run all of your tests in a batch, which is useful.**
+**It is a very important and powerful aspect of the tools, yes. Most specifications would benefit from testing with traces. At the very least you can create a trace which runs each of the one-shot tests that you've created. The tool can then be instructed to run all of your tests in a batch and show you the results, which is useful.**
 
 _It sounds like an interesting area. I'll take a look!_
