@@ -50,7 +50,7 @@ _Okay, good. But usually you wouldn't just be doing basic arithmetic like `1 + 1
 
 **No, with a loaded specification you would typically run a test function, like `print runLifecycle()`. The `print` command is the simplest way to start an evaluation. There are lots of other commands you can use from the interpreter prompt though.**
 
-_So, without listing them all, what sorts of other things can you do in the interpreter?_
+_So, without all the details, what sorts of other things can you do at the interpreter prompt?_
 
 **Well, a `help` command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can generate proof obligations; you can reload a changed specification; or you can quit.**
 
