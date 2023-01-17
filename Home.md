@@ -2,13 +2,13 @@
 
 _I'm just being honest. There's just too much documentation for VDMJ. No one is going to read it._
 
-**Yeah, I get that. But we have to have some written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are 'thin'. Besides, regular users won't want to read code.**
+**Yeah, I get that. But we have to have _some_ written documentation, otherwise all we have is code and that's a tough way to understand any large system. The comments in the code are 'thin'. Besides, regular users won't want to read code.**
 
 _Sure. But there's still a mountain of this stuff. No one knows where to begin!_
 
 **I could write some sort of "Overview" maybe, like a meta-doc?**
 
-_Ugh, that's even worse. It just adds even more documentation._
+_Ugh no, that's even worse. It just adds even more documentation._
 
 **Yeah okay, but what else can I do?**
 
@@ -40,11 +40,11 @@ _I mean, why don't you explain to me what the documents are for and how to use t
 
 **Yeah... still not seeing how that would help?**
 
-_Well then, after you've explained something, we can write up that **explanation** in the wiki_
+_Well then, after you've explained something, we can write up that explanation in the wiki_
 
 **And that helps because... how?**
 
-_Because if you have a conversation with me about what's in the docs, that's roughly the same conversation you would have with anyone, once we've decided what the person wants to understand._
+_Because if you have a conversation with me about what's in the docs, that's roughly the same conversation you would have with anyone, once you've decided what the person needs to understand._
 
 **Ah, so if they read that...**
 
