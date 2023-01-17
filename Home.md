@@ -14,9 +14,9 @@ _Ugh no, that's even worse. It just adds even more documentation._
 
 _It's best if you explain things to people personally._
 
-**Oh right, and how am I supposed to find time to do that?**
+**Oh right, and how am I supposed to do that?**
 
-_I'm just saying it's better when you explain it. But even if you recorded some sort of presentation, no one would sit through the whole thing_
+_I'm just saying it's better when you explain it. But even if you recorded some sort of presentation, no one would sit through the whole thing._
 
 **Hey, are you saying I give boring presentations?**
 
@@ -28,7 +28,7 @@ _I don't know! But when you explain things to people one-to-one, it's really goo
 
 **But that's because I can ask what they need to know and then send them to the right places, and explain the basic idea for them first.**
 
-_Right! That's it. It's good when you explain the basic idea for people, then let them dig into the detail at their own pace._
+_Right, that's it! It's good when you explain the basic idea for people, then let them dig into the detail at their own pace._
 
 **Okay, but I'm still not seeing how this helps with documentation.**
 
