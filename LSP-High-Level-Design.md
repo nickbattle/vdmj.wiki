@@ -36,7 +36,7 @@ _Because DBGP and LSP do the same thing?_
 
 _OK, that makes sense. So then section 2 is the package detail?_
 
-*Quite right. So this is the same format as the main VDMJ HLD, with each package explained and the main classes shown and discussed. It also explains what analysis plugins are all about.**
+**Quite right. So this is the same format as the main VDMJ HLD, with each package explained and the main classes shown and discussed. It also explains what analysis plugins are all about.**
 
 _I'll probably have questions about that too, but let's stick with this document for now. What's in the last section?_
 
