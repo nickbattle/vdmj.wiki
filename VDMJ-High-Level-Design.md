@@ -20,7 +20,7 @@ _Okay, so what comes after the package overview?_
 
 _That is unusual. There must be a good reason to do that?_
 
-**Yes, it's based on what we learned from the Overture project. They took the original VDMJ sources and tried to implement the same thing using "visitors". That was a sensible thing to do - it means things are nicely separated - but it can also get very ugly when you can have a large number of AST classes. So class mapping was introduced in VDMJ version 4 to try to solve those problems.**
+**Yes, it's based on what we learned from the [Overture](https://github.com/overturetool/overture) project. They took the original VDMJ version 3 sources and tried to implement the same thing using "visitors". That was a sensible thing to do - it means things are nicely separated - but it can also get very ugly when you can have a large number of AST classes. So class mapping was introduced in VDMJ version 4 to try to solve those problems.**
 
 _And did it work?_
 
@@ -36,11 +36,11 @@ _Right. So if I wanted to know about the interpreter, I could just go to that se
 
 _So section 2 just covers packages?_
 
-**Yes, though there is an important subsection that covers the "Analysis Packages". These are the packages that are involves with class mapping that I mentioned. These are covered in one subsection, because they all have the same "shape", with different versions for the parser, the typechecker and so on.**
+**Yes, though there is an important subsection that covers all the "Analysis Packages". These are the packages that are involves with class mapping that I mentioned. These are covered in one subsection, because they all have the same "shape", with different versions for the parser, the typechecker and so on.**
 
 _Okay, that that sounds important. Anything else we should know about in section 2?_
 
-**The "Analysis Packages" subsection also desceibes the VDMJ visitor framework. That's quite important too.**
+**Yes, the "Analysis Packages" subsection also describes the VDMJ visitor framework. That's quite important too.**
 
 _Hold on, I thought you said that VDMJ uses class mapping instead of visitors?_
 
@@ -56,15 +56,15 @@ _So what's in the final section 3?_
 
 _So is that how libraries are implemented?_
 
-**Often, yes. Though not all libraries make native calls.**
+**Often, yes. Though not all libraries make native Java calls.**
 
-_Okay. And why would someone be interested in a Java program running the interpreter?_
+_Okay. And why would someone be interested in a Java program running the VDMJ interpreter?_
 
 **Well, for example, this would allow you to create a GUI simulation in Java, with buttons and controls that look like the final environment of your system. But when you click on those GUI controls, you make VDM function calls to a model and get results back that tell you how to update the GUI. So it's about being able to put a friendly front-end on a model, which would allow end-users to try it out without special skills.**
 
 _Oh, I see. That's quite useful then?_
 
-**Only a few projects have used this feature, but yes, in principle it can be very useful.**
+**Only a few projects have used this feature, but yes, in principle it can be very useful to link Java and VDM systems at runtime.**
 
 _Anything else I should know about the design doc?_
 
