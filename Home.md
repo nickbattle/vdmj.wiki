@@ -1,4 +1,4 @@
-# TL;DR ... No one reads the documentation
+# [TL;DR](https://en.wikipedia.org/wiki/TL;DR) ... No one reads the documentation
 
 _I'm just being honest. There's just too much documentation for VDMJ. No one is going to read it._
 
