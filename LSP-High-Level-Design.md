@@ -12,7 +12,7 @@ _So this supports the IDEs, Eclipse and VSCode?_
 
 _Is there an XDebug HLD somewhere?_
 
-**There are a couple of documents you can look at for that, but really this is now a legacy protocol. There's a short [design](../blob/master/dbgp/documentation/DBGPSpec.pdf) and a [guide](../blob/master/dbgpc/documentation/DBGPGuide.pdf) for how to test it via the command line.**
+**There are a couple of documents you can look at for that, but really this is now a legacy protocol. There's a short [design](../blob/master/dbgp/documentation/DBGPDesign.pdf) and a [guide](../blob/master/dbgpc/documentation/DBGPGuide.pdf) for how to test it via the command line.**
 
 _So LSP is much more important?_
 
