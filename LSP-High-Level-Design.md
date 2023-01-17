@@ -8,7 +8,7 @@ _So you'd better explain what LSP is all about._
 
 _So this supports the IDEs, Eclipse and VSCode?_
 
-**Just VSCode. Eclipse uses a different protocol called [_XDebug_](https://xdebug.org/), or the _Debug Protocol (DBGp)_.**
+**Just VSCode. Eclipse uses a different protocol called the _Debug Protocol (DBGp)_, which comes from [XDebug](https://xdebug.org/).**
 
 _Is there an DBGp HLD somewhere?_
 
