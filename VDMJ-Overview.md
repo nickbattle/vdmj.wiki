@@ -1,4 +1,4 @@
-_So VDMJ is a tool for working with [VDM](VDM-Overview) specifications?_
+_So VDMJ is a tool for working with [VDM](VDM-Method) specifications?_
 
 **Yes, that's right.**
 
