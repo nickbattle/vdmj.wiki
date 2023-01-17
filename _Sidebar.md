@@ -14,4 +14,4 @@
   - [External Format Guide](External-Format-Guide)
 - VDMJ Docs for LSP Developers
   - [LSP High Level Design](LSP-High-Level-Design)
-  - [LSP Plugin Writer's Guide](Plugin-Writers-Guide)
+  - [LSP Plugin Writer's Guide](LSP-Plugin-Writers-Guide)
