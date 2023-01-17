@@ -16,11 +16,11 @@ _It's best if you explain things to people personally._
 
 **Oh right, and how am I supposed to find time to do that?**
 
-_Hmmm, even if you recorded some sort of presentation, no one would sit through the whole thing_
+_I'm just saying it's better when you explain it. But even if you recorded some sort of presentation, no one would sit through the whole thing_
 
 **Hey, are you saying I give boring presentations?**
 
-_LOL, yeah. Well okay no, not really, but a recorded presentation would still be way too long. People need a short punchy way to get into the system._
+_LOL, yeah. Well okay no, not really, but a recorded presentation would still be way too long. People need a short punchy way to find out what they need to read._
 
 **Like what?**
 
@@ -48,11 +48,15 @@ _Because if you have a conversation with me about what's in the docs, that's rou
 
 **Ah, so if they read that...**
 
-_Yeah, if they read that, it's like them talking to you about it. Well, sort of. It's worth a try. It's got to be better than staring at a mountain of documents and not knowing where to start._
+_Yeah, it's like them talking to you about it. Well, sort of. It's worth a try. It's got to be better than staring at a mountain of documents and not knowing where to start._
 
 **Okay, it's worth a try. And you'll write it up on the wiki? Because that could be as much work as writing the documents themselves.**
 
 _Promise._
+
+**You'd still need to be able to easily see the conversations about the different documents though?**
+
+_Sure, but I can create a table of contents for the wiki. So people can jump around easily._
 
 **Right, so where do you want to start?**
 
