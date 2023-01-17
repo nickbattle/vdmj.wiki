@@ -2,7 +2,7 @@ _So VDMJ is a tool for working with [VDM](VDM-Overview) specifications?_
 
 **Yes, that's right.**
 
-_Why 'J'?_
+_Why the 'J'?_
 
 **It just indicates that the tool is written in Java.**
 
@@ -16,7 +16,7 @@ _OK, sounds good. So what can it do?_
 
 _Hold on, I haven't written anything yet. Doesn't it let me do that?_
 
-**The command line assumes that you have a complete VDM specification already written. Obviously an IDE will allow you to write one on the fly.**
+**The command line assumes that you have a complete VDM specification already written. But obviously an IDE will allow you to write one on the fly.**
 
 _Okay, but that's pretty basic though? A syntax check, I mean?_
 
@@ -24,7 +24,7 @@ _Okay, but that's pretty basic though? A syntax check, I mean?_
 
 _Typecheck?_
 
-**Yes. A VDM specification is a group of functions that act on data of particular types. You can only do certain things with values of certain types.**
+**Yes. A VDM specification is a collection of functions that act on data of particular types. You can only do certain things with values of certain types.**
 
 _You mean types like numbers and strings?_
 
@@ -40,7 +40,7 @@ _And then?_
 
 _So that's like a normal language interpreter running a program?_
 
-**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at the state of the evaluation and its variables, to find out why you broke a rule.**
+**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at where you are and see the variables, to find out why you broke a rule.**
 
 _Which sounds like a debugger?_
 
@@ -52,7 +52,7 @@ _It's something that will become a program?_
 
 _That sounds really slow?_
 
-**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, model simulations are really slow. But that doesn't matter: we only want to know that the logic is valid.**
+**It always surprises me when I see how fast it actually is. But yes, compared to the final program implementation, model simulations are really slow. But that doesn't matter: we only want to know that the flow of logic is valid.**
 
 _Hmm. So if all of the test simulations pass, you know that the specification of the system is valid, in some sense?_
 
