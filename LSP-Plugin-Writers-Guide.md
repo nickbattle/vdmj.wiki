@@ -68,7 +68,7 @@ _I was expecting more?_
 
 _Because there are so many possibilities?_
 
-**Exactly. If we make it really easy for researchers to build and share plugins, who know where it will take us!**
+**Exactly. If we make it really easy for researchers to build and share plugins, who knows where it will take us!**
 
 _Cool. Well, thanks for going through that. I agree, it sounds awesome._
 
