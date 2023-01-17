@@ -20,15 +20,15 @@ _And presumably I should pass the names of the specification source files that I
 
 _Okay. And VDM specification files are just plain text?_
 
-**That's the default, yes. Though VDMJ can also extract VDM source [from other formats](External-Format-Guide), like LaTeX or Word documents.**
+**That's the default, yes. Though VDMJ can also extract VDM source from other formats, like LaTeX or Word documents.**
 
 _That sounds strange. Why would anyone do that?_
 
-**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could give people the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix.**
+**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could give people the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix directly.**
 
 _Oh yes, nice. And this is described in the User Guide?_
 
-**Briefly, yes. Seven 'external' formats are supported, but the tool can be extended to add more, easily. There's another document about that.**
+**Briefly, yes. Six 'external' formats are supported out of the box, but the tool can be extended to add more, easily. There's [another document](External-Format-Guide) about that.**
 
 _Okay, we can look at that later. But back to the User Guide. What else does it cover?_
 
@@ -40,9 +40,9 @@ _Okay._
 
 _Enter?_
 
-**If you use the `-i` command line option, and there are no syntax or type errors, it will start an interactive session where you can evaluate expressions using the interpreter. So if you ask it to `print 1 + 1` it will say `= 2`. When you've finished your session, you can `quit` to leave the tool.**
+**If you use the `-i` command line option, and there are no syntax or type errors, it will start an interactive session where you can evaluate expressions using the interpreter. So if you ask it to `print 1 + 1` it will say `= 2`. When you've finished your session, you use `quit` to leave the tool.**
 
-_But can I ask it to evaluate one expression without using an interactive prompt - say from a script?_
+_Can I ask it to evaluate one expression without using an interactive prompt - say from a script?_
 
 **Yes, you can pass any expression with the `-e <exp>` option, instead of `-i`. That is equivalent to using `print <exp>` followed by `quit`.**
 
@@ -54,19 +54,19 @@ _So, without all the details, what sorts of other things can you do at the inter
 
 **Well, a `help` command lists them all. But you can list the loaded files and modules; you can run traces; you can check files of assertions; you can run scripts of other commands; you can look at the environment and state data; you can re-initialize the specification; you can manage breakpoints; you can see how much of the specification has been covered by executions; you can generate proof obligations; you can reload a changed specification; or you can quit.**
 
-_Wow! That's a lot. You did that from memory?_
+_Wow! That's a lot. You said that from memory?_
 
 **No, I read the User Guide :-P**
 
-_Okay, fair enough. So does the Guide cover anything else?_
+_Okay, fair enough. So does the User Guide cover anything else?_
 
 **Yeah, after the section about the interpreter, it describes how to use the debugger.**
 
-_Right, you mentioned this before. You can debug a specification, a bit like a normal program?_
+_Okay, you mentioned this before. You can debug a specification, a bit like a normal program?_
 
 **Yes, though remember a VDM evaluation is more complicated than running a simple program: lots of things are being checked for you along the way.**
 
-_These are the pre/postconditions and other things, right?_
+_These are the pre/postconditions and other things?_
 
 **That's right. We usually talk about "model constraints". These are checked all the time as functions are evaluated.**
 
@@ -114,7 +114,7 @@ _But they're different things?_
 
 **Well, yes and no. The specification describes the system; the system implements the specification. So it ought to be possible to compare the behaviour of the model with the real system automatically. Of course, you would have to interpret the abstract results of the VDM to compare them with the real results.**
 
-_But doesn't that mean that the continuous integration build would keep failing, if the system didn't..._
+_But doesn't that mean that the continuous integration build would keep failing, if the system didn't ..._
 
 **Yeah, you've got it. It means you can't check in code that doesn't match the formal specification. Cool huh?**
 
@@ -136,10 +136,10 @@ _So quickly, what's an annotation?_
 
 _Okay, is there anything else?_
 
-**The final section covers internationalization. There are command line options to allow specifications to be written in different encodings, so the tool can be used by Japanese or Greek users, say.**
+**The final section covers internationalization. There are command line options to allow specifications to be written in different character encodings, so the tool can be used by Japanese or Greek users, say.**
 
 _And that all?_
 
-**A couple of appendixes, but yes, that's all.**
+**A couple of appendixes, one explaining VDMJ's Java properties, but yes, that's all.**
 
 _Phew! So there's a lot in the User Guide. Thanks for explaining it all._
