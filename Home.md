@@ -56,7 +56,7 @@ _Promise._
 
 **They'll still need to be able to easily find the conversations about the different documents though?**
 
-_Sure, but I can create a table of contents for the wiki. So people can see what's there and jump around easily._
+_Sure, but I can create a table of conversations on the wiki. So people can see what's there and jump around easily._
 
 **Right, so where do you want to start?**
 
