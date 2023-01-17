@@ -2,9 +2,9 @@ _I thought VDM was all about being precise, so what is the [High Precision Guide
 
 **Well, usually VDMJ uses the standard precision numeric types within Java to do calculations. So all of VDM's integer types are held in 64-bit Java `longs`, and real/rational values are held in Java `doubles`. That is fine for 99% of specifications, which don't need to handle extremely large integers or enormous floating point numbers. But in some rare cases, the Java types are not big enough.**
 
-_That's a surprise! I mean, a 64-bit number is huge._
+_But a 64-bit number is huge! Who would need numbers bigger than that?_
 
-**Yes, true. But for example, I had to produce a specification recently which had "MAX" constants that were unsigned 64-bit quantities. Since Java `longs` are always signed, these constants would not fit using the standard precision build. So I had to move the specification over to the high precision build.**
+**Yes, true. But for example, I had to produce a specification recently which had "MAX" constants that were _unsigned_ 64-bit quantities. Since Java `longs` are always signed, these constants would not fit using the standard precision build. So I had to move the specification over to the high precision build.**
 
 _And what is the high precision build, exactly?_
 
@@ -20,7 +20,7 @@ _Cool. But why do we have to have two separate builds of the tool? Couldn't we d
 
 _And the guide?_
 
-**That just shows the extra options that are available. It amounts to a new `-precision` command line option and a `precision` command in the interpreter for changing it on the fly. The guide is just two pages.**
+**That just shows the extra options that are available. It amounts to a new `-precision` command line option and a `precision` command in the interpreter for changing it on the fly. It's just two pages.**
 
 _There are some very cool examples in the guide too, like Euler's constant shown to 1000 decimal places._
 
