@@ -40,13 +40,13 @@ _Okay, I can see that would help a lot. Is the more?_
 
 _What are they?_
 
-**One show traces for a faulty implementation of the Luhn check digit algorithm. The other shows tests of retail web service.**
+**One shows traces for a faulty implementation of the Luhn check digit algorithm. The other shows traces for a retail web service. Both of them use techniques that are hopefully applicable elsewhere.**
 
 _Okay, those do sound more substantial. Is there more?_
 
-**It gives the formal syntax for traces, talks about support in the various IDEs, and then gives the source listing of the models used in the real world examples. But that all.**
+**Lastly, it gives the formal grammar for traces, talks about support in the various IDEs, and then gives the source listing of the models used in the real world examples. But that all.**
 
-_This really is an interesting area! Somehow it feels like something that hasn't yet been used to its full potential._
+_This really is an interesting area! Somehow it feels like something that hasn't yet been used to its full potential?_
 
 **Yes, I agree. In a sense, the VDM community is still trying to work out what we can do with this. But it is very powerful.**
 
