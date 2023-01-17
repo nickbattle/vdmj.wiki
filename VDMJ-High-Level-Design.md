@@ -24,7 +24,7 @@ _That is unusual. There must be a good reason to do that?_
 
 _And did it work?_
 
-**Yes, very nicely as it happens. There's a paper describing the principles and comparative measurements (see [9] in the design).**
+**Yes, very nicely as it happens. There's a [paper](../blob/master/vdmj/documentation/ClassMappingPaper.pdf) describing the principles and comparative measurements (see [9] in the design).**
 
 _Intriguing. Okay, I'll have a look at that. But what else is covered in the design document?_
 
