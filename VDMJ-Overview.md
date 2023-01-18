@@ -8,7 +8,7 @@ _Why the 'J'?_
 
 _And I think I read somewhere that it's a command line tool?_
 
-**It has a command line interface built-in, yes. But you can also use it via an IDE, like [Eclipse](https://www.overturetool.org/) or [VSCode](https://marketplace.visualstudio.com/items?itemName=overturetool.vdm-vscode).**
+**It has a command line interface built-in, yes. But you can also use it via an IDE, like [Eclipse](https://www.overturetool.org/) or [VSCode](https://github.com/overturetool/vdm-vscode/wiki/Getting-Started).**
 
 _OK, sounds good. So what can it do?_
 
