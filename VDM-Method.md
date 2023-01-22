@@ -96,7 +96,7 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 _So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes? How does that work?_
 
-**Yes, you would do things differently. It mainly affects the start of the project, where the modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/EverythingYouEver.pdf).**
+**Yes, you would do things differently. It mainly affects the start of the project, where the modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/Everything You Ever.pdf).**
 
 _Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
