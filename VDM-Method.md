@@ -94,6 +94,10 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 **Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system.**
 
+_So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes? How does that work?_
+
+**Yes, you would do things differently. It mainly affects the start of the project, where the modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/EverythingYouEver.pdf).**
+
 _Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
 **I'd be happy to give you some pointers, but that's really too complicated for a short discussion. The [Wikipedia VDM](https://en.wikipedia.org/wiki/Vienna_Development_Method) page is a good start, and there are some good books on the subject [here](https://www.overturetool.org/publications/books/).**
