@@ -4,11 +4,11 @@ _You mentioned external formats when we were talking about the [User Guide](User
 
 _Right, that's an interesting idea._
 
-**It means that you only have one official source for the specification, which avoids the pitfall of having an updated document but an out of date specification file.**
+**It means that the specification is a _testable artifact_ And you only have one official source for the specification, which avoids the pitfall of having an updated document but an out of date model file.**
 
 _We've all been there._
 
-**Quite. So out of the box, VDMJ supports various formats - we call them 'external' formats. You can write in Word, LaTeX, ODF, markdown or AsciiDoc.**
+**Quite. So out of the box, VDMJ supports various formats - we call them 'external' formats. You can embed VDM in Word, LaTeX, ODF, markdown or AsciiDoc.**
 
 _What's ODF?_
 
