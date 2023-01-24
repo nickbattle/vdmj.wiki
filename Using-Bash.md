@@ -1,0 +1,20 @@
+It is possible to start VDMJ by running Java directly from a terminal, and passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required, but for most users the simplest VDMJ options have been gathered into a 'bash' script which is distributed with VDMJ:
+```
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmsl -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+
+$ nick@pollux:~> vdmsl
+Usage: /home/nick/bin/vdmsl [--help|-?] [-P] [-A] <VM and VDMJ options>
+-P use high precision VDMJ (4.5.0-P-SNAPSHOT)
+-A use annotation libraries
+Set $VDMJ_VMOPTS and/or $VDMJ_OPTS to set Java/tool options
+Set $VDMJ_VERSION and $VDMJ_PVERSION to change versions
+Set $VDMJ_ANNOTATIONS and/or $VDMJ_CLASSPATH for extensions
+$
+```
+Although the script, under `vdmj/src/main/scripts` is called `vdmsl.sh`, it will start any dialect of VDM, using the filename of the script to set the dialect option. So typically, the script is "linked" (or copied) to three separate files, called `vdmsl`, `vdmpp` and `vdmrt`.
+
+By default, the script will run the latest version of VDMJ using the standard precision jar, including the standard library and cmd-plugins jars on the classpath. The high precision jar can be used by passing `-P` and the standard annotations can be added by passing `-A`.
+
+If you want to add more jars to the classpath, or to run a version other than the latest, or you want to fix certain JVM or VDMJ options, there are several environment variables that you can set, as shown in the `--help` message. You might set these in your `.bashrc` file, for example.
