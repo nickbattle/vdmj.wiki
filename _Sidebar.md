@@ -4,7 +4,7 @@
 - [VDMJ Overview](VDMJ-Overview)
   - [Using bash](Using-Bash)
   - [Using VSCode](Using-VSCode)
-  - [Using Kate Editor](Using-Kate-Editor)
+  - [Using the Kate Editor](Using-the-Kate-Editor)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
