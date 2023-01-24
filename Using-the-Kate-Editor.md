@@ -3,8 +3,9 @@ VDMJ should theoretically be accessible from any IDE or editor environment that 
 Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following steps:
 
 * Under `Settings > Configure Kate...`, go to the "Plugins" section and make sure the "LSP Client" plugin is enabled. If this is not available, look at your OS distribution for how to include it.
-* On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; select `Sources/Zonnon` as the highlighting; use the default indentation mode; set the file extensions to `*.vdmsl`.
-* Add new Filetypes for `Sources/VDM++` and `Sources/VDM-RT`, using `Sources/xHarbour`, `Sources/Vala` as the highlighting and `*.vdmpp`, `*.vdmrt` as their file extensions, respectively.
+* On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; use the default indentation mode; set the file extensions to `*.vdmsl`.
+* Add new Filetypes for `Sources/VDM++` and `Sources/VDM-RT`, using `*.vdmpp` and `*.vdmrt` as their file extensions, respectively.
+* Set the three Filetypes' highlighting mode to a different value, *that is currently unused in the "LSPClient" section's "Default Server Settings"*. I suggest, `Sources/Zonnon`, `Sources/xHarbour` and `Sources/FSharp`.
 * On the "LSP Client" section, under "User Server Settings", add the following JSON:
 ```
 {
@@ -30,7 +31,7 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
     }
 }
 ```
-* Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes. This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new Filetypes. As a compromise, they have arranged to use the highlighting mode as a link between the Filetype/extension pattern and a given LSP server configuration. Unfortunately that means that the selected highlighting mode is also used to highlight keywords. The highlighting for Zonnon, xHarbour and Vala is not ideal (but is unlikely to clash with real use). You can try using a different highlight mode, but remember to change the JSON patterns to match, and make sure all VDM dialects use different highlightingModeRegex's.
+* Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes. This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new Filetypes. As a compromise, they have arranged to use the highlighting mode as a link between the Filetype/extension pattern and a given LSP server configuration. Unfortunately that means that the selected highlighting mode has to be unique and is also used to highlight keywords. The highlighting for Zonnon, xHarbour and FSharp is not ideal (but is unlikely to clash with real use). You can try using a different highlight mode, but remember to change the JSON patterns to match, and make sure all VDM dialects use different highlightingModeRegex's.
 * Note also that `<path to>` has to be replaced in the classpath entries with wherever you have put these jars.
 * You can omit the `-Dlsp.log.*` settings, which write LSP diagnostics to a file in the current folder. But this is very useful to start with, if there are problems!
 * It is a good idea to completely restart Kate, if you change its configuration.
