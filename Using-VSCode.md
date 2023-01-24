@@ -2,4 +2,4 @@ Currently, the most powerful way to use VDMJ is to access it via _Visual Studio 
 
 The extension has an extensive wiki with examples of how to use the tool [here](https://github.com/overturetool/vdm-vscode/wiki).
 
-![VSCode IDE](../blob/master/vdmj/screenshots/vscode.png)
+![VSCode IDE](../blob/master/screenshots/vscode.png)
