@@ -2,6 +2,9 @@
 - [TL;DR](Home)
 - [VDM Method](VDM-Method)
 - [VDMJ Overview](VDMJ-Overview)
+  - [Using bash](Using-Bash)
+  - [Using VSCode](Using-VSCode)
+  - [Using Kate Editor](Using-Kate-Editor)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
