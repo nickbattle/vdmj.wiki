@@ -1,11 +1,11 @@
-It is possible to start VDMJ by running Java directly from a terminal, and passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required. But for users who build VDMJ from the GitHub repository, the simplest VDMJ options have been gathered into a 'bash' script which is distributed with VDMJ:
+It is possible to start VDMJ by running Java directly from a terminal, and passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required. But for users who build VDMJ from the GitHub repository, the most common VDMJ launch options have been gathered into a 'bash' script which is distributed with VDMJ:
 ```
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmsl -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 
 $ vdmsl
-Usage: /home/nick/bin/vdmsl [--help|-?] [-P] [-A] <VM and VDMJ options>
+Usage: vdmsl [--help|-?] [-P] [-A] <VM and VDMJ options>
 -P use high precision VDMJ (4.5.0-P-SNAPSHOT)
 -A use annotation libraries
 Set $VDMJ_VMOPTS and/or $VDMJ_OPTS to set Java/tool options
@@ -24,7 +24,7 @@ Executed in 0.013 secs.
 > q
 Bye
 ```
-Although the script, under `vdmj/src/main/scripts` is called `vdmsl.sh`, it will start any dialect of VDM, using the filename of the script to set the dialect option. So typically, the script is "linked" (or copied) to three separate files, called `vdmsl`, `vdmpp` and `vdmrt`. The script links to jars in the local Maven repository, so it expects a `mvn clean install` to have been executed.
+Although the script, under `<git>/vdmj/src/main/scripts` is called `vdmsl.sh`, it will start any dialect of VDM, using the filename of the script to set the dialect option. So typically, the script is "linked" (or copied) to three separate files, called `vdmsl`, `vdmpp` and `vdmrt`. The script includes jars from the local Maven repository (`$HOME/.m2/repository/etc`), so it expects a `mvn clean install` to have been executed.
 
 By default, the script will run the latest version of VDMJ using the standard precision jar, including the standard library and cmd-plugins jars on the classpath. The high precision jar can be used by passing `-P` and the standard annotations can be added by passing `-A`.
 
