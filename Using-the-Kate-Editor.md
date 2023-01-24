@@ -3,8 +3,8 @@ VDMJ should theoretically be accessible from any IDE or editor environment that 
 Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following steps:
 
 * Under `Settings > Configure Kate...`, go to the "Plugins" section and make sure the "LSP Client" plugin is enabled. If this is not available, look at your OS distribution for how to include it.
-* On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; selection "Sources/FSharp" as the highlighting; use the default indentation mode; set the file extensions to "*.vdmsl".
-* Add new Filetypes for "Sources/VDM++" and "Sources/VDM-RT", using "*.vdmpp" and "*.vdmrt" as the file extensions, respectively.
+* On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; selection `Sources/FSharp as the highlighting; use the default indentation mode; set the file extensions to `*.vdmsl`.
+* Add new Filetypes for "Sources/VDM++" and "Sources/VDM-RT", using `*.vdmpp` and `*.vdmrt` as the file extensions, respectively.
 * On the "LSP Client" section, under "User Server Settings", add the following JSON:
 ```
 {
@@ -31,3 +31,7 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
 }
 ```
 * Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes (Sources/FSharp). This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new Filetypes. As a compromise, they have arranged to use a selected highlighting mode to identify the language/Filetype to use.
+* Note also that the <path to> have to be replaced in the classpath with wherever you have put these jars.
+
+Kate has a similar concept of "project" to VSCode, meaning an arbitrary folder that you open which contains a number of source files, all of the same dialect. So to start Kate with VDMJ, make sure all of your VDM source files are within one root folder (subfolders are allowed), and then use "Open Folder" in the editor to get started. You should be able to see on-the-fly syntax and type checking errors as well as some navigation features. Look on the "LSP Client" menu for options and settings.
+
