@@ -4,7 +4,7 @@ lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /home/nick/eclipse.vdmj/vdmj-s
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmsl -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 
-$ nick@pollux:~> vdmsl
+$ vdmsl
 Usage: /home/nick/bin/vdmsl [--help|-?] [-P] [-A] <VM and VDMJ options>
 -P use high precision VDMJ (4.5.0-P-SNAPSHOT)
 -A use annotation libraries
@@ -12,6 +12,17 @@ Set $VDMJ_VMOPTS and/or $VDMJ_OPTS to set Java/tool options
 Set $VDMJ_VERSION and $VDMJ_PVERSION to change versions
 Set $VDMJ_ANNOTATIONS and/or $VDMJ_CLASSPATH for extensions
 $
+
+$ vdmsl -i test.vdmsl 
+Parsed 1 module in 0.077 secs. No syntax errors
+Type checked 1 module in 0.275 secs. No type errors
+Initialized 1 module in 0.175 secs. 
+Interpreter started
+> p f(10)
+= 3628800
+Executed in 0.013 secs. 
+> q
+Bye
 ```
 Although the script, under `vdmj/src/main/scripts` is called `vdmsl.sh`, it will start any dialect of VDM, using the filename of the script to set the dialect option. So typically, the script is "linked" (or copied) to three separate files, called `vdmsl`, `vdmpp` and `vdmrt`.
 
