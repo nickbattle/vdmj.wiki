@@ -1,0 +1,33 @@
+VDMJ should theoretically be accessible from any IDE or editor environment that supports the _Language Server Protocol_. One such environment is the [Kate](https://kate-editor.org/en-gb/) editor.
+
+Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following steps:
+
+* Under `Settings > Configure Kate...`, go to the "Plugins" section and make sure the "LSP Client" plugin is enabled. If this is not available, look at your OS distribution for how to include it.
+* On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; selection "Sources/FSharp" as the highlighting; use the default indentation mode; set the file extensions to "*.vdmsl".
+* Add new Filetypes for "Sources/VDM++" and "Sources/VDM-RT", using "*.vdmpp" and "*.vdmrt" as the file extensions, respectively.
+* On the "LSP Client" section, under "User Server Settings", add the following JSON:
+```
+{
+    "servers": {
+        "vdmsl": {
+            "command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.level=all", "-Dlsp.log.filename=kate.log", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmsl"],
+            "root": "",
+            "url": "https://github.com/nickbattle/vdmj/lsp",
+            "highlightingModeRegex": "^FSharp$"
+        },
+        "vdmpp": {
+            "command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.level=all", "-Dlsp.log.filename=kate.log", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmpp"],
+            "root": "",
+            "url": "https://github.com/nickbattle/vdmj/lsp",
+            "highlightingModeRegex": "^FSharp$"
+        },
+        "vdmrt": {
+            "command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.level=all", "-Dlsp.log.filename=kate.log", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmrt"],
+            "root": "",
+            "url": "https://github.com/nickbattle/vdmj/lsp",
+            "highlightingModeRegex": "^FSharp$"
+        }
+    }
+}
+```
+* Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes (Sources/FSharp). This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new Filetypes. As a compromise, they have arranged to use a selected highlighting mode to identify the language/Filetype to use.
