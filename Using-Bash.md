@@ -1,8 +1,8 @@
 It is possible to start VDMJ by running Java directly from a terminal, and passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required, but for most users the simplest VDMJ options have been gathered into a 'bash' script which is distributed with VDMJ:
 ```
-lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
-lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
-lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmsl -> /home/nick/eclipse.vdmj/vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
+lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmsl -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 
 $ vdmsl
 Usage: /home/nick/bin/vdmsl [--help|-?] [-P] [-A] <VM and VDMJ options>
