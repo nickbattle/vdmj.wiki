@@ -26,7 +26,7 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
             "command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.level=all", "-Dlsp.log.filename=kate.log", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmrt"],
             "root": "",
             "url": "https://github.com/nickbattle/vdmj/lsp",
-            "highlightingModeRegex": "^Vala$"
+            "highlightingModeRegex": "^FSharp$"
         }
     }
 }
