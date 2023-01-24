@@ -5,8 +5,8 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
 * Under `Settings > Configure Kate...`, go to the "Plugins" section and make sure the "LSP Client" plugin is enabled. If this is not available, look at your OS distribution for how to include it.
 * On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; use the default indentation mode; set the file extensions to `*.vdmsl`.
 * Add new Filetypes for `Sources/VDM++` and `Sources/VDM-RT`, using `*.vdmpp` and `*.vdmrt` as their file extensions, respectively.
-* Set the three Filetypes' highlighting mode to a different value, *that is currently unused in the "LSPClient" section's "Default Server Settings"*. I suggest, `Sources/Zonnon`, `Sources/xHarbour` and `Sources/FSharp`.
-* On the "LSP Client" section, under "User Server Settings", add the following JSON:
+* Set the three Filetypes' highlighting modes to **different values**, that are currently **unused** in the "LSPClient" section's "Default Server Settings". I suggest trying, `Sources/Zonnon`, `Sources/xHarbour` and `Sources/FSharp`.
+* In the "LSP Client" section, under "User Server Settings", add the following JSON:
 ```
 {
     "servers": {
@@ -31,10 +31,10 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
     }
 }
 ```
-* Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes. This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new Filetypes. As a compromise, they have arranged to use the highlighting mode as a link between the Filetype/extension pattern and a given LSP server configuration. Unfortunately that means that the selected highlighting mode has to be unique and is also used to highlight keywords. The highlighting for Zonnon, xHarbour and FSharp is not ideal (but is unlikely to clash with real use). You can try using a different highlight mode, but remember to change the JSON patterns to match, and make sure all VDM dialects use different highlightingModeRegex's.
-* Note also that `<path to>` has to be replaced in the classpath entries with wherever you have put these jars.
+* Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes. This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new _Filetypes_. As a compromise, they have arranged to use the highlighting mode as a link between the Filetype/extension pattern and a given LSP server configuration. Unfortunately that means that the selected highlighting mode has to be unique in the LSP server configuration, and is also used to highlight keywords. The highlighting for Zonnon, xHarbour and FSharp is not ideal. You can try using a different highlight mode, but remember to change the JSON patterns to match, and make sure all VDM dialects use different, unused highlightingModeRegex's.
+* Note also that `<path to>` in the example above has to be replaced in the classpath entries with wherever you have put these jars.
 * You can omit the `-Dlsp.log.*` settings, which write LSP diagnostics to a file in the current folder. But this is very useful to start with, if there are problems!
 * It is a good idea to completely restart Kate, if you change its configuration.
 
-Kate has a similar concept of "project" to VSCode, meaning an arbitrary folder that you open which contains a number of source files, all of the same dialect. So to start Kate with VDMJ, make sure all of your VDM source files are within one root folder (subfolders are allowed), and then use "Open Folder" in the editor to get started. You should be able to see on-the-fly syntax and type checking errors (LSP Client > Switch to Diagnostics Tab) as well as some navigation features . Look on the "LSP Client" menu for options and settings. You can open an individual file, but the LSP server still collects all of the files in the hierarchy in that case, starting from the working directory (where you started Kate).
+Kate has a similar concept of "project" to VSCode, meaning an arbitrary folder that you open which contains a number of source files, all of the same dialect. So to start Kate with VDMJ, make sure all of your VDM source files are within one root folder (subfolders are allowed), and then use "Open Folder" in the editor to get started. You should be able to see on-the-fly syntax and type checking errors (LSP Client > Switch to Diagnostics Tab) as well as some navigation features . Look on the "LSP Client" menu for options and settings. You can open an individual file, but the LSP server still collects all of the files in the hierarchy in that case, starting from the working directory (ie. where you started Kate).
 
