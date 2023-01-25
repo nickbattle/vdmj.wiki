@@ -4,9 +4,9 @@ _So there's a [User Guide](../blob/master/vdmj/documentation/UserGuide.pdf "User
 
 _That's way too long to read, unless it's really useful. So who should bother reading this?_
 
-**Well, I take your point. It's long, but there is a lot to say. It's intended for people who want to work with the command line version of VDMJ. So it doesn't include anything about the IDEs, Eclipse or VSCode.**
+**Well, I take your point. It's long, but there is a lot to say. It's intended for people who want to work with the command line version of VDMJ. So it doesn't include anything about the IDEs, Eclipse or VSCode, or editors.**
 
-_I imagine IDEs are much easier to use though. So who would ever want to use the command line anyway?_
+_I imagine IDEs and editors are much easier to use though. So who would ever want to use the command line anyway?_
 
 **The command line is lightweight, in terms of the load on your machine. Everything comes in a single 2.4Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
 
