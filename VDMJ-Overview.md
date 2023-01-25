@@ -16,7 +16,7 @@ _OK, sounds good. So what can it do?_
 
 _Hold on, I haven't written anything yet. Doesn't it let me do that?_
 
-**The command line assumes that you have a complete VDM specification already written. But obviously an IDE will allow you to write one on the fly.**
+**The command line assumes that you have a complete VDM specification already written. But obviously an IDE or editor will allow you to write one on the fly.**
 
 _Okay, but that's pretty basic though? A syntax check, I mean?_
 
