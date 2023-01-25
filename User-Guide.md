@@ -104,9 +104,9 @@ _Ah! Okay, I get it, that makes more sense._
 
 _But... you've lost me again. JUnit is for Java code testing, it's got nothing to do with VDM?_
 
-**True. But there is a feature of VDMJ that allows you to evaluate VDM functions from within a JUnit test. So, for example, you could write JUnit tests within a Maven framework and have those automatically executed to test your VDM model as part of the build of your system.**
+**True. But there is a feature of VDMJ that allows you to evaluate VDM functions from within a JUnit test. So, for example, you could write JUnit tests within a Maven framework, define VDM tests in a Word document, and have those automatically executed to test your VDM model as part of the build of your system.**
 
-_So hold on... the real system is written in Java. The specification is written in VDM. And I can run tests of both of them from the same Maven POMs?_
+_So hold on... the real system is written in Java. The specification is written in VDM. The tests are written in Word, with embedded VDM. And I can run JUnit tests using the Word document as well as the real system, all from the same Maven POMs?_
 
 **Yes, using the feature described in the User Guide, though I admit this would be for more sophisticated users. The really interesting idea is to try to compare the results of the VDM tests with the equivalent tests in the real system.**
 
