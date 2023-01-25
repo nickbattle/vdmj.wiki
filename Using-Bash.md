@@ -1,4 +1,4 @@
-It is possible to start VDMJ by running Java directly from a terminal, and passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required. But for users who build VDMJ from the GitHub repository, the most common VDMJ launch options have been gathered into a 'bash' script which is distributed with VDMJ:
+It is possible to start VDMJ by running Java directly from a terminal, passing JVM options to set the classpath and so on. This does work, and for very specialized use this may be the best way to set the options required. But for users who build VDMJ from the GitHub repository, the most common VDMJ launch options have been gathered into a 'bash' script which is distributed with VDMJ. So the first step would be to clone this GitHub repository; then you would `mvn clean install` to create the jars and install them locally. Then you can start using the bash script.
 ```
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmpp -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
 lrwxrwxrwx 1 nick users  65 Nov 30  2020 vdmrt -> /vdmj-suite/vdmj/src/main/scripts/vdmsl.sh
