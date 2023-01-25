@@ -24,7 +24,7 @@ _Okay. And VDM specification files are just plain text?_
 
 _That sounds strange. Why would anyone do that?_
 
-**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could give people the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix directly.**
+**Imagine you had a Word document that described a project in plain English, with an Appendix that had a formal definition of various aspects, written in VDM. You could give people the document to read as normal, but you could also pass the same document to VDMJ and run simulations using the appendix directly. So the document becomes a testable artifact.**
 
 _Oh yes, nice. And this is described in the User Guide?_
 
