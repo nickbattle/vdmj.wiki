@@ -4,7 +4,7 @@ _You mentioned external formats when we were talking about the [User Guide](User
 
 _Right, that's an interesting idea._
 
-**It means that the specification is a _testable artifact_ And you only have one official source for the specification, which avoids the pitfall of having an updated document but an out of date model file.**
+**It means that the specification is a _testable artifact_. And you only have one official source for the specification, which avoids the pitfall of having an updated document but an out of date model file.**
 
 _We've all been there._
 
