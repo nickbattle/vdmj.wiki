@@ -33,6 +33,10 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
 ```
 * Note that the `highlightingModeRegex` field is a regex that matches the highlighting mode that we selected for the Filetypes. This is a limitation of Kate, which cannot easily add new _languages_, even though you can add new _Filetypes_. As a compromise, they have arranged to use the highlighting mode as a link between the Filetype/extension pattern and a given LSP server configuration. Unfortunately that means that the selected highlighting mode has to be unique in the LSP server configuration, and is also used to highlight keywords. The highlighting for Zonnon, xHarbour and FSharp is not ideal. You can try using a different highlight mode, but remember to change the JSON patterns to match, and make sure all VDM dialects use different, unused highlightingModeRegex's.
 * Note also `kate-lsp.sh` must be on your `$PATH`. It is released under `<git>/lsp/src/main/scripts` and links to jars in the Maven repository.
+* If you're using Windows, or don't have access to `bash`, you can use Java directly as follows (for "-vdmsl"):
+```
+"command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.filename=kate.log", "-Dlsp.log.level=all", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmsl"],
+```
 * You can omit the `-Dlsp.log.*` settings, which write LSP diagnostics to a file in the current folder. But this is very useful to start with, if there are problems!
 * The `kate-lsp.sh` script can be passed a `-P` option, to select high precision.
 * It is a good idea to completely restart Kate, if you change anything in its configuration.
