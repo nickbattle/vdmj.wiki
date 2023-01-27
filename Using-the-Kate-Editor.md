@@ -38,7 +38,7 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
 "command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.filename=kate.log", "-Dlsp.log.level=all", "-cp", "<path to>/vdmj-4.5.0.jar:<path to>/annotations-4.5.0.jar:<path to>/lsp-4.5.0.jar:<path to>/stdlib-4.5.0.jar", "lsp.LSPServerStdio", "-vdmsl"],
 ```
 * You can omit the `-Dlsp.log.*` settings, which write LSP diagnostics to a file in the current folder. But this is very useful to start with, if there are problems!
-* The `kate-lsp.sh` script can be passed a `-P` option, to select high precision.
+* The `kate-lsp.sh` script can be passed a `-P` option, to select high precision. If you are using Windows, change all the jars in the "command" to use the "-P" versions.
 * It is a good idea to completely restart Kate, if you change anything in its configuration.
 
 Kate has a similar concept of "project" to VSCode, meaning an arbitrary folder that you open which contains a number of source files, all of the same dialect. So to start Kate with VDMJ, make sure all of your VDM source files are within one root folder (subfolders are allowed), and then use "Open Folder" in the editor to get started. You should be able to see on-the-fly syntax and type checking errors (LSP Client > Switch to Diagnostics Tab) as well as some navigation features . Look on the "LSP Client" menu for options and settings. You can open an individual file, but the LSP server still collects all of the files in the hierarchy in that case, starting from the current working directory (ie. where you started Kate).
