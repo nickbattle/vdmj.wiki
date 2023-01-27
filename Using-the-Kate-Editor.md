@@ -35,7 +35,7 @@ Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following
 * Note also `kate-lsp.sh` must be on your `$PATH`. It is released under `<git>/lsp/src/main/scripts` and links to jars in the Maven repository.
 * If you're using Windows, or don't have access to `bash`, you can use Java directly as follows (for "-vdmsl"):
 ```
-"command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.filename=kate.log", "-Dlsp.log.level=all", "-cp", "<path to>/vdmj-4.5.0-SNAPSHOT.jar:<path to>/annotations-4.5.0-SNAPSHOT.jar:<path to>/lsp-4.5.0-SNAPSHOT.jar:<path to>/stdlib-4.5.0-SNAPSHOT.jar", "lsp.LSPServerStdio", "-vdmsl"],
+"command": ["java", "-Xmx3000m", "-Xss1m", "-Dlsp.log.filename=kate.log", "-Dlsp.log.level=all", "-cp", "<path to>/vdmj-4.5.0.jar:<path to>/annotations-4.5.0.jar:<path to>/lsp-4.5.0.jar:<path to>/stdlib-4.5.0.jar", "lsp.LSPServerStdio", "-vdmsl"],
 ```
 * You can omit the `-Dlsp.log.*` settings, which write LSP diagnostics to a file in the current folder. But this is very useful to start with, if there are problems!
 * The `kate-lsp.sh` script can be passed a `-P` option, to select high precision.
