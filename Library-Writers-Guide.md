@@ -8,7 +8,7 @@ _Is that a common thing to do?_
 
 _Is it difficult to write a library?_
 
-**No, not at all. You have to write methods in a particular way in Java and then match those as functions or operations in VDM using `is not yet specified` as the body. If you want a library to be used by VSCode, you also need to include a META-INF file in a particular format. But that's all.**
+**No, not at all. If you want to link to native Java, you have to write your Java methods in a particular way and then match those as functions or operations in VDM using `is not yet specified` as the body. Libraries written in pure VDM don't need to do anything special. If you want a library to be used by the VSCode extension, you need to include a special META-INF file in a particular format. But that's all.**
 
 _And the standard libraries are the same?_
 
