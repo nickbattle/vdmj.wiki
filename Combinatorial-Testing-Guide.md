@@ -40,7 +40,7 @@ _Okay, I can see that would help a lot. Is the more?_
 
 _What are they?_
 
-**One shows traces for a faulty implementation of the _Luhn_ check digit algorithm. The other shows traces for an [ARTS](https://en.wikipedia.org/wiki/Association_for_Retail_Technology_Standards) retail web service. Both of them use techniques that are hopefully applicable elsewhere.**
+**One shows traces for a faulty implementation of the _[Luhn](https://en.wikipedia.org/wiki/Luhn_algorithm)_ check digit algorithm. The other shows traces for an _[ARTS](https://en.wikipedia.org/wiki/Association_for_Retail_Technology_Standards)_ retail web service. Both of them use techniques that are hopefully applicable elsewhere.**
 
 _Okay, those do sound more substantial. Is there more?_
 
