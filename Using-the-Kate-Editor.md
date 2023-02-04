@@ -3,7 +3,8 @@ VDMJ should theoretically be accessible from any IDE or editor environment that 
 Configuring Kate to use VDMJ for VDM-SL, VDM++ and VDM-RT requires the following steps:
 
 * Under `Settings > Configure Kate...`, go to the "Plugins" section and make sure the "LSP Client" plugin is enabled. If this is not available, look at your OS distribution for how to install it.
-* On the "LSP Client" section, under the "Client Settings" tab, tick `Incrementally synchonise documents with LSP server`.
+* On the "LSP Client" section, under the "Client Settings" tab, set the options as follows:
+![Kate Configuration](images/KateConfig.png)
 * On the "Open/Save" section, under the "Modes & Filetypes" tab, use the "New" button to create a new Filetype called "VDM-SL" in the Section "Sources"; use the default indentation mode; set the file extensions to `*.vdmsl`.
 * Similarly, add new Filetypes for `Sources/VDM++` and `Sources/VDM-RT`, using `*.vdmpp` and `*.vdmrt` as their file extensions, respectively.
 * Set the three new Filetypes' highlighting modes to **different values**, that are currently **unused** in the "LSPClient" section's "Default Server Settings". I suggest trying `Sources/Zonnon`, `Sources/xHarbour` and `Sources/FSharp`. This is explained below!!
