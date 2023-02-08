@@ -1,4 +1,4 @@
-# Neovim setup for VDMJ language server
+## Language server setup
 
 Both `vim` and `neovim` can detect the various VDM file types out of the box.
 Furthermore, the [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)
