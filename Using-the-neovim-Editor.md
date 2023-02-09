@@ -66,4 +66,4 @@ dap.configurations.vdmsl = {{
 }}
 
 ```
-Many thanks to Alessandro Pezzoni (alessandro.pezzoni@anaplan.com) for contributing this page.
+_Many thanks to Alessandro Pezzoni (alessandro.pezzoni@anaplan.com) for contributing this page._
