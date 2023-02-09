@@ -12,7 +12,7 @@ _I imagine IDEs and editors are much easier to use though. So who would ever wan
 
 _OK, I see. So obviously I could read the User Guide for the details, but roughly what does the document tell me?_
 
-**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by not passing any, like `java -jar vdmj-4.n.n.jar`.**
+**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by using the help option, like `java -jar vdmj-4.n.n.jar -help`.**
 
 _And presumably I should pass the names of the specification source files that I want to use too?_
 
