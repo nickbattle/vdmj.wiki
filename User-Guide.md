@@ -32,7 +32,7 @@ _Oh yes, nice. And this is described in the User Guide?_
 
 _Okay, we can look at that later. But back to the User Guide. What else does it cover?_
 
-**It explains that syntax and type checking happens automatically, and that there are no options for those phases, other than suppressing warnings.**
+**It explains that syntax and type checking happens automatically, and that there are a few options for those phases, like choosing a language version, strict parsing or suppressing warnings.**
 
 _Okay._
 
