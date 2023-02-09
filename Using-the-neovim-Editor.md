@@ -64,4 +64,6 @@ dap.configurations.vdmsl = {{
   name = 'Launch VDM Debug',
   noDebug = false,
 }}
+
 ```
+Many thanks to Alessandro Pezzoni (alessandro.pezzoni@anaplan.com) for contributing this page.
