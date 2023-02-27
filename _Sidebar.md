@@ -16,6 +16,7 @@
   - [Annotation Guide](Annotation-Guide)
   - [Library Writer's Guide](Library-Writers-Guide)
   - [External Format Guide](External-Format-Guide)
+  - [VDMJ Plugin Writer's Guide](VDMJ-Plugin-Writers-Guide)
 - VDMJ Docs for LSP Developers
   - [LSP High Level Design](LSP-High-Level-Design)
   - [LSP Plugin Writer's Guide](LSP-Plugin-Writers-Guide)
