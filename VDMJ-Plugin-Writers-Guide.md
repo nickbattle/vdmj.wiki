@@ -1,4 +1,4 @@
-_A plugin sounds like something to can add to VDMJ. So the [VDMJ Plugin Writer's Guide](../blob/master/vdmj/documentation/PluginWritersGuide.pdf) explains that?_
+_A plugin sounds like something you can add to VDMJ. So the [VDMJ Plugin Writer's Guide](../blob/master/vdmj/documentation/PluginWritersGuide.pdf) explains that?_
 
 **Basically, yes. A plugin here means an "Analysis Plugin". You can add plugins to command line VDMJ, or to the LSP server. There is a plugin guide for each.**
 
@@ -28,11 +28,11 @@ _And it's different for LSP?_.
 
 _Ah, yes, I see. So the internals are different because of this?_
 
-**Only slightly, but the plugins for the command line can be much simpler because you know that the parse/check/init phase will only happen once. It also means that there are fewer types of event being sent in the command line world. There isn't an event for saving a file, for example.**
+**Only slightly, but plugins for the command line can be much simpler because you know that the parse/check/init phase will only happen once. It also means that there are fewer types of event being sent in the command line world. There isn't an event for saving a file, for example.**
 
 _Right. So command line plugins are easier to write?_
 
-**I would say so, yes.**
+**I would say so, yes. The VDMJ Plugin Writer's Guide is smaller than the one for LSP plugins (16 pages, rather than 21)**
 
 _Any other important differences?_
 
