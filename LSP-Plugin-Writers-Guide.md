@@ -1,8 +1,8 @@
-_So a plugin sounds like something to can add to LSP. So the [Plugin Writer's Guide](../blob/master/lsp/documentation/PluginWritersGuide.pdf) explains that?_
+_We talked about plugins for [VDMJ](VDMJ-Plugin-Writers-Guide), so I'm guessing an LSP plugin is the same idea in LSP. So the [LSP Plugin Writer's Guide](../blob/master/lsp/documentation/PluginWritersGuide.pdf) explains that?_
 
-**Basically, yes. A plugin here means an "Analysis Plugin".**
+**Basically, yes. As with VDMJ, plugin here means an "Analysis Plugin".**
 
-_This has been mentioned before, in the [VDMJ HLD](VDMJ-High-Level-Design), I think?_
+_This was also mentioned in the [VDMJ HLD](VDMJ-High-Level-Design), I think?_
 
 **Well, that's part of it yes. The idea is that an "analysis" is a separate phase of processing that a VDM specification can be subject to. Some analyses are built-in, like the syntax and type checking; some are written externally and added as plugins in separate jars.**
 
