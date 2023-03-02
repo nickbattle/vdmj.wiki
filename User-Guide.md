@@ -8,11 +8,19 @@ _That's way too long to read, unless it's really useful. So who should bother re
 
 _I imagine IDEs and editors are much easier to use though. So who would ever want to use the command line anyway?_
 
-**The command line is lightweight, in terms of the load on your machine. Everything comes in a single 2.4Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
+**The command line is lightweight, in terms of the load on your machine. The core functionality comes in a single 2.4Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
 
 _OK, I see. So obviously I could read the User Guide for the details, but roughly what does the document tell me?_
 
-**It starts by showing you all the command line options, for starting the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by using the help option, like `java -jar vdmj-4.n.n.jar -help`.**
+**It starts by telling you about how to install the [distribution ZIP](https://github.com/nickbattle/vdmj/releases).**
+
+_But you said it was a single jar?_
+
+**The ZIP contains that jar, yes. But it also contains libraries and documents and a useful script called _vdmj.sh_ for running the tool as well. So you just unzip this somewhere, put that folder on your $PATH, and you're ready to go.**
+
+_Ah, okay. Then the Guide shows me how to use it?_
+
+**Right. So after the installation section, it shows you all the command line options, for running the tool. Some are mandatory, like the dialect of VDM to use; others are optional, like whether you want to start the interpreter or suppress warnings and so on. You can see a list of options by using the help option, like `java -jar vdmj-4.n.n.jar -help`.**
 
 _And presumably I should pass the names of the specification source files that I want to use too?_
 
