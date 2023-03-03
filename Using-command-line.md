@@ -1,6 +1,6 @@
 One simple way to start using VDMJ is to install the distribution and start the tool from a terminal.
 
-The VDMJ [distribution](https://github.com/nickbattle/vdmj/releases) is a ZIP file containing all of the necessary jars and documentation. Unzip this in a convenient location and then include that folder in your shell's PATH. You will then be able to run a shell script called `vdmj.sh` which gathers all of the necessary jars and starts Java for you.
+The VDMJ [distribution](https://github.com/nickbattle/vdmj/releases) is a ZIP file containing all of the necessary jars and documentation. Unzip this in a convenient location and then include that folder in your shell's PATH. You will then be able to run a bash shell script called `vdmj.sh` which gathers all of the necessary jars and starts Java for you.
 ```
 PATH=$PATH:~/vdmj-suite-4.5.0/
 
@@ -26,20 +26,23 @@ Interpreter started
 Executed in 0.009 secs.
 >
 ```
-The `vdmj.sh` script works with `bash`. If you do not have this shell available (it can be [installed](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/) on Windows machines), you can alternatively start VDMJ by calling Java directly. For simple use, you need only use the main VDMJ jar; for more complex use, you need to append other jars from the distribution on your classpath and specify the main class as "VDMJ" in the default package. For example:
+The `vdmj.sh` script uses `bash`. If you do not have this shell available (it is available on Macs, and can be [installed](https://www.howtogeek.com/249966/how-to-install-and-use-the-linux-bash-shell-on-windows-10/) on Windows machines), you can alternatively start VDMJ by calling Java directly. For simple use, you can use the main VDMJ jar; for more complex use, you must append other jars from the distribution on your classpath and specify the main class as "VDMJ" in the default package. For example:
 ```
 nick@cube> java -jar vdmj-4.5.0.jar 
 You did not identify any source files
 
-nick@cube> java -jar vdmj-4.5.0.jar -vdmsl -i
+nick@cube> java -jar vdmj-4.5.0.jar -vdmsl -i test.vdmsl
+Parsed 2 modules in 0.057 secs. No syntax errors
+Type checked 2 modules in 0.135 secs. No type errors and no warnings
+Initialized 2 modules in 0.156 secs. No init errors
 Interpreter started
-> p 1+1
+> p f(1)
 = 2
 Executed in 0.009 secs. 
 > q
 Bye
 
-nick@cube> java -cp vdmj-4.5.0.jar:annotations-4.5.0.jar:cmd-plugins-4.5.0.jar:stdlib-4.5.0.jar VDMJ -annotations -i test.vdm
+nick@cube> java -cp vdmj-4.5.0.jar:annotations-4.5.0.jar:cmd-plugins-4.5.0.jar:stdlib-4.5.0.jar VDMJ -annotations -i test2.vdmsl
 Parsed 1 module in 0.103 secs. No syntax errors
 Type checked 1 module in 0.313 secs. No type errors
 Initialized 1 module in 0.292 secs. No init errors
