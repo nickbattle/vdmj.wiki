@@ -2,7 +2,7 @@
 - [TL;DR](Home)
 - [VDM Method](VDM-Method)
 - [VDMJ Overview](VDMJ-Overview)
-  - [Using bash](Using-Bash)
+  - [Using command line](Using-command-line)
   - [Using VSCode](Using-VSCode)
   - [Using the Kate Editor](Using-the-Kate-Editor)
   - [Using the neovim Editor](Using-the-neovim-Editor)
