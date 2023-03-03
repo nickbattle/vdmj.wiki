@@ -50,3 +50,9 @@ Interpreter started
 > q
 Bye
 ```
+Note that there are two builds of VDMJ, one that uses standard 64-bit precision arithmetic, and one that uses high-precision. The high-precision distribution file has a version that includes `-P`, both in the ZIP name and in the extracted folder. So you can install both versions of VDMJ at the same time, as long as you are careful to only use jar(s) from one location at runtime - don't try to mix jars.
+
+The high-precision jar add a `-precision` command line option and interactive command to set the decimal precision you want:
+```
+
+```
