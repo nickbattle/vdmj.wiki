@@ -146,7 +146,7 @@ _Okay, is there anything else?_
 
 **The final section covers internationalization. There are command line options to allow specifications to be written in different character encodings, so the tool can be used by Japanese or Greek users, say.**
 
-_And that all?_
+_And that's all?_
 
 **A couple of appendixes, one explaining VDMJ's Java properties, but yes, that's all.**
 
