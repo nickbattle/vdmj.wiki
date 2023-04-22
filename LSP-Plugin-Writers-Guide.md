@@ -40,7 +40,7 @@ _Okay. And what comes after the overview?_
 
 _Hook into?_
 
-**Plugins register to handle various event types. So even if the main type check plugin is handling _CheckPrepareEvents_, yours can handle it too and use it to prepare for its own checking phase. Event subscribers are invoked in a well defined order.**
+**Plugins register to handle various event types. So even if the main type check plugin is handling _CheckPrepareEvents_, yours can handle it too and use it to prepare for its own checking phase. Event subscribers are invoked in a well defined priority order.**
 
 _Okay, that sounds useful. What's after that?_
 
