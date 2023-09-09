@@ -194,7 +194,7 @@ _Hmmm. I was hoping this would prove things. That's an important part of using f
 
 _So `qc` can't really prove anything?_
 
-**Actually, there are some cases where it can prove POs. This is when POs follow very simple patterns which are known always to be true. So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following...**
+**It can definitely _disprove_ POs. There are also some cases where it can prove POs. This is when POs follow very simple patterns which are known always to be true. So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
 > pog
 Generated 1 proof obligation:
@@ -213,7 +213,7 @@ PO #1, TRIVIAL by x in set s => x in set s
 
 _So why didn't that work with the precondition?_
 
-**Ah yes, that's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't quickly tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
+**That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't quickly tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
 _Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
 
@@ -221,7 +221,7 @@ _Okay, so QuickCheck is small and fast and tries to help find problems, but ulti
 
 _Strategy?_
 
-**Yes. `qc` uses several strategies to find counterexamples. There are three of them built into the tool, which you can see with `-help`:**
+**So `qc` uses several strategies to find counterexamples. There are three of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
@@ -232,19 +232,19 @@ Disabled strategies (add with -p <name>):
   fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
 >
 ```
-**So that shows the general usage, and that there are two enabled strategies ("search" and "random") and one disabled one ("fixed").**
+**So that shows the general usage, and that there are two enabled strategies ("search" and "random") and one disabled one ("fixed"). More strategies can be added as plugins.**
 
 _Why would you disable a strategy?_
 
-**You might choose to disable strategies that are very specialized. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work, but it would not be as quick.**
+**You might choose to disable strategies that are very specialized or expensive to run. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
 
 _Okay, I see. What does the "search" strategy do?_
 
-**It takes a different approach. Instead of generating lots of values for each forall binding, it looks at the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0`, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
+**It takes a different approach. Instead of generating lots of values for each forall binding, it searches the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0`, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
 
 _Okay, I see that. And what do those extra options do, like `-random:size`?_
 
-**The `size` option sets the number of values to generate. It defaults to a small value like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more...**
+**The `size` option sets the number of values to generate. The size defaults to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more...**
 ```
 > qc -random:size 10000
 PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
@@ -262,7 +262,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-**So you see here that the 10000 value one took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it has to expand all the values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size, if you have time.**
+**So you see here that the 10000 value one took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it had to expand all 10000 values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size, if you have time.**
 
 _Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
@@ -270,7 +270,7 @@ _Hmm, so using a larger size is more likely to find a counterexample, but it wil
 
 _I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
 
-**The idea is that the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
+**The idea is that the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own values.**
 
 _Ah! So that's what the `-fixed:create` does?_
 
