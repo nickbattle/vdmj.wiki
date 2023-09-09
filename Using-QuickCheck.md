@@ -238,9 +238,13 @@ _Why would you disable a strategy?_
 
 **You might choose to disable strategies that are very specialized. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work, but it would not be as quick.**
 
-_Okay, I see. And what do those extra options do, like `-random:size`?_
+_Okay, I see. What does the "search" strategy do?_
 
-**The `size` option sets the number of values to generate. It defaults to a small value like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more.**
+**It takes a different approach. Instead of generating lots of values for each forall binding, it looks at the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0`, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
+
+_Okay, I see that. And what do those extra options do, like `-random:size`?_
+
+**The `size` option sets the number of values to generate. It defaults to a small value like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more...**
 ```
 > qc -random:size 10000
 PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
@@ -266,7 +270,7 @@ _Hmm, so using a larger size is more likely to find a counterexample, but it wil
 
 _I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
 
-**The idea is that the fixed strategy uses fixed values, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
+**The idea is that the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
 
 _Ah! So that's what the `-fixed:create` does?_
 
@@ -289,11 +293,11 @@ $
 ```
 _Okay wait, why is that `-p fixed` there?_
 
-**Remember, the "fixed" strategy is disabled by default. The `-p fixed` enables it for this run. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
+**Remember, the "fixed" strategy is disabled by default. So the `-p fixed` enables it for this run. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
 
 _I see. And I can see you've listed the "ranges.qc", but I was expecting to see VDM values?_
 
-**But if you see the `qc` output, it says it created two _default_ values in the ranges.qc file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
+**But if you look at the `-fixed:create` output, it says it created two _default_ values in the ranges.qc file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
 ```
 -- in 'DEFAULT' (test.vdm) at line 3:16
 s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
@@ -313,7 +317,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 **Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
 
-_Okay, that makes sense. So you can also give PO numbers to `qc`, it said?_
+_Okay, that makes sense. And you can also give PO numbers to `qc`, it said?_
 
 **Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s).**
 
