@@ -1,15 +1,14 @@
 _So QuickCheck sounds like something that won't take long to explain?_
 
-**Well, the basics are pretty quick yes, but really the name really means that checks are performed quickly.**
+**Well, the basics are pretty quick yes, but the name really means that checks are performed quickly.**
 
 _Okay, so what checks are we talking about here?_
 
-**Do you remember what a Proof Obligation is, sometimes called a "PO"?**
+**Do you remember what a _Proof Obligation_ is, sometimes called a "PO"?**
 
 _Mmmm, yeah you did mention that, but... why don't you remind me?_
 
-**Sure. We'll need an example to work with anyway, so let start with that. So imagine you had this very small specification, with just one function**
-
+**Sure. We'll need an example to work with anyway, so let start with that. So imagine you had this very small specification, with just one function:**
 ```
 functions
     f: seq of nat * nat -> nat
@@ -17,9 +16,9 @@ functions
 ```
 _That's pretty small. But it's also pointless, surely? Calling `f(s, i)` is just the same as using `s(i)`?_
 
-**Yes, it's just a simple example to show you what QuickCheck does. As you say, all this function does is return the ith element of the sequence passed in. So can you see anything wrong with this spec?**
+**Yes, it's just a simple example to show you how QuickCheck works. As you say, all this function does is return the i'th element of the sequence passed in. So can you see anything wrong with this spec?**
 
-_Well, not really. I mean, it just returns the ith element. It looks fine._
+_Well, not really. I mean, it just returns the i'th element. It looks fine._
 
 **So what would happen if I passed and empty sequence?**
 
@@ -33,11 +32,11 @@ _Right, yeah okay, it would fail. But why don't the language tools tell me about
 
 _That's quite a big BUT there. We're building formally defined systems, so we can't depend on users "being careful", surely?_
 
-**Absolutely not. So the tools tell you about this.**
+**Absolutely not. So the tools can tell you about this.**
 
 _I thought you said they didn't?_
 
-**The default type checking and so on doesn't raise this issue, because as I said, it "isn't wrong". But there is another level of checking that the tools do give you. In cases like this, the tools will produce "Proof Obligations" that effectively define what callers of this function must guarantee.**
+**The default parse and typecheck doesn't raise this issue, because as I said, it "isn't wrong". But there is another level of checking that the tools can give you. In cases like this, the tools can produce "Proof Obligations" that effectively define what callers of this function must guarantee.**
 
 _You've mentioned the Proof Obligation Generator before, I remember._
 
@@ -45,7 +44,7 @@ _You've mentioned the Proof Obligation Generator before, I remember._
 
 _So what does a Proof Obligation look like?_
 
-**Let's try with the example:**
+**Let's try with the example. You generate POs with the "pog" command:**
 ```
 > pog
 Generated 1 proof obligation:
@@ -57,7 +56,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 ```
 _Alright, hold on... that's just a VDM-SL expression?_
 
-**We like to eat our own dogfood. But what is it saying?**
+**We like to eat our own dogfood. But can you see what it is saying?**
 
 _So it's a boolean expression for a start..._
 
@@ -77,7 +76,7 @@ _But it isn't true, surely?_
 
 _Well, just look at it. It's saying that all numbers are valid indexes for all sequences. That's rubbish. 12345 isn't a valid index of [1,2] for example, and zero isn't a valid index of anything. So it's obviously false._
 
-**Exactly. You know that the obligation isn't _provable_ because you can think of a _counterexample_. That's definitely a way to show that an obligation cannot be met or discharged or proved or whatever you want to say.**
+**Exactly. You know that the obligation isn't _provable_ because you can think of a _counterexample_. That's definitely a way to show that an obligation cannot be met or discharged or proved or whatever you want to call it.**
 
 _Okay, so the PO generator will show you the obligations, and then you have to try to think of counterexamples?_
 
@@ -85,7 +84,7 @@ _Okay, so the PO generator will show you the obligations, and then you have to t
 
 _But can't the tools do that for me?_
 
-**Sometimes, yes. This is what QuickCheck does. It tries to quickly find counterexamples to a list of Proof Obligations.**
+**Sometimes, yes. That is what QuickCheck does. It tries to quickly find counterexamples to a list of Proof Obligations.**
 
 _Ah! Yes, I see. So could QuickCheck find a counterexample here?_
 
@@ -104,15 +103,23 @@ _Wow, that's quick!_
 
 _And `qc` just means QuickCheck?_
 
-**Yes, you can actually call it `quickcheck` if you enjoy typing, but... we're trying to be quick here.**
+**Yes, you can actually use `quickcheck` if you enjoy typing, but... we're trying to be quick here.**
 
 _So hold on, let me try to understand what it's saying. The PO "failed" - that's failed to verify in some way, I guess - and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`. Brilliant!_
 
 **Right, so we quickly identified a problem. But what should we do about it?**
 
+_Why do we have to do anything about it?_
+
+**If you leave it as it stands, and someone calls this function without meeting this obligation (and nothing is forcing them to), the specification will give undefined behaviour (in the real world, a system will crash). So until this is fixed, you're depending on the specifier being careful. That's not good!**
+
+_Yeah, okay I get that. So we have to tweak the spec somehow?_
+
+**Yes, but how?**
+
 _Hmmm. Well, that PO will never be true, so we have to change the spec so that it doesn't generate this PO, or perhaps doesn't generate any POs?_
 
-**Basically, yes. Either we have to tweak the spec so that it generates a PO that is always true, or ideally so that there are simply no obligations placed on us. That will then have "tightened" the specification to the point where we are sure that it will always do what we expect, instead of giving undefined behaviour for some inputs. As you said before, this is a formal specification, so it should be well defined.**
+**Basically, yes that's right. Either we have to tweak the spec so that it generates a PO that is always true, or so that there are simply no obligations placed on us. That will then have "tightened" the specification to the point where we are sure that it will always do what we expect, instead of giving undefined behaviour for some inputs. As you said before, this is a formal specification, so it should be well defined.**
 
 _So what can we tweak to fix this?_
 
@@ -124,7 +131,7 @@ _So we can tighten them?_
 
 _Hmm. One thing I thought of when you mentioned passing zero. The index to a sequence in VDM starts at 1. So really the `i` parameter ought to be a `nat1`. Would that be enough?_
 
-**Let's try that! Here's the new obligation and `qc` result...**
+**Let's try that. Here's the new obligation and `qc` result...**
 
 ```
 > pog
@@ -144,9 +151,9 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-_Ah okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why five??_
+_Ah okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why 5??_
 
-**Yeah, it looks strange. It's because `qc` is using a random strategy to try to find counterexamples. It isn't completely random, but as long as it find _any_ counterexample that causes the PO to fail, that is good enough.**
+**Yeah, it looks strange. It's because `qc` is using a random strategy to try to find counterexamples. It isn't completely random, but as long as it finds _any_ counterexample that causes the PO to fail, that is good enough.**
 
 _Okay. But we're still not done fixing the spec then? We still have to fix that obligation?_
 
@@ -183,7 +190,7 @@ _But if there are no counterexamples, it must always be true, surely?_
 
 _Hmmm. I was hoping this would prove things. That's an important part of using formal specification, right?_
 
-**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a difficult process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have simply missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck "PASS" is not the same as a proof. It's necessary, but not sufficient.**
+**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a non-trivial process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck "PASS" is not the same as a proof. It's necessary, but not sufficient.**
 
 _So `qc` can't really prove anything?_
 
@@ -206,16 +213,15 @@ PO #1, TRIVIAL by x in set s => x in set s
 
 _So why didn't that work with the precondition?_
 
-**Ah yes, that's because the precondition causes `pre_f(s, i)` as the test in the PO. So `qc` can't tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
+**Ah yes, that's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't quickly tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
 _Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
 
-**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. The tool already allows a return status of "PROVED" from a strategy, so we "just" have to write a strategy that will call out to a more powerful solver.**
+**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. The tool already allows a status of "PROVED" from a strategy, so we "just" have to write a strategy that will call out to a more powerful solver.**
 
-_Strategies?_
+_Strategy?_
 
 **Yes. `qc` uses several strategies to find counterexamples. There are three of them built into the tool, which you can see with `-help`:**
-
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
@@ -234,8 +240,7 @@ _Why would you disable a strategy?_
 
 _Okay, I see. And what do those extra options do, like `-random:size`?_
 
-**The `size` option sets the number of values to generate. It defaults to a small value, like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values.**
-
+**The `size` option sets the number of values to generate. It defaults to a small value like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more.**
 ```
 > qc -random:size 10000
 PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
@@ -261,7 +266,7 @@ _Hmm, so using a larger size is more likely to find a counterexample, but it wil
 
 _I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
 
-**The idea is that the fixed strategy uses fixed values, hence the name. It will use sensible fixed values by default, but it is possible to give your own fixed values, as VDM-SL expressions. This may help with very specialized cases, with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
+**The idea is that the fixed strategy uses fixed values, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
 
 _Ah! So that's what the `-fixed:create` does?_
 
@@ -288,7 +293,7 @@ _Okay wait, why is that `-p fixed` there?_
 
 _I see. And I can see you've listed the "ranges.qc", but I was expecting to see VDM values?_
 
-**But if you noticed the `qc` output, it says it created two _default_ values in the file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions too. So for example, I can change the file to be...**
+**But if you see the `qc` output, it says it created two _default_ values in the ranges.qc file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
 ```
 -- in 'DEFAULT' (test.vdm) at line 3:16
 s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
@@ -308,9 +313,9 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 **Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
 
-_Ah okay, that makes sense. So you can also give PO numbers to `qc`?_
+_Okay, that makes sense. So you can also give PO numbers to `qc`, it said?_
 
-**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO numbers.**
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s).**
 
 _That could get a bit tedious?_
 
