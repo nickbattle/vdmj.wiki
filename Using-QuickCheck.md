@@ -153,7 +153,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 ```
 _Ah okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why 5??_
 
-**Yeah, it looks strange. It's because `qc` is using a random strategy to try to find counterexamples. It isn't completely random, but as long as it finds _any_ counterexample that causes the PO to fail, that is good enough.**
+**Yeah, it looks strange. It's because `qc` is using a random strategy to try to find counterexamples. You'll get a different small number every time you try it, unless you seed the random generator. It isn't completely random, but as long as it finds _any_ counterexample that causes the PO to fail, that is good enough.**
 
 _Okay. But we're still not done fixing the spec then? We still have to fix that obligation?_
 
