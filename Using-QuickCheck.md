@@ -226,11 +226,11 @@ Disabled strategies (add with -p <name>):
   fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
 >
 ```
-**So that shows the general usage, and the fact that there are two enabled strategies by default and one disabled one.**
+**So that shows the general usage, and that there are two enabled strategies ("search" and "random") and one disabled one ("fixed").**
 
 _Why would you disable a strategy?_
 
-**You might choose to disable strategies that are very specialized, for example. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
+**You might choose to disable strategies that are very specialized. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work, but it would not be as quick.**
 
 _Okay, I see. And what do those extra options do, like `-random:size`?_
 
@@ -273,20 +273,22 @@ _Can we try that?_
 ```
 > qc -p fixed -fixed:create
 Created 2 default ranges in ranges.qc. Check them! Then run 'qc'
-> os cat ranges.qc
+>
+
+$ cat ranges.qc
 -- in 'DEFAULT' (test.vdm) at line 3:16
 s:seq of (nat) = 20;
 -- in 'DEFAULT' (test.vdm) at line 3:16
 i:nat1 = 20;
->
+$
 ```
-_Okay wait, why is that `-p` there?_
+_Okay wait, why is that `-p fixed` there?_
 
 **Remember, the "fixed" strategy is disabled by default. The `-p fixed` enables it for this run. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
 
 _I see. And I can see you've listed the "ranges.qc", but I was expecting to see VDM values?_
 
-**But if you noticed the output, it says it created two _default_ values in the file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions too. So for example, I can change the file to be...**
+**But if you noticed the `qc` output, it says it created two _default_ values in the file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions too. So for example, I can change the file to be...**
 ```
 -- in 'DEFAULT' (test.vdm) at line 3:16
 s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
@@ -304,14 +306,14 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 ```
 
-**Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to really test certain POs.**
+**Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
 
-_Ah okay, that makes sense. And you can also give PO numbers to `qc`?_
+_Ah okay, that makes sense. So you can also give PO numbers to `qc`?_
 
 **Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by listing the PO numbers.**
 
 _That could get a bit tedious?_
 
-**That's why we have the `script` command, remember? So you can put all of these into a script and execute them easily.**
+**That's why we have the `script` command, remember? So you can put all of these `qc` commands into a script and execute them easily.**
 
 _Cool!_
