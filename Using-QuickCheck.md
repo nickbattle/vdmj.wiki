@@ -181,3 +181,77 @@ _But if there are no counterexamples, it must always be true, surely?_
 
 **It only means it couldn't FIND any counterexamples. Maybe they exist. But it couldn't find one _quickly_.**
 
+_Hmmm. I was hoping this would prove things. That's an important part of using formal specification, right?_
+
+**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a difficult process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have simply missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck "PASS" is not the same as a proof. It's necessary, but not sufficient.**
+
+_So `qc` can't really prove anything?_
+
+**Actually, there are some cases where it can prove POs. This is when POs follow very simple patterns which are known always to be true. So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following...**
+```
+> pog
+Generated 1 proof obligation:
+
+Proof Obligation 1: (Trivial by x in set s => x in set s)
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
+(forall s:seq of (nat), i:nat1 &
+  ((i in set (inds s)) =>
+    i in set inds s))
+
+> qc
+PO #1, TRIVIAL by x in set s => x in set s
+> 
+```
+**You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved.**
+
+_So why didn't that work with the precondition?_
+
+**Ah yes, that's because the precondition causes `pre_f(s, i)` as the test in the PO. So `qc` can't tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
+
+_Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
+
+**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can.**
+
+_Strategies?_
+
+**Yes. `qc` uses several strategies to find counterexamples. There are three of them built into the tool, which you can see with `-help`:**
+
+```
+> qc -help
+Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
+Enabled strategies:
+  search (no options)
+  random [-random:size <size>][-random:seed <seed>]
+Disabled strategies (add with -p <name>):
+  fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
+>
+```
+**So that shows the general usage, and the fact that there are two enabled strategies by default and one disabled one.**
+
+_Why would you disable a strategy?_
+
+**You might choose to disable strategies that are very specialized, for example. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
+
+_Okay, I see. And what do those extra options do, like `-random:size`?_
+
+**The `size` option sets the number of values to generate. It defaults to a small value, like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values.**
+
+```
+> qc -random:size 10000
+PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 &
+  i in set inds s)
+
+> qc
+PO #1, FAILED in 0.001s: Counterexample: i = 6, s = []
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 &
+  i in set inds s)
+
+> 
+```
+**So you see here that the 10000 value one took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it has to expand all the values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size, if you have time.**
+
