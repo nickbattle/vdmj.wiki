@@ -255,3 +255,63 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 ```
 **So you see here that the 10000 value one took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it has to expand all the values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size, if you have time.**
 
+_Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
+
+**Exactly.**
+
+_I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
+
+**The idea is that the fixed strategy uses fixed values, hence the name. It will use sensible fixed values by default, but it is possible to give your own fixed values, as VDM-SL expressions. This may help with very specialized cases, with complex types. You can probably imagine that an auto generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file.**
+
+_Ah! So that's what the `-fixed:create` does?_
+
+**Yes. You can either give it a filename argument or use the default, which is "ranges.qc" in the current directory.**
+
+_Can we try that?_
+
+**Sure...**
+```
+> qc -p fixed -fixed:create
+Created 2 default ranges in ranges.qc. Check them! Then run 'qc'
+> os cat ranges.qc
+-- in 'DEFAULT' (test.vdm) at line 3:16
+s:seq of (nat) = 20;
+-- in 'DEFAULT' (test.vdm) at line 3:16
+i:nat1 = 20;
+>
+```
+_Okay wait, why is that `-p` there?_
+
+**Remember, the "fixed" strategy is disabled by default. The `-p fixed` enables it for this run. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
+
+_I see. And I can see you've listed the "ranges.qc", but I was expecting to see VDM values?_
+
+**But if you noticed the output, it says it created two _default_ values in the file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions too. So for example, I can change the file to be...**
+```
+-- in 'DEFAULT' (test.vdm) at line 3:16
+s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
+-- in 'DEFAULT' (test.vdm) at line 3:16
+i:nat1 = {1, ..., 100};
+
+> qc -p fixed
+Using ranges file ranges.qc
+Expanding 2 ranges: ..
+Ranges expanded in 0.123s
+PO #1, FAILED in 0.054s: Counterexample: i = 4, s = [1, 1, 10]
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 &
+  i in set inds s)
+```
+
+**Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to really test certain POs.**
+
+_Ah okay, that makes sense. And you can also give PO numbers to `qc`?_
+
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by listing the PO numbers.**
+
+_That could get a bit tedious?_
+
+**That's why we have the `script` command, remember? So you can put all of these into a script and execute them easily.**
+
+_Cool!_
