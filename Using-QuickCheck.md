@@ -210,7 +210,7 @@ _So why didn't that work with the precondition?_
 
 _Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
 
-**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can.**
+**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. The tool already allows a return status of "PROVED" from a strategy, so we "just" have to write a strategy that will call out to a more powerful solver.**
 
 _Strategies?_
 
@@ -310,7 +310,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 _Ah okay, that makes sense. So you can also give PO numbers to `qc`?_
 
-**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by listing the PO numbers.**
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO numbers.**
 
 _That could get a bit tedious?_
 
