@@ -75,9 +75,34 @@ _But it isn't true, surely?_
 
 **I agree. But how do you know?**
 
-_Well, just look at it. It's saying that all numbers are valid indexes for all sequences. That's rubbish. 12345 isn't a valid index of [1,2] for example._
+_Well, just look at it. It's saying that all numbers are valid indexes for all sequences. That's rubbish. 12345 isn't a valid index of [1,2] for example, and zero isn't a valid index of anything. So it's obviously false._
 
 **Exactly. You know that the obligation isn't _provable_ because you can think of a _counterexample_. That's definitely a way to show that an obligation cannot be met or discharged or proved or whatever you want to say.**
 
+_Okay, so the PO generator will show you the obligations, and then you have to try to think of counterexamples?_
 
+**Well, that works for a simple example like this. But a spec doesn't have to get much more complicated before its POs are much harder to understand and discharge.**
+
+_But can't the tools do that for me?_
+
+**Sometimes, yes. This is what QuickCheck does. It tries to quickly find counterexamples to a list of Proof Obligations.**
+
+_Ah! Yes, I see. So could QuickCheck find a counterexample here?_
+
+**Let's try:**
+```
+> qc
+PO #1, FAILED in 0.001s: Counterexample: i = 0, s = []
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat &
+  i in set inds s)
+```
+_Wow, that's quick!_
+
+**It's a very very small example, but yes, it is trying to take no more than a few seconds to find a counterexample.**
+
+_And `qc` just means QuickCheck?_
+
+**Yes, you can actually call it `quickcheck` if you enjoy typing, but... we're trying to be quick here.**
 
