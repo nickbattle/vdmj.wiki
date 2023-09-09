@@ -106,3 +106,78 @@ _And `qc` just means QuickCheck?_
 
 **Yes, you can actually call it `quickcheck` if you enjoy typing, but... we're trying to be quick here.**
 
+_So hold on, let me try to understand what it's saying. The PO "failed" - that's failed to verify in some way, I guess - and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`. Brilliant!_
+
+**Right, so we quickly identified a problem. But what should we do about it?**
+
+_Hmmm. Well, that PO will never be true, so we have to change the spec so that it doesn't generate this PO, or perhaps doesn't generate any POs?_
+
+**Basically, yes. Either we have to tweak the spec so that it generates a PO that is always true, or ideally so that there are simply no obligations placed on us. That will then have "tightened" the specification to the point where we are sure that it will always do what we expect, instead of giving undefined behaviour for some inputs. As you said before, this is a formal specification, so it should be well defined.**
+
+_So what can we tweak to fix this?_
+
+**In cases like this, the problem is because the arguments passed to the function are not sufficiently constrained to guarantee what the function does. They're too loose, in a sense.**
+
+_So we can tighten them?_
+
+**Of course. Any ideas how?**
+
+_Hmm. One thing I thought of when you mentioned passing zero. The index to a sequence in VDM starts at 1. So really the `i` parameter ought to be a `nat1`. Would that be enough?_
+
+**Let's try that! Here's the new obligation and `qc` result...**
+
+```
+> pog
+Generated 1 proof obligation:
+
+Proof Obligation 1: (Unproved)
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 &
+  i in set inds s)
+
+> qc
+PO #1, FAILED in 0.003s: Counterexample: i = 5, s = []
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 &
+  i in set inds s)
+
+> 
+```
+_Ah okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why five??_
+
+**Yeah, it looks strange. It's because `qc` is using a random strategy to try to find counterexamples. It isn't completely random, but as long as it find _any_ counterexample that causes the PO to fail, that is good enough.**
+
+_Okay. But we're still not done fixing the spec then? We still have to fix that obligation?_
+
+**Yes. Any more ideas how?**
+
+_All I can think of is spelling it out... adding a precondition that says the index matches the sequence?_
+
+**Okay let's try that... I'll add a precondition that says `i in set inds s`**
+
+```
+> pog
+Generated 1 proof obligation:
+
+Proof Obligation 1: (Unproved)
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of (nat), i:nat1 & pre_f(s, i) =>
+  i in set inds s)
+
+> qc
+PO #1, PASSED in 0.027s
+>
+```
+_Bingo! Obligation proved!!_
+
+**Err... no, I'm afraid not.**
+
+_But it says PASSED?_
+
+**Yes, that means that it couldn't find any counterexamples.**
+
+_But if there are no counterexamples, it must always be true, surely?_
+
+**It only means it couldn't FIND any counterexamples. Maybe they exist. But it couldn't find one _quickly_.**
+
