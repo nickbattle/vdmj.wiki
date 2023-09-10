@@ -365,7 +365,7 @@ _Is that a work in progress?_
 
 _Okay. Anything else?_
 
-**You will find that some POs use existential quantifiers ("exists") rather than universal ones ("forall"). The difference here is that when the obligation fails to check, it means we couldn't find values that met the "exists", so there is no counterexample as such. For example:"
+**You will find that some POs use existential quantifiers ("exists") rather than universal ones ("forall"). The difference here is that when the obligation fails to check, it means we couldn't find values that met the "exists", so there is no counterexample as such. For example:**
 ```
 types
 	T = nat
@@ -395,5 +395,10 @@ exists x : nat & ((x < 10) and (x > 10))
 
 _Okay, I see the difference here._
 
+**You may also very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
+_Right. Is there anything else I should know?_
 
+**I think that's about it. I should probably add a description of how to write your own strategy at some point, but that's an advanced topic :-)**
+
+_Well, if I get any strategy ideas, I'll let you know!_
