@@ -186,7 +186,7 @@ _But it says PASSED?_
 
 _But if there are no counterexamples, it must always be true, surely?_
 
-**It only means it couldn't FIND any counterexamples. Maybe they exist. But it couldn't find one _quickly_.**
+**It only means it couldn't _find_ any counterexamples. Maybe they exist. But it couldn't find one _quickly_.**
 
 _Hmmm. I was hoping this would prove things. That's an important part of using formal specification, right?_
 
@@ -215,9 +215,9 @@ _So why didn't that work with the precondition?_
 
 **That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't quickly tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
-_And you said that finite types could be check exhaustively? Does that lead to a proof?_
+_And you said that finite types could be checked exhaustively? Does that lead to a proof?_
 
-**Yes. It works when your Proof Obligation _only_ uses finite types, which may be rare. But sometimes it can prove these POs. For example, imagine a function like this:**
+**Yes! It works when your Proof Obligation _only_ uses finite types, which may be rare, and the size of the type must be less that 100,000 by default. But sometimes it can prove these POs. For example, imagine a function like this:**
 ```
 functions
 	f: set of set of bool -> nat1
@@ -238,7 +238,7 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
 PO #1, PROVED in 0.011s
 > 
 ```
-**Admittedly that is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of set of booleans. But that is a finite type (there are 65536 members of the type), so it can try them all. And since there are no counterexamples found, and every value was tried, the PO must be "PROVED" as you see.**
+**Admittedly that is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be "PROVED" as you see.**
 
 _Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
 
@@ -246,7 +246,7 @@ _Okay, so QuickCheck is small and fast and tries to help find problems, but ulti
 
 _Strategy?_
 
-**Internally, `qc` uses several strategies to find counterexamples. There are four of them built into the tool, which you can see with `-help`:**
+**Internally, `qc` uses several _strategies_ to find counterexamples. There are four of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
