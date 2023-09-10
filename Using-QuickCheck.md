@@ -274,7 +274,7 @@ _Okay, I see how that could work. What about "finite"?_
 
 _And what do those extra options do, like `-random:size`?_
 
-**The `size` option sets the number of values to generate. Sizes default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more...**
+**The `size` option sets the number of values to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more. For example:**
 ```
 > qc -random:size 10000
 PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
@@ -323,9 +323,9 @@ $
 ```
 _Okay wait, why is that `-p fixed` there?_
 
-**Remember, the "fixed" strategy is disabled by default. So the `-p fixed` enables it for this run. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
+**Remember, the "fixed" strategy is disabled by default. So the `-p fixed` enables it for this run, and disables all the others. If you want (say) "fixed" and "search" you would need to include two `-p` options.**
 
-_I see. And I can see you've listed the "ranges.qc", but I was expecting to see VDM values?_
+_I see. And I can see you've listed the "ranges.qc" file, but I was expecting to see VDM values?_
 
 **But if you look at the `-fixed:create` output, it says it created two _default_ values in the ranges.qc file, which you should check. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
 ```
@@ -345,7 +345,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 ```
 
-**Note that I need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". I could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
+**Note that we need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
 
 _Okay, that makes sense. And you can also give PO numbers to `qc`, it said?_
 
