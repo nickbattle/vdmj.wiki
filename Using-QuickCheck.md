@@ -242,11 +242,11 @@ PO #1, PROVED in 0.011s
 
 _Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
 
-**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. The tool already allows a status of "PROVED" from a strategy, so we "just" have to write a strategy that will call out to a more powerful solver.**
+**Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. Ultimately, we can write a strategy that calls out to a more powerful solver.**
 
 _Strategy?_
 
-**So `qc` uses several strategies to find counterexamples. There are three of them built into the tool, which you can see with `-help`:**
+**Internally, `qc` uses several strategies to find counterexamples. There are four of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
@@ -262,15 +262,15 @@ Disabled strategies (add with -p <name>):
 
 _Why would you disable a strategy?_
 
-**You might choose to disable strategies that are very specialized or expensive to run. Or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
+**You might choose to disable strategies that are very specialized or expensive to run, or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default, as it is more complex to configure. If they were both enabled, it would still work but it would not be as quick.**
 
 _Okay, I see. What does the "search" strategy do?_
 
 **It takes a different approach. Instead of generating lots of values for each forall binding, it searches the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0`, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
 
-_Okay, I see that. What about "finite"?_
+_Okay, I see how that could work. What about "finite"?_
 
-**That one is for finite types - like bool or set of bool that only have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather that selecting just a few as the other strategies do.**
+**That one is for finite types - like `set of bool` or `<A>|<B>|<C>` that only have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather that selecting just a few as the other strategies do.**
 
 _And what do those extra options do, like `-random:size`?_
 
@@ -292,7 +292,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-**So you see here that the 10000 value one took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it had to expand all 10000 values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size, if you have time.**
+**So you see here that the 10000 value run took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it had to expand all 10000 values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
 
 _Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
