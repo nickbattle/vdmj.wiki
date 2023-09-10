@@ -355,4 +355,45 @@ _That could get a bit tedious?_
 
 **That's why we have the `script` command, remember? So you can put all of these `qc` commands into a script and execute them easily.**
 
-_Cool!_
+_Cool! So is there anything else I should know about QuickCheck?_
+
+**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but it will show a status of "UNCHECKED" for these POs.**
+
+_Is that a work in progress?_
+
+**Yes, though it's difficult - specifications with state are harder to reason about.**
+
+_Okay. Anything else?_
+
+**You will find that some POs use existential quantifiers ("exists") rather than universal ones ("forall"). The difference here is that when the obligation fails to check, it means we couldn't find values that met the "exists", so there is no counterexample as such. For example:"
+```
+types
+	T = nat
+	inv x == x < 10 and x > 10;
+
+> pog
+Generated 2 proof obligations:
+
+Proof Obligation 1: (Unproved)
+T: total function obligation in 'DEFAULT' (test.vdm) at line 3:21
+(forall x:nat &
+  is_(inv_T(x), bool))
+
+Proof Obligation 2: (Unproved)
+T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
+exists x : nat & ((x < 10) and (x > 10))
+
+> qc
+PO #1, PASSED in 0.004s
+PO #2, FAILED in 0.002s: No counterexample
+x:nat = [10, 10, 8, 17, 9, 18, 4, 41, 36, 22... (19 values)]
+----
+T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
+exists x : nat & ((x < 10) and (x > 10))
+```
+**Notice that this type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "PASSED", this is not the same as proved or disproved; it just means it could not _find_ any values - there might be some.**
+
+_Okay, I see the difference here._
+
+
+
