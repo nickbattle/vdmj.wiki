@@ -393,11 +393,15 @@ exists x : nat & ((x < 10) and (x > 10))
 ```
 **Notice that this type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "PASSED", this is not the same as proved or disproved; it just means it could not _find_ any values - there might be some.**
 
-_Okay, I see the difference here._
+_Okay, I see the difference here. Why are there two values of 10 at the start of the list?_
+
+**Well spotted! Those are coming from the "search" strategy. It sees the two comparisons in the invariant, both of which fail if x = 10. So it adds them both to the list. It's actually quicker to try everything than it is to weed out the duplicates in a set, especially when the sets get very large!**
+
+_Right. Is there anything else I should know?_
 
 **You may also very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
-_Right. Is there anything else I should know?_
+_Okay, anything else?_
 
 **I think that's about it. I should probably add a description of how to write your own strategy at some point, but that's an advanced topic :-)**
 
