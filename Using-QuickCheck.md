@@ -190,7 +190,9 @@ _Hmmm. I was hoping this would prove things. That's an important part of using f
 
 _So `qc` can't really prove anything?_
 
-**It can definitely _disprove_ POs. There are also some cases where it can prove POs. This is when POs follow very simple patterns which are known always to be true, or if you have finite types, where it is possible to check every possible value. So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following:**
+**It can definitely _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one value is proof of existence.**
+
+**So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
 > pog
 Generated 1 proof obligation:
