@@ -363,43 +363,9 @@ _Is that a work in progress?_
 
 _Okay. Anything else?_
 
-**You will find that some POs use existential quantifiers ("exists") rather than universal ones ("forall"). The difference here is that when the obligation fails to check, it means we couldn't find values that met the "exists", so there is no counterexample as such. For example:**
-```
-types
-	T = nat
-	inv x == x < 10 and x > 10;
+**You may very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
-> pog
-Generated 2 proof obligations:
-
-Proof Obligation 1: (Unproved)
-T: total function obligation in 'DEFAULT' (test.vdm) at line 3:21
-(forall x:nat &
-  is_(inv_T(x), bool))
-
-Proof Obligation 2: (Unproved)
-T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
-exists x : nat & ((x < 10) and (x > 10))
-
-> qc
-PO #1, MAYBE in 0.004s
-PO #2, FAILED in 0.002s: No counterexample
-x:nat = [10, 10, 8, 17, 9, 18, 4, 41, 36, 22... (19 values)]
-----
-T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
-exists x : nat & ((x < 10) and (x > 10))
-```
-**Notice that the `T` type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "MAYBE", this is not the same as proved or disproved; it just means it could not _find_ any values that worked - there might be some.**
-
-_Okay, I see the difference here. Why are there two values of 10 at the start of the list?_
-
-**Well spotted! Those are coming from the "search" strategy. It sees the two comparisons in the invariant, both of which fail if x = 10. So it adds them both to the list. It's actually quicker to try everything than it is to weed out the duplicates in a set, especially when the sets get very large!**
-
-_Right. Is there anything else I should know?_
-
-**You may also very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
-
-_Okay, anything else?_
+_Okay let's hope that never happens! Anything else?_
 
 **One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. We're looking at ways to specify, say, "all the POs in this list of functions", which would be more stable (until you rename the functions!). You can see the problem.**
 
