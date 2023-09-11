@@ -173,16 +173,12 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 
 > qc
-PO #1, PASSED in 0.027s
+PO #1, MAYBE in 0.027s
 >
 ```
-_Bingo! Obligation proved!!_
+_LOL, well I suppose "MAYBE" is an improvement. But what does that mean?_
 
-**Err... no, I'm afraid not.**
-
-_But it says PASSED?_
-
-**Yes, that means that it couldn't find any counterexamples.**
+**Maybe means that it couldn't find any counterexamples.**
 
 _But if there are no counterexamples, it must always be true, surely?_
 
@@ -384,14 +380,14 @@ T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
 exists x : nat & ((x < 10) and (x > 10))
 
 > qc
-PO #1, PASSED in 0.004s
+PO #1, MAYBE in 0.004s
 PO #2, FAILED in 0.002s: No counterexample
 x:nat = [10, 10, 8, 17, 9, 18, 4, 41, 36, 22... (19 values)]
 ----
 T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
 exists x : nat & ((x < 10) and (x > 10))
 ```
-**Notice that this type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "PASSED", this is not the same as proved or disproved; it just means it could not _find_ any values - there might be some.**
+**Notice that this type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "MAYBE", this is not the same as proved or disproved; it just means it could not _find_ any values - there might be some.**
 
 _Okay, I see the difference here. Why are there two values of 10 at the start of the list?_
 
