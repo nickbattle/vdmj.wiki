@@ -178,7 +178,7 @@ PO #1, MAYBE in 0.027s
 ```
 _LOL, well I suppose "MAYBE" is an improvement. But what does that mean?_
 
-**Maybe means that it couldn't find any counterexamples.**
+**MAYBE means that it couldn't find any counterexamples.**
 
 _But if there are no counterexamples, it must always be true, surely?_
 
