@@ -247,7 +247,7 @@ _Strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are four of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers>]
+Usage: quickcheck [-?|-help][-p <strategy>]* [-<strategy:option>]* [<PO numbers/ranges>]
 Enabled strategies:
   search (no options)
   random [-random:size <size>][-random:seed <seed>]
@@ -345,17 +345,17 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 **Note that we need the `-p fixed` to enable the strategy, but the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain POs.**
 
-_Okay, that makes sense. And you can also give PO numbers to `qc`, it said?_
+_Okay, that makes sense. And you can also give specific PO numbers to `qc`?_
 
-**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s).**
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s). You can give an inclusive range of PO numbers with a hyphen, like `100 - 120`.**
 
-_That could get a bit tedious?_
+_That could still get a bit tedious?_
 
 **That's why we have the `script` command, remember? So you can put all of these `qc` commands into a script and execute them easily.**
 
 _Cool! So is there anything else I should know about QuickCheck?_
 
-**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but it will show a status of "UNCHECKED" for these POs.**
+**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but those POs will show a status of "UNCHECKED".**
 
 _Is that a work in progress?_
 
@@ -389,7 +389,7 @@ x:nat = [10, 10, 8, 17, 9, 18, 4, 41, 36, 22... (19 values)]
 T: invariant satisfiability obligation in 'DEFAULT' (test.vdm) at line 2:5
 exists x : nat & ((x < 10) and (x > 10))
 ```
-**Notice that this type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "MAYBE", this is not the same as proved or disproved; it just means it could not _find_ any values - there might be some.**
+**Notice that the `T` type has an absurd invariant, which cannot be met. So the satisfiability obligation, which requires there to be at least one value that meets the invariant, fails. It shows "No counterexample", but it lists some of the values that it tried. Remember, similar to "MAYBE", this is not the same as proved or disproved; it just means it could not _find_ any values that worked - there might be some.**
 
 _Okay, I see the difference here. Why are there two values of 10 at the start of the list?_
 
