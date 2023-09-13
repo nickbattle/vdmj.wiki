@@ -365,6 +365,27 @@ _Okay. Anything else?_
 
 **You may very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
+**Here's a small example:**
+```
+functions
+	f: seq of nat -> nat
+	f(a) == let s = g(a) in hd s;
+	
+	g: seq of nat -> seq of nat
+	g(a) == [hd a] ^ tl a;
+
+> qc
+PO #1, Exception: Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
+Use -verbose to see exception stack
+PO #1, FAILED in 0.012s: Counterexample: a = []
+----
+f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
+(forall a:seq of (nat) &
+  (let s:seq of (nat) = g(a) in
+    s <> []))
+```
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which fails if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution. Starting VDMJ with `-verbose` will show you the full stack trace here, which may help.**
+
 _Okay let's hope that never happens! Anything else?_
 
 **One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. We're looking at ways to specify, say, "all the POs in this list of functions", which would be more stable (until you rename the functions!). You can see the problem.**
