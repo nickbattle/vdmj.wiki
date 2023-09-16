@@ -8,7 +8,7 @@ _Okay, so what checks are we talking about here?_
 
 _Mmmm, yeah you did mention that, but... why don't you remind me?_
 
-**Sure. We'll need an example to work with anyway, so let start with that. So imagine you had this very small specification, with just one function:**
+**Sure. We'll need an example to work with anyway, so let start with that. Imagine you had this very small specification, with just one function:**
 ```
 functions
     f: seq of nat * nat -> nat
@@ -22,7 +22,7 @@ _Well... not really. I mean, it just returns the i'th element. It looks fine._
 
 **So what would happen if I passed an empty sequence?**
 
-_Ah yes, okay I see._
+_Ah yes, okay I see..._
 
 **Or if I passed a valid sequence, but an index of zero or one beyond the end of the sequence?**
 
