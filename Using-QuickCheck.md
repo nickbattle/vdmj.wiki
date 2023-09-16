@@ -375,9 +375,8 @@ functions
 	g(a) == [hd a] ^ tl a;
 
 > qc
-PO #1, Exception: Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
-Use -verbose to see exception stack
 PO #1, FAILED in 0.012s: Counterexample: a = []
+Causes Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
 ----
 f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 (forall a:seq of (nat) &
