@@ -363,7 +363,7 @@ _Is that a work in progress?_
 
 _Okay. Anything else?_
 
-**You may very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ stack trace, as well as a listing of the bindings and the PO, like the exists case above. That is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
+**You may very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
 **Here's a small example:**
 ```
@@ -383,7 +383,7 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
   (let s:seq of (nat) = g(a) in
     s <> []))
 ```
-**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which fails if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
 
 _Okay let's hope that never happens! Anything else?_
 
