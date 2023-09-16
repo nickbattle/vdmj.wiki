@@ -383,7 +383,7 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
   (let s:seq of (nat) = g(a) in
     s <> []))
 ```
-**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which fails if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution. Starting VDMJ with `-verbose` will show you the full stack trace here, which may help.**
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which fails if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
 
 _Okay let's hope that never happens! Anything else?_
 
