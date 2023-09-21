@@ -113,7 +113,11 @@ _Why do we have to do anything about it?_
 
 **If you leave it as it stands, and someone calls this function without meeting this obligation (and nothing is forcing them to), the specification will give undefined behaviour (in the real world, the system will crash). So until this is fixed, you're depending on human beings being careful. That's not good!**
 
-_Yeah, okay I get that. So we have to tweak the spec somehow?_
+_Okay, but surely if we fix this problem, won't it just mean that the callers of the function have to change? We've just shifted the problem somewhere else?_
+
+**That's true. But if they have to change too, it means that there _genuinely was a problem_ with what they were doing. And fixing that will allow us to find and fix problems with their callers, and so on. So the process of discharging POs ripples through your specification, bringing benefits throughout.**
+
+_Yeah, okay I get that. So to fix this example, we have to tweak the spec somehow?_
 
 **Yes, but how?**
 
