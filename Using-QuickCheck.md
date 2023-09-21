@@ -272,7 +272,7 @@ _Okay, I see. What does the "search" strategy do?_
 
 _Okay, I see how that could work. What about "finite"?_
 
-**That one works for finite types - like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather that selecting just a few as the other strategies do.**
+**That one works for finite types - like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
 
 _And what do those extra options do, like `-random:size`?_
 
