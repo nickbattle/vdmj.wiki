@@ -276,25 +276,24 @@ _Okay, I see how that could work. What about "finite"?_
 
 _And what do those extra options do, like `-random:size`?_
 
-**The `size` option sets the number of values to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 10000 values or more. For example:**
+**The `size` option sets the number of values to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
 ```
-> qc -random:size 10000
-PO #1, FAILED in 2.785s: Counterexample: i = 9, s = []
-----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
-(forall s:seq of (nat), i:nat1 &
-  i in set inds s)
+functions
+    f: nat1 -> nat
+    f(i) == let s = [a | a in set {1,...,1000}] in s(i);
 
 > qc
-PO #1, FAILED in 0.001s: Counterexample: i = 6, s = []
-----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
-(forall s:seq of (nat), i:nat1 &
-  i in set inds s)
+PO #1, MAYBE in 0.074s
 
-> 
+> qc -random:size 1000
+PO #1, FAILED in 0.572s: Counterexample: i = 1067
+----
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
+(forall i:nat1 &
+  (let s:seq of (nat1) = [a | a in set {1, ... ,1000}] in
+    i in set inds s))
 ```
-**So you see here that the 10000 value run took 2.785 seconds to get the same result as the default, which worked in a millisecond. This is because it had to expand all 10000 values _first_, and then try them. But if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
+**So you see here that the 1000 value run took over 7x longer than the default, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
 
 _Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
