@@ -312,7 +312,8 @@ _Can we try that?_
 **Sure...**
 ```
 > qc -s fixed -fixed:create
-Created 2 default ranges in ranges.qc. Check them! Then run 'qc'
+Created 2 default ranges in 'ranges.qc'.
+Check them! Then run 'qc -s fixed'
 >
 
 $ cat ranges.qc
