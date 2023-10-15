@@ -26,7 +26,7 @@ _Ah yes, okay I see..._
 
 **Or if I passed a valid sequence, but an index of zero or one beyond the end of the sequence?**
 
-_Right, yeah okay, it would fail. But why don't the language tools tell me about this?_
+_Right, it would fail. But why don't the language tools tell me about this?_
 
 **Well, the spec "isn't wrong" - it works perfectly if you use the function as intended. But if you aren't careful, there are problems. So really, the tools are saying that this is perfectly acceptable, BUT you have an obligation to call the function with sensible arguments.**
 
@@ -64,7 +64,7 @@ _So it's a boolean expression for a start..._
 
 _And it's saying that for every possible `seq of nat` and every possible `nat`, the latter is a valid index of the former. Okay, so yes, this is saying that every number is a valid index of every sequence... but that's rubbish, surely?_
 
-**Or "false" as we call it, yes. There are _some_ sequences and natural numbers that work together, but it isn't generally true for all sequences and numbers.**
+**Or "false", yes. There are _some_ sequences and natural numbers that work together, but it isn't generally true for all sequences and numbers.**
 
 _So, hold on. This "PO" is just a VDM expression. I can see how it relates to the spec, but it doesn't call `f` to test it?_
 
@@ -74,7 +74,7 @@ _But it isn't true, surely?_
 
 **I agree. But how do you know?**
 
-_Well, just look at it! It's saying that all numbers are valid indexes for all sequences. That's rubbish. 12345 isn't a valid index of [1,2] for example, and zero isn't a valid index of anything. So it's obviously false._
+_Well, just look at it! It's saying that all numbers are valid indexes for all sequences. That's rubbish. 12345 isn't a valid index of [1,2,3] for example, and zero isn't a valid index of anything. So it's obviously false._
 
 **Exactly. You know that the obligation isn't _provable_ because you can think of a _counterexample_. That's definitely a way to show that an obligation cannot be met or discharged or proved or whatever you want to call it.**
 
@@ -86,7 +86,7 @@ _But can't the tools do that for me?_
 
 **Sometimes, yes. That is what QuickCheck does. It tries to quickly find counterexamples to Proof Obligations.**
 
-_Ah! Yes, I see. So could QuickCheck find a counterexample here?_
+_Ah, hence the name! I see. So could QuickCheck find a counterexample here?_
 
 **Let's try:**
 ```
@@ -99,13 +99,13 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 ```
 _Wow, that's quick!_
 
-**It's a very very small example, but yes, it is trying to take no more than a few seconds to find a counterexample.**
+**It's a VERY small example, but yes, it is trying to take no more than a few seconds to find a counterexample.**
 
 _And `qc` just means QuickCheck?_
 
-**Yes, you can actually use `quickcheck` if you enjoy typing, but... we're trying to be quick here.**
+**Yes, you can actually type `quickcheck` if you want, but... we're trying to be quick here.**
 
-_So hold on, let me try to understand what it's saying. The PO "failed" - that's failed to verify in some way, I guess - and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`. Brilliant!_
+_So hold on, let me try to understand what it's saying. The PO "failed" - that's failed to verify in some way, I guess - and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`. Fantastic!_
 
 **Right, so we quickly identified a problem. But what should we do about it?**
 
@@ -117,13 +117,13 @@ _Okay, but surely if we fix this problem, won't it just mean that the callers of
 
 **That's true. But if they have to change too, it means that there _genuinely was a problem_ with what they were doing. And fixing that will allow us to find and fix problems with their callers, and so on. So the process of discharging POs ripples through your specification, bringing benefits throughout.**
 
-_Yeah, okay I get that. So to fix this example, we have to tweak the spec somehow?_
+_Okay I get that. So to fix this example, we have to tweak the spec somehow?_
 
 **Yes, but how?**
 
 _Hmmm. Well, that PO will never be true, so we have to change the spec so that it doesn't generate this PO, or perhaps doesn't generate any POs?_
 
-**Basically, yes that's right. Either we have to tweak the spec so that it generates a PO that is always true, or so that there are simply no obligations placed on us. That will then have "tightened" the specification to the point where we are sure that it will always do what we expect, instead of giving undefined behaviour for some inputs. As you said before, this is a formal specification, so it should be well defined.**
+**Basically, yes that's right. Either we have to tweak the spec so that it generates a PO that is always true, or so that there are simply no obligations placed on us. That will then have "tightened" the specification to the point where we are sure that it will always do what we expect, instead of giving undefined behaviour for some inputs. As you said before, this is a formal specification, so it should be well defined for all valid inputs.**
 
 _So what can we tweak to fix this?_
 
@@ -131,7 +131,7 @@ _So what can we tweak to fix this?_
 
 _So we can tighten them?_
 
-**Of course. Any ideas how?**
+**Of course. Any idea how?**
 
 _Hmm. One thing I thought of when you mentioned passing zero. The index to a sequence in VDM starts at 1. So really the `i` parameter ought to be a `nat1`. Would that be enough?_
 
@@ -155,13 +155,13 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-_Ah okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why 5??_
+_Okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why 5??_
 
 **Yeah, it looks arbitrary. It's because `qc` is using a random strategy to try to find counterexamples. You'll get a different small number every time you try it, unless you seed the random generator. It isn't completely random, but as long as it finds _any_ counterexample that causes the PO to fail, that is good enough.**
 
 _Okay. But we're still not done fixing the spec then? We still have to fix that obligation?_
 
-**Yes. Any more ideas how?**
+**Yes. Any other ideas how?**
 
 _All I can think of is spelling it out... adding a precondition that says the index matches the sequence?_
 
@@ -194,7 +194,7 @@ _Hmmm. I was hoping we could prove things. That's an important part of using for
 
 _So `qc` can't really prove anything?_
 
-**It can definitely _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one value is proof of existence.**
+**It is really designed to _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one value is proof of existence.**
 
 **So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
@@ -215,11 +215,11 @@ PO #1, TRIVIAL by x in set s => x in set s
 
 _So why didn't that work with that clause in the precondition?_
 
-**That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't quickly tell that matches the simple pattern. A more powerful proof engine would be able to do that though.**
+**That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't _quickly_ tell that it matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
 _And you said that finite types could be checked exhaustively? Does that lead to a proof?_
 
-**Yes! It works when your Proof Obligation _only_ uses finite types, which may be rare, and the size of the type must be less that 100,000 by default. But sometimes it can prove these POs. For example, imagine a function like this:**
+**Yes! It works when your Proof Obligation _only_ uses finite types, and the size of the type must be less that 100,000 by default. But sometimes it can prove these POs. For example, imagine a function like this:**
 ```
 functions
 	f: set of set of bool -> nat1
@@ -240,9 +240,9 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
 PO #1, PROVED in 0.011s
 > 
 ```
-**Admittedly that is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be "PROVED" as you see.**
+**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be "PROVED" as you see.**
 
-_Okay, so QuickCheck is small and fast and tries to help find problems, but ultimately for complex cases you need more powerful tools?_
+_Okay, so QuickCheck is small and fast and tries to find problems, but ultimately for complex cases you need more powerful tools?_
 
 **Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. Ultimately, we can write a strategy that calls out to a more powerful solver.**
 
@@ -351,7 +351,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 _Okay, that makes sense. And you can also give specific PO numbers to `qc`?_
 
-**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s). You can give an inclusive range of PO numbers with a hyphen, like `100 - 120`.**
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`.**
 
 _That could still get a bit tedious?_
 
