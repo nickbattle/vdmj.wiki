@@ -196,7 +196,7 @@ _So `qc` can't really prove anything?_
 
 **It is really designed to _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one value is proof of existence.**
 
-**So for example, if I wrap the `s(i)` result in a test, like `if i in set inds s then s(i) else 0`, you get the following:**
+**So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
 > pog
 Generated 1 proof obligation:
@@ -248,7 +248,7 @@ _Okay, so QuickCheck is small and fast and tries to find problems, but ultimatel
 
 _What's a strategy?_
 
-**Internally, `qc` uses several _strategies_ to find counterexamples. There are four of them built into the tool, which you can see with `-help`:**
+**Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges>]
@@ -256,11 +256,12 @@ Enabled strategies:
   search (no options)
   random [-random:size <size>][-random:seed <seed>]
   finite [-finite:size <size>]
+  trivial (no options)
 Disabled strategies (add with -s <name>):
   fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
 >
 ```
-**So that shows the general usage, and that there are three enabled strategies ("search", "random" and "finite") and one disabled one ("fixed"). More strategies can be added as plugins.**
+**So that shows the general usage, and that there are four enabled strategies ("search", "random", "finite" and "trivial") and one disabled one ("fixed"). More strategies can be added as plugins.**
 
 _Why would you disable a strategy?_
 
@@ -274,9 +275,13 @@ _Okay, I see how that could work. What about "finite"?_
 
 **That one works for finite types - like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
 
-_And what do those extra options do, like `-random:size`?_
+_Is the "trivial" strategy as trivial as it sounds?_
 
-**The `size` option sets the number of values to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
+**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because spec often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
+
+_Okay, I see. And what do the extra options do, like `-random:size`?_
+
+**The `size` option sets the number of values for strategies to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
 ```
 functions
     f: nat1 -> nat
