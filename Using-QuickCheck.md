@@ -400,6 +400,26 @@ _Okay let's hope that never happens! Anything else?_
 
 _Yes, tricky to fix that one. Anything else?_
 
+**One thing to mention is the `@QuickCheck` annotation that comes with QC. This can be used to bind particular types to a polymorphic function's type parameters when QC checks it. By default, `@T` parameters are bound to `real`, but that may not be sensible for all functions. For example:**
+
+```
+functions
+	-- @QuickCheck @T = bool, set of bool;
+	f[@T]: set of @T -> nat1
+	f(s) == card s;
+
+> qc
+PO #1, FAILED in 0.004s: Counterexample: s = {}, T = bool
+----
+f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
+(forall s:set of (@T) &
+  (card s) > 0)
+```
+
+**Notice that the counterexample shows `@T` bound to `bool`, which was the first of the types given in the `@QuickCheck`. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
+
+_Yes, okay. Anything else?_
+
 **I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
 
 _Well, if I get any strategy ideas, I'll let you know!_
