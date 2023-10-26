@@ -251,7 +251,7 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges>]
+Usage: quickcheck [-?|-help][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
 Enabled strategies:
   search (no options)
   random [-random:size <size>][-random:seed <seed>]
@@ -356,7 +356,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 _Okay, that makes sense. And you can also give specific PO numbers to `qc`?_
 
-**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range files for subsets of POs and then check them by passing the PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`.**
+**Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range.qc files for subsets of POs and then check them by passing the PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`, or you can give function or module/class name patterns to process all of the POs that match those patterns.**
 
 _That could still get a bit tedious?_
 
@@ -396,7 +396,7 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 
 _Okay let's hope that never happens! Anything else?_
 
-**One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. We're looking at ways to specify, say, "all the POs in this list of functions", which would be more stable (until you rename the functions!). You can see the problem.**
+**One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. But remember you can give `qc` a list of names, meaning "all the POs in this list of functions", which is more stable (until you rename the functions!). You can see the problem.**
 
 _Yes, tricky to fix that one. Anything else?_
 
