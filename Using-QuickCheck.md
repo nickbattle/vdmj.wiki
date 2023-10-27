@@ -180,9 +180,9 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 PO #1, MAYBE in 0.027s
 >
 ```
-_LOL, well I suppose "MAYBE" is an improvement. But what does that mean?_
+_LOL, well I suppose `MAYBE` is an improvement. But what does that mean?_
 
-**MAYBE means that it couldn't find any counterexamples.**
+**`MAYBE` means that it couldn't find any counterexamples.**
 
 _But if there are no counterexamples, it must always be true, surely?_
 
@@ -190,7 +190,7 @@ _But if there are no counterexamples, it must always be true, surely?_
 
 _Hmmm. I was hoping we could prove things. That's an important part of using formal specification, right?_
 
-**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a non-trivial process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck "MAYBE" is not the same as a proof. It's necessary, but not sufficient.**
+**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a non-trivial process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck `MAYBE` is not the same as a proof. It's necessary, but not sufficient.**
 
 _So `qc` can't really prove anything?_
 
@@ -240,7 +240,7 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
 PO #1, PROVED in 0.011s
 > 
 ```
-**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be "PROVED" as you see.**
+**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be `PROVED` as you see.**
 
 _Okay, so QuickCheck is small and fast and tries to find problems, but ultimately for complex cases you need more powerful tools?_
 
@@ -364,7 +364,7 @@ _That could still get a bit tedious?_
 
 _Cool! So is there anything else I should know about QuickCheck?_
 
-**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but those POs will show a status of "UNCHECKED".**
+**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but those POs will show a status of `UNCHECKED`.**
 
 _Is that a work in progress?_
 
