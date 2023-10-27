@@ -251,7 +251,7 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+Usage: quickcheck [-?|-help][-t <secs>][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
 Enabled strategies:
   search (no options)
   random [-random:size <size>][-random:seed <seed>]
@@ -420,6 +420,8 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
 
 _Yes, okay. Anything else?_
 
-**I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
+**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's five seconds, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`.
+
+**But otherwise, I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
 
 _Well, if I get any strategy ideas, I'll let you know!_
