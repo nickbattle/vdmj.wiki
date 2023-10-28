@@ -6,6 +6,7 @@
   - [Using VSCode](Using-VSCode)
   - [Using the Kate Editor](Using-the-Kate-Editor)
   - [Using the neovim Editor](Using-the-neovim-Editor)
+  - [Using QuickCheck](Using-QuickCheck)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
