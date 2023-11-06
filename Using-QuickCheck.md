@@ -194,21 +194,21 @@ _Hmmm. I was hoping we could prove things. That's an important part of using for
 
 _So `qc` can't really prove anything?_
 
-**It is really designed to _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one value is proof of existence.**
+**It is really designed to _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one witness value is proof of existence.**
 
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
 > pog
 Generated 1 proof obligation:
 
-Proof Obligation 1: (Trivial by x in set s => x in set s)
+Proof Obligation 1: (Unproved)
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
 (forall s:seq of (nat), i:nat1 &
   ((i in set (inds s)) =>
     i in set inds s))
 
 > qc
-PO #1, TRIVIAL by x in set s => x in set s
+PO #1, PROVED by trivial strategy in 0.002s
 > 
 ```
 **You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved.**
@@ -237,7 +237,7 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
   (if (s = {}) then 999 else (card s)) > 0)
 
 > qc
-PO #1, PROVED in 0.011s
+PO #1, PROVED by finite types in 0.011s
 > 
 ```
 **Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be `PROVED` as you see.**
