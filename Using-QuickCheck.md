@@ -208,12 +208,12 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
     i in set inds s))
 
 > qc
-PO #1, PROVED by trivial strategy in 0.002s
+PO #1, PROVED by trivial (i in set (inds s)) in 0.002s
 > 
 ```
-**You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved.**
+**You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved, and it shows you the expression that it knew had to be true.**
 
-_So why didn't that work with that clause in the precondition?_
+_So why didn't that work with that same clause in the precondition?_
 
 **That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't _quickly_ tell that it matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
