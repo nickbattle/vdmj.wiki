@@ -391,10 +391,24 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 (forall a:seq of (nat) &
   (let s:seq of (nat) = g(a) in
     s <> []))
-```
-**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
 
-_Okay let's hope that never happens! Anything else?_
+> break f
+Created break [1] in 'DEFAULT' (test.vdm) at line 3:13
+3:  	f(a) == let s = g(a) in hd s;
+> qcrun 1
+> print f([])
+Stopped break [1] in 'DEFAULT' (test.vdm) at line 3:13
+3:  	f(a) == let s = g(a) in hd s;
+MainThread> s
+6:  	g(a) == [hd a] ^ tl a;
+MainThread> s
+Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
+6:  	g(a) == [hd a] ^ tl a;
+MainThread> 
+```
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution. The debugging session shows the `qcrun` command, which will invoke a `print` command from a PO with a counterexample. You can see in this case it made `print f([])`, which we then step up to the point of the error.**
+
+_Okay, so `qcrun` looks useful for debugging counterexamples generally. Anything else I should know?_
 
 **One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. But remember you can give `qc` a list of names, meaning "all the POs in this list of functions", which is more stable (until you rename the functions!). You can see the problem.**
 
