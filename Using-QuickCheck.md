@@ -396,7 +396,7 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 Created break [1] in 'DEFAULT' (test.vdm) at line 3:13
 3:  	f(a) == let s = g(a) in hd s;
 > qcrun 1
-> print f([])
+=> print f([])
 Stopped break [1] in 'DEFAULT' (test.vdm) at line 3:13
 3:  	f(a) == let s = g(a) in hd s;
 MainThread> s
