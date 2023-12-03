@@ -251,15 +251,28 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-q][-t <secs>][-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+Usage: quickcheck [-?|-help][-q][-t <secs>][-i <status>]*[-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+
+  -?|-help           - show command help
+  -q                 - run with minimal output (quiet)
+  -t <secs>          - timeout in secs
+  -i <status>        - only show this result status
+  -s <strategy>      - enable this strategy (below)
+  -<strategy:option> - pass option to strategy
+  PO# numbers        - only process these POs
+  PO# - PO#          - process a range of POs
+  <pattern>          - process PO names or modules matching
+
 Enabled strategies:
   search (no options)
   random [-random:size <size>][-random:seed <seed>]
   finite [-finite:size <size>]
   trivial (no options)
+
 Disabled strategies (add with -s <name>):
   fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
->
+  example [-example:proved <bool>]
+> 
 ```
 **So that shows the general usage, and that there are four enabled strategies ("search", "random", "finite" and "trivial") and one disabled one ("fixed"). More strategies can be added as plugins.**
 
