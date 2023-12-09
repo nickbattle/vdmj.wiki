@@ -271,7 +271,6 @@ Enabled strategies:
 
 Disabled strategies (add with -s <name>):
   fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
-  example [-example:proved <bool>]
 > 
 ```
 **So that shows the general usage, and that there are four enabled strategies ("search", "random", "finite" and "trivial") and one disabled one ("fixed"). More strategies can be added as plugins.**
