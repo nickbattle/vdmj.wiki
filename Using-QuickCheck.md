@@ -251,10 +251,10 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-q][-t <secs>][-i <status>]*[-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+Usage: quickcheck [-?|-help][-q|-v][-t <secs>][-i <status>]*[-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
 
   -?|-help           - show command help
-  -q                 - run with minimal output (quiet)
+  -q|-v              - run with minimal or verbose output
   -t <secs>          - timeout in secs
   -i <status>        - only show this result status
   -s <strategy>      - enable this strategy (below)
@@ -408,6 +408,7 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 > break f
 Created break [1] in 'DEFAULT' (test.vdm) at line 3:13
 3:  	f(a) == let s = g(a) in hd s;
+
 > qcrun 1
 => print f([])
 Stopped break [1] in 'DEFAULT' (test.vdm) at line 3:13
