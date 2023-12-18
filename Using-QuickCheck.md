@@ -299,14 +299,14 @@ functions
 PO #1, MAYBE in 0.074s
 
 > qc -fixed:size 2000
-PO #1, FAILED in 0.572s: Counterexample: i = 1001
+PO #1, FAILED in 1.195s: Counterexample: i = 1001
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
 (forall i:nat1 &
   (let s:seq of (nat1) = [a | a in set {1, ... ,1000}] in
     i in set inds s))
 ```
-**So you see here that the 1000 value run took over 7x longer than the default, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
+**So you see here that the 2000 value run took nearly 50x longer than the default, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
 
 _Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
