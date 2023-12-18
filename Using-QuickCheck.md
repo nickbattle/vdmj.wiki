@@ -147,7 +147,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 
 > qc
-PO #1, FAILED in 0.003s: Counterexample: i = 5, s = []
+PO #1, FAILED in 0.003s: Counterexample: i = 1, s = []
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 (forall s:seq of (nat), i:nat1 &
@@ -155,11 +155,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-_Okay, so I see that the `i` is now a `nat1`, but it's just switched the counterexample from 0 to 5. Why 5??_
-
-**Yeah, it looks arbitrary. It's because `qc` is using a random strategy to try to find counterexamples. You'll get a different small number every time you try it, unless you seed the random generator. It isn't completely random, but as long as it finds _any_ counterexample that causes the PO to fail, that is good enough.**
-
-_Okay. But we're still not done fixing the spec then? We still have to fix that obligation?_
+_Okay, so I see that the `i` is now a `nat1`, so it's just switched the counterexample from 0 to 1. But we're still not done fixing the spec then? We still have to fix that obligation?_
 
 **Yes. Any other ideas how?**
 
@@ -177,7 +173,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 
 > qc
-PO #1, MAYBE in 0.027s
+PO #1, MAYBE in 0.001s
 >
 ```
 _LOL, well I suppose `MAYBE` is an improvement. But what does that mean?_
@@ -208,7 +204,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
     i in set inds s))
 
 > qc
-PO #1, PROVED by trivial (i in set (inds s)) in 0.002s
+PO #1, PROVED by trivial (i in set (inds s)) in 0.001s
 > 
 ```
 **You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved, and it shows you the expression that it knew had to be true.**
@@ -264,20 +260,20 @@ Usage: quickcheck [-?|-help][-q|-v][-t <secs>][-i <status>]*[-s <strategy>]* [-<
   <pattern>          - process PO names or modules matching
 
 Enabled strategies:
+  fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
   search (no options)
-  random [-random:size <size>][-random:seed <seed>]
   finite [-finite:size <size>]
   trivial (no options)
 
 Disabled strategies (add with -s <name>):
-  fixed [-fixed:file <file> | -fixed:create <file>][-fixed:size <size>]
+  random [-random:size <size>][-random:seed <seed>]
 > 
 ```
-**So that shows the general usage, and that there are four enabled strategies ("search", "random", "finite" and "trivial") and one disabled one ("fixed"). More strategies can be added as plugins.**
+**So that shows the general usage, and that there are four enabled strategies ("fixed", "search", "finite" and "trivial") and one disabled one ("random"). More strategies can be added as plugins.**
 
 _Why would you disable a strategy?_
 
-**You might choose to disable strategies that are very specialized or expensive to run, or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the fixed one is disabled by default, as it is more complex to configure. If they were both enabled, it would still work but it would not be as quick.**
+**You might choose to disable strategies that are very specialized or expensive to run, or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the random one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
 
 _Okay, I see. What does the "search" strategy do?_
 
@@ -291,7 +287,7 @@ _Is the "trivial" strategy as trivial as it sounds?_
 
 **Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because spec often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
 
-_Okay, I see. And what do the extra options do, like `-random:size`?_
+_Okay, I see. And what do the extra options do, like `-fixed:size`?_
 
 **The `size` option sets the number of values for strategies to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
 ```
@@ -302,7 +298,7 @@ functions
 > qc
 PO #1, MAYBE in 0.074s
 
-> qc -random:size 1000
+> qc -fixed:size 1000
 PO #1, FAILED in 0.572s: Counterexample: i = 1067
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
@@ -328,7 +324,7 @@ _Can we try that?_
 
 **Sure...**
 ```
-> qc -s fixed -fixed:create
+> qc -fixed:create
 Created 2 default ranges in 'ranges.qc'.
 Check them! Then run 'qc -s fixed'
 >
@@ -340,11 +336,7 @@ s:seq of (nat) = 20;
 i:nat1 = 20;
 $
 ```
-_Okay wait, why is that `-s fixed` there?_
-
-**Remember, the "fixed" strategy is disabled by default. So the `-s fixed` enables it for this run, and disables all the others. If you want (say) "fixed" and "search" you would need to include two `-s` options.**
-
-_I see. And I can see you've listed the "ranges.qc" file, but I was expecting to see VDM values?_
+_Okay wait, I can see you've listed the "ranges.qc" file, but I was expecting to see VDM values?_
 
 **But if you look at the `-fixed:create` output, it says it created two _default_ values in the ranges.qc file, _which you should check_. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
 ```
@@ -353,10 +345,7 @@ s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
 -- in 'DEFAULT' (test.vdm) at line 3:16
 i:nat1 = {1, ..., 100};
 
-> qc -s fixed
-Using ranges file ranges.qc
-Expanding 2 ranges: ..
-Ranges expanded in 0.123s
+> qc
 PO #1, FAILED in 0.054s: Counterexample: i = 4, s = [1, 1, 10]
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
@@ -364,7 +353,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 ```
 
-**Note that we need the `-s fixed` to enable the strategy as before, but the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain subsets of the POs.**
+**Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain subsets of the POs.**
 
 _Okay, that makes sense. And you can also give specific PO numbers to `qc`?_
 
