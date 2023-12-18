@@ -298,8 +298,8 @@ functions
 > qc
 PO #1, MAYBE in 0.074s
 
-> qc -fixed:size 1000
-PO #1, FAILED in 0.572s: Counterexample: i = 1067
+> qc -fixed:size 2000
+PO #1, FAILED in 0.572s: Counterexample: i = 1001
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
 (forall i:nat1 &
