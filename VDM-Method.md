@@ -62,6 +62,10 @@ _But we haven't written it yet?_
 
 **Yes, exactly. So rather than wasting lots of time writing something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
 
+_But end users wouldn't understand all this formal stuff, surely?_
+
+**Right. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
+
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
 **Well, in general, most systems move from state to state as they receive "input". That input could be API calls from somewhere, or users physically pressing control buttons, or a web server receiving requests over a network and so on. Agreed?**
@@ -74,7 +78,7 @@ _Yes, I suppose so._
 
 **And you may also be able to find things that are always true in the system. Perhaps the sum of the entries in a basket must always match the total line, or perhaps when a plane is on the ground, the undercarriage is always lowered. So if you can find a way to push the system into a state where these things are not true, there is a serious problem.**
 
-_Like raising the undercarriage when you're parked on the runway._
+_Like raising the undercarriage when you're parked on the runway..._
 
 **That's a serious problem, yes.**
 
