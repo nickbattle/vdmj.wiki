@@ -52,7 +52,7 @@ _Enter?_
 
 _Can I ask it to evaluate one expression without using an interactive prompt - say from a script?_
 
-**Yes, you can pass any expression with the `-e <exp>` option, instead of `-i`. That is equivalent to using `print <exp>` followed by `quit`.**
+**Yes, you can pass any expression with the `-e <exp>` option, instead of `-i`. That is equivalent to using `print <exp>` followed by `quit`. You can run any single command like this using `-cmd <command>`. So `-e <exp>` is equivalent to `-cmd "print <exp>"`.**
 
 _Okay, good. But usually you wouldn't just be doing basic arithmetic like `1 + 1`?_
 
