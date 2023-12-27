@@ -23,9 +23,11 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
 **A single extension can include any or all of the following:**
 
 * You can add new annotations
-* You can add an Analysis Plugin, which can add:
-  a new analysis of a VDM specification
-  new commands to execute
-  new code lenses (in VDM-VSCode)
+* You can add an Analysis Plugin, which in turn can add:
+    a new analysis of a VDM specification
+    new commands to execute
+    new code lenses (in VDM-VSCode)
+    new LSP or DAP protocol extensions
 * You can add new external format readers to access other data sources
+* You can add new libraries
 * 
