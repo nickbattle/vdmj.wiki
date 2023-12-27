@@ -1,6 +1,6 @@
 _You've mentioned this a few times, but you explain some more about VDMJ's plugin architecture?_
 
-**Yes, it's quite an important part of how VDMJ is designed, and it allows other developers to easily extend it.**
+**Yes, it's quite an important part of how VDMJ is designed. It allows developers to easily extend it.**
 
 _Right. So what's the basic idea behind this?_
 
