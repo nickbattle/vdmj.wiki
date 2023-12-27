@@ -13,6 +13,7 @@
   - [High Precision Guide](High-Precision-Guide)
   - [Using QuickCheck](Using-QuickCheck)
 - VDMJ Docs for Tool Developers
+  - [VDMJ Plugin Architecture](VDMJ-Plugin-Architecture)
   - [VDMJ High Level Design](VDMJ-High-Level-Design)
   - [Annotation Guide](Annotation-Guide)
   - [Library Writer's Guide](Library-Writers-Guide)
