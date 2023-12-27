@@ -12,7 +12,7 @@ _Sounds sensible. But it also sounds like a tall order! How can you do all that 
 
 _Just a jar file, nothing else?_
 
-**That's the idea, yes. There might be properties to tweak to fine tune an extension, but by default it should "just work" if you put the jar on the classpath.**
+**That's the idea, yes. There might be properties to tweak to fine tune an extension, but by default it should "just work" if users put the jar on the classpath.**
 
 _Hmmm. There's got to be something more going on in the jar then, I can't see how it works otherwise?_
 
@@ -20,14 +20,23 @@ _Hmmm. There's got to be something more going on in the jar then, I can't see ho
 
 _Maybe it would be clearer if you gave me an example. What sort of things can you put inside a jar?_
 
-**A single extension can include any or all of the following:**
+**A single VDMJ extension can include any or all of the following:**
 
-* You can add new annotations
-* You can add an Analysis Plugin, which in turn can add:
-    a new analysis of a VDM specification
-    new commands to execute
-    new code lenses (in VDM-VSCode)
-    new LSP or DAP protocol extensions
-* You can add new external format readers to access other data sources
-* You can add new libraries
-* 
+* **You can add new annotations**
+* **You can add an Analysis Plugin, which in turn can add:**
+  * **a new analysis of a VDM specification**
+  * **new actions on lifecycle events, like opening a file or typechecking**
+  * **new commands to execute**
+  * **new code lenses (in VDM-VSCode)**
+  * **new LSP or DAP protocol extensions**
+* **You can add new external format readers to access other data sources**
+* **You can add new libraries**
+* **You can completely change the VDMJ lifecycle (not for the feint hearted!)**
+
+_That's quite a lot! You mean, you could write an extension that added all those things, all in one jar?_
+
+**Yes, though that would be quite a complex extension!**
+
+_So I'm hoping there's more information somewhere about how to do each of these things?_
+
+**Of course, there are "Guides" for writing annotations, libraries, analysis plugins and external formats, and there are some examples of all of these cases in the VDMJ repository.**
