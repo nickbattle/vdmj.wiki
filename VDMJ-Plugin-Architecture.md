@@ -32,11 +32,11 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
   * **new LSP or DAP protocol extensions (in VDM-VSCode)**
 * **You can add new external format readers to access other data sources**
 * **You can add new libraries, including native code**
-* **You can completely change the VDMJ lifecycle (not for the faint hearted!)**
+* **You can completely change the VDMJ lifecycle (not for the faint hearted)**
 
 _That's quite a lot! You mean, you could write an extension that added all of those things, all in one jar?_
 
-**Yes, though that would be quite a complex extension!**
+**Yes, though that would be quite a complex extension.**
 
 _So I'm hoping there's more information somewhere about how to do all of these things?_
 
@@ -58,7 +58,7 @@ _You mean put your own lifecycle in the same extension jar?_
 
 **Yup.**
 
-_But wouldn't that confuse the other extension plugins, or even the ones built into VDMJ?_
+_But wouldn't that confuse the other extension plugins, or even the plugins built into VDMJ?_
 
 **It might well do, yes, which is why I would urge caution!! But the point is, if you want to make a subtle change, perhaps just overriding one method in the standard lifecycle to achieve some subtle effect that you can't achieve otherwise, you can do it.**
 
