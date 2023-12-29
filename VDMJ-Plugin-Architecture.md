@@ -56,7 +56,7 @@ _Would anyone want to change the lifecycle?_
 
 **It's very unlikely. But if you really wanted to do so, you could.**
 
-_You mean put your own lifecycle in the same extension jar?_
+_So you could put your own lifecycle in the same extension jar?_
 
 **Yup.**
 
