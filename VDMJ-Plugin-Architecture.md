@@ -1,6 +1,6 @@
 _You've mentioned this a few times, but you explain some more about VDMJ's plugin architecture?_
 
-**Sure, it's a very important part of how VDMJ is designed. It allows developers to easily extend it.**
+**Sure, it's a very important part of how VDMJ has evolved.**
 
 _Right. So what's the basic idea behind this?_
 
@@ -27,10 +27,11 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
   * **new analys(es) of the VDM specification**
   * **new actions on lifecycle events, like opening a file or type checking**
   * **new command-line switches to influence the new analyses**
-  * **new commands for the console**
+  * **new plugin commands for the console**
   * **new code lenses (in VDM-VSCode)**
   * **new LSP or DAP protocol extensions (in VDM-VSCode)**
 * **It can add new external format readers to access other data sources**
+* **It can add new global commands**
 * **It can add new libraries, including native code**
 * **It can add new strategies for the QuickCheck tool**
 * **It can completely change the VDMJ lifecycle (not for the faint hearted)**
