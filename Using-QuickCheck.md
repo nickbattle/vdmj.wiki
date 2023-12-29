@@ -264,12 +264,13 @@ Enabled strategies:
   search (no options)
   finite [-finite:size <size>]
   trivial (no options)
+  direct (no options)
 
 Disabled strategies (add with -s <name>):
   random [-random:size <size>][-random:seed <seed>]
 > 
 ```
-**So that shows the general usage, and that there are four enabled strategies ("fixed", "search", "finite" and "trivial") and one disabled one ("random"). More strategies can be added as plugins.**
+**So that shows the general usage, and that there are five enabled strategies ("fixed", "search", "finite", "trivial" and "direct") and one disabled one ("random"). More strategies can be added as plugins.**
 
 _Why would you disable a strategy?_
 
@@ -286,6 +287,14 @@ _Okay, I see how that could work. What about "finite"?_
 _Is the "trivial" strategy as trivial as it sounds?_
 
 **Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because spec often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
+
+_And "direct"?_
+
+**This strategy is slightly different in that it is not trying to discharge obligations themselves. Rather, it works out what the obligation is trying to verify, and achieves the same effect "directly" - by a different analysis of the specification itself.**
+
+_Umm... you'd better give me an example._
+
+**Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is possible to prove that obligation expression, but it is also possible to directly show that the body of the function is a total function - because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result.**
 
 _Okay, I see. And what do the extra options do, like `-fixed:size`?_
 
