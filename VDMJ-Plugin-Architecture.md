@@ -32,6 +32,7 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
   * **new LSP or DAP protocol extensions (in VDM-VSCode)**
 * **It can add new external format readers to access other data sources**
 * **It can add new libraries, including native code**
+* **It can add new strategies for the QuickCheck tool**
 * **It can completely change the VDMJ lifecycle (not for the faint hearted)**
 
 _That's quite a lot! You mean, you could write an extension that added all of those things, all in one jar?_
