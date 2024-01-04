@@ -190,7 +190,7 @@ _Hmmm. I was hoping we could prove things. That's an important part of using for
 
 _So `qc` can't really prove anything?_
 
-**It is really designed to _disprove_ POs. But there are also some cases where it can prove POs. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one witness value is proof of existence.**
+**It is really designed to _disprove_ POs. But there are also some cases where it can indicate POs should be provable. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one witness value is proof of existence.**
 
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
@@ -204,7 +204,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
     i in set inds s))
 
 > qc
-PO #1, PROVED by trivial (i in set (inds s)) in 0.001s
+PO #1, PROVABLE by trivial (i in set (inds s)) in 0.001s
 > 
 ```
 **You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved, and it shows you the expression that it knew had to be true.**
@@ -213,9 +213,9 @@ _So why didn't that work with that same clause in the precondition?_
 
 **That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't _quickly_ tell that it matches the simple pattern. A more powerful proof engine would be able to do that though.**
 
-_And you said that finite types could be checked exhaustively? Does that lead to a proof?_
+_And you said that finite types could be checked exhaustively? Does that lead to a provable PO?_
 
-**Yes! It works when your Proof Obligation _only_ uses finite types, and the size of the type must be less that 100,000 by default. But sometimes it can prove these POs. For example, imagine a function like this:**
+**Yes! It works when your Proof Obligation _only_ uses finite types, and the size of the type must be less that 100,000 by default. But sometimes it can indicate these POs are provable. For example, imagine a function like this:**
 ```
 functions
 	f: set of set of bool -> nat1
@@ -233,10 +233,10 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
   (if (s = {}) then 999 else (card s)) > 0)
 
 > qc
-PO #1, PROVED by finite types in 0.011s
+PO #1, PROVABLE by finite types in 0.011s
 > 
 ```
-**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be `PROVED` as you see.**
+**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be `PROVABLE` as you see.**
 
 _Okay, so QuickCheck is small and fast and tries to find problems, but ultimately for complex cases you need more powerful tools?_
 
