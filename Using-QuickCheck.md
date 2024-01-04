@@ -194,7 +194,7 @@ _So `qc` can't really prove anything?_
 
 _But this still only means that it should be provable, not that it is actually proved?_
 
-**Yes. We have to be careful in what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have reason to believe that a proof should be easy to find. That is still useful, but it is not a formal proof."
+**Yes. We have to be careful in what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have reason to believe that a proof should be easy to find, and it may explain why. That is still very useful, but it is not a formal proof.**
 
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
