@@ -192,6 +192,10 @@ _So `qc` can't really prove anything?_
 
 **It is really designed to _disprove_ POs. But there are also some cases where it can indicate POs should be provable. For example when POs follow very simple patterns which are known always to be true, or if you have finite types, where it can check every possible value, or if the PO starts with "exists" rather than "forall", then one witness value is proof of existence.**
 
+_But this still only means that it should be provable, not that it is actually proved?_
+
+**Yes. We have to be careful in what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have reason to believe that a proof should be easy to find. That is still useful, but it is not a formal proof."
+
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
 > pog
@@ -207,7 +211,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:40
 PO #1, PROVABLE by trivial (i in set (inds s)) in 0.001s
 > 
 ```
-**You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" proved, and it shows you the expression that it knew had to be true.**
+**You can see the PO says, "if the index works, the index works". Well duh, of course that's true, so the PO is "trivially" provable, and it shows you the expression that it knew had to be true.**
 
 _So why didn't that work with that same clause in the precondition?_
 
@@ -236,9 +240,9 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 2:5
 PO #1, PROVABLE by finite types in 0.011s
 > 
 ```
-**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO must be `PROVABLE` as you see.**
+**Admittedly this is a contrived example, but you see that the obligation says that the body of the function must produce a `nat1` for all sets of sets of booleans. But that is a finite type (there are only 16 members of the type), so it can easily try them all. And since there are no counterexamples found, and every value was tried, the PO should be `PROVABLE` as you see.**
 
-_Okay, so QuickCheck is small and fast and tries to find problems, but ultimately for complex cases you need more powerful tools?_
+_Okay, so QuickCheck is small and fast and tries to find problems, but ultimately for formal proof you need more powerful tools?_
 
 **Exactly. Though we can keep improving `qc` to try more and more strategies, to find as many problems as we can. Ultimately, we can write a strategy that calls out to a more powerful solver.**
 
