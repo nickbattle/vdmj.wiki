@@ -248,7 +248,7 @@ _Okay, so QuickCheck is small and fast and tries to find problems, but ultimatel
 
 _What's a strategy?_
 
-**Internally, `qc` uses several _strategies_ to find counterexamples. There are five of them built into the tool, which you can see with `-help`:**
+**Internally, `qc` uses several _strategies_ to find counterexamples. There are six of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-q|-v][-t <secs>][-i <status>]*[-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
@@ -284,7 +284,7 @@ _Okay, I see. What does the "search" strategy do?_
 
 **It takes a different approach. Instead of generating lots of values for each forall binding, it searches the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0`, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
 
-_Okay, I see how that could work. What about "finite"?_
+_Right, I see how that could work. What about "finite"?_
 
 **That one works for finite types - like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
 
@@ -300,7 +300,7 @@ _Umm... you'd better give me an example._
 
 **Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is possible to prove that obligation expression, but it is also possible to directly show that the body of the function is a total function - because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result.**
 
-_Okay, I see. And what do the extra options do, like `-fixed:size`?_
+_Okay, I see. So what do the extra options do, like `-fixed:size`?_
 
 **The `size` option sets the number of values for strategies to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
 ```
@@ -386,7 +386,7 @@ _Is that a work in progress?_
 
 _Okay. Anything else?_
 
-**You may very rarely find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
+**You may sometimes find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
 **Here's a small example:**
 ```
@@ -449,7 +449,7 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
 
 _Yes, okay. Anything else?_
 
-**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's five seconds, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`. There's also a `-q` option to do the checks without much output, which is useful if you have another display of the results in a GUI tool, and there's a `-v` option to be verbose, which can help if you're unsure what's happening.**
+**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's five seconds, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`. Setting it to zero means no timeout. There's also a `-q` option to do the checks without much output, which is useful if you have another display of the results in a GUI tool, and a `-v` option to be verbose, which can help if you're unsure what's happening.**
 
 **But otherwise, I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
 
