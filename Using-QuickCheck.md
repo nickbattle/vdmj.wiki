@@ -290,7 +290,7 @@ _Right, I see how that could work. What about "finite"?_
 
 _Is the "trivial" strategy as trivial as it sounds?_
 
-**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because spec often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
+**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because specs often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
 
 _And "direct"?_
 
