@@ -1,4 +1,4 @@
-_You've mentioned this a few times, but you explain some more about VDMJ's plugin architecture?_
+_You've mentioned this a few times, but can you explain some more about VDMJ's plugin architecture?_
 
 **Sure, it's a very important part of how VDMJ has evolved.**
 
