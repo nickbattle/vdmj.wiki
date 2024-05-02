@@ -60,7 +60,7 @@ _The more you think about this, the more ideas you get!_
 
 _So have many people written plugins?_
 
-**There are two important ones: there is a UML translation plugin, which VDM++ can use to display UML class diagrams; and there is an Isabelle translation in the works, which will convert a VDM-SL specification to Isabelle in order to do proof work.**
+**There are three important ones: there is a UML translation plugin, which VDM++ can use to display UML class diagrams; there is a [QuickCheck](Using-QuickCheck) plugin that verifies proof obligations; and there is an Isabelle translation in the works, which will convert a VDM-SL specification to Isabelle in order to do proof work.**
 
 _I was expecting more?_
 
