@@ -20,7 +20,7 @@ _Ah okay. So why do we need an External Format Guide?_
 
 _...yeah..._
 
-**It's very simple. You just have to implement a Java interface, which includes a single method to "getText" the VDM source from the file. To start using your class, you set a Java property that associates your class with a given filename extension, like `*.pdf`.**
+**It's very simple. You just have to implement a Java interface, which includes a single method to "getText" the VDM source from the file. To start using your class, you set a Java resource or property that associates your class with a given filename extension, like `*.pdf`.**
 
 _Sounds easy?_
 
