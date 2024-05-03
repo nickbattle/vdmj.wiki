@@ -25,9 +25,9 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
 * **It can add new annotations**
 * **It can add an Analysis Plugin, which in turn can add:**
   * **new analys(es) of the VDM specification**
-  * **new actions on lifecycle events, like opening a file or type checking**
+  * **new actions on lifecycle events, like type checking**
   * **new command-line switches to influence the new analys(es)**
-  * **new plugin commands for the console**
+  * **new commands for the console**
   * **new code lenses (in VDM-VSCode)**
   * **new LSP or DAP protocol extensions (in VDM-VSCode)**
 * **It can add new external format readers to access other data sources**
