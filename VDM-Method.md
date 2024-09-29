@@ -48,11 +48,11 @@ _Ah yes, I see. You're saying that the "what it does" aspect is more difficult t
 
 _A square root does look obvious to me._
 
-**Right, because everyone knows what they are. But a square root could produce two results remember, one positive and one negative. Did you think of that?**
+**Right, because everyone knows what they are. But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
-_Oh, good point, I assumed you were talking about positive roots. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
+_Oh, good point, I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
-**So the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
+**Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
 _Okay, so it must be condensed somehow, or not cover everything?_
 
@@ -60,7 +60,7 @@ _Okay, so it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
+**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
