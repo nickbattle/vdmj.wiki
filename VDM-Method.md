@@ -102,6 +102,10 @@ _So all these things are encoded somehow in the specification?_
 
 **Yes.**
 
+_And I think I can see that these are "what it does" aspects rather than "how it does it"._
+
+**Good, yes, these are describing things that the system must always do or must never do. That is "what" not "how", and often "obvious" aspects are overlooked by people.**
+
 _And somehow we can show that the actions of the system will never break these rules?_
 
 **Yes, in principle at least. So we can run ad-hoc simulations of specific scenarios, or we can generate thousands of scenarios, or we can use a proof assistant to show that every conceivable scenario will meet the constraints in the specification.**
