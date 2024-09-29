@@ -44,15 +44,15 @@ _That's... quite subtle: what it should do, rather than how it should do it. Can
 
 _Ah yes, I see. You're saying that the "what it does" aspect is more difficult than people think?_
 
-**Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements.**
+**Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them.**
 
 _A square root does look obvious to me._
 
-**Right, because everyone knows what they are. But a square root could produce two results, one positive and one negative. Did you think of that?**
+**Right, because everyone knows what they are. But a square root could produce two results remember, one positive and one negative. Did you think of that?**
 
-_Oh, good point. So you're saying that it's worth spending a lot of time to specify all this stuff? Is that really true?_
+_Oh, good point, I assumed you were talking about positive roots. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
-**So the first thing to understand is that your specification will be a LOT smaller than the final system that you write your programs in.**
+**So the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
 _Okay, so it must be condensed somehow, or not cover everything?_
 
