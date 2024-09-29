@@ -46,15 +46,15 @@ _Ah yes, I see. You're saying that the "what it does" aspect is more difficult t
 
 **Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them.**
 
-_A square root does look obvious to me._
+_A square root looks pretty obvious to me._
 
 **Right, because everyone knows what they are. But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
-_Oh, good point, I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
+_Oh, good point. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
 **Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
-_Okay, so it must be condensed somehow, or not cover everything?_
+_So it must be condensed somehow, or not cover everything?_
 
 **Yes. We call it an abstract model: it describes the important aspects of your system, but not every little detail.**
 
@@ -76,11 +76,11 @@ _That sounds too good to be true!_
 
 _But we haven't written it yet?_
 
-**Yes, exactly. So rather than wasting lots of time writing something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
+**Yes, that's the point. So rather than wasting lots of time writing something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
 
 _But end users wouldn't understand all this formal stuff, surely?_
 
-**Right. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
+**Of course. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
@@ -104,7 +104,7 @@ _So all these things are encoded somehow in the specification?_
 
 _And I think I can see that these are "what it does" aspects rather than "how it does it"._
 
-**Good, yes, these are describing things that the system must always do or must never do. That is "what" not "how", and often "obvious" aspects are overlooked by people.**
+**Good, yes, these are describing things that the system must always do, or must never do. That is "what" not "how", and often "obvious" aspects are overlooked by people.**
 
 _And somehow we can show that the actions of the system will never break these rules?_
 
