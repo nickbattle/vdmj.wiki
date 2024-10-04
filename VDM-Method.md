@@ -48,7 +48,7 @@ _Ah yes, I see. You're saying that the "what it does" aspect is more difficult t
 
 _A square root looks pretty obvious to me._
 
-**Right, because everyone knows what they are. But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
+**Right, because it's just a button on a calculator. Everyone knows what they are. But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
 _Oh, good point. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
