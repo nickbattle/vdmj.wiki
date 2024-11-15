@@ -38,11 +38,11 @@ _Okay, so I write a specification in one of these dialects. But then what do I d
 
 **So it turns out that one of the hardest parts of designing and building a software system is deciding what it should do, as opposed to how it should do it.**
 
-_That's... quite subtle: what it should do, rather than how it should do it. Can you explain a bit more?_
+_That's... quite subtle: what it does, rather than how it does it. Can you explain a bit more?_
 
 **Think about something very simple like a square root function. The "what it does" would say that the output, when squared, is the same as the input. But the "how it does it" might be a description of the Newton Raphson method, say.**
 
-_Ah yes, I see. You're saying that the "what it does" aspect is more difficult than people think?_
+_But you're saying that the "what it does" aspect is more difficult than people think?_
 
 **Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them.**
 
