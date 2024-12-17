@@ -46,19 +46,19 @@ _But you're saying that the "what it does" aspect is more difficult than people 
 
 **Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them.**
 
-_A square root looks pretty obvious to me._
+_A square root seems pretty obvious to me._
 
 **Right, because it's just a button on a calculator. Everyone knows what they are. But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
-_Oh, good point. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
+_Hmm, good point. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
 **It depends. If your application isn't performing safety critical tasks, or the consequences of it being flawed are pretty minimal, perhaps not. But systems that are used by millions of people might be worth formally specifying, just because of the impact of being wrong.**
 
-_But the apps on my phone are used by millions of people. These days, if an app has a bug, then an update will come out pretty soon to fix it. It's just not that critical, surely?_
+_But the apps on my phone are used by millions of people. These days, if an app has a bug, an update will come out pretty soon to fix it. It's just not that critical, surely?_
 
 **Right, but what about the software that actually distributes those updates? If that goes wrong, millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
 
-_Ah... yes, good point. But even so, isn't formal specification going to be a lot of effort?_
+_Ah... yeah. But even so, isn't formal specification going to be a lot of effort?_
 
 **Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
