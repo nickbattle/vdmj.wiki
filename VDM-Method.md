@@ -54,9 +54,9 @@ _Oh, good point. I assumed you were talking about positive roots of positive inp
 
 **It depends. If your application isn't performing safety critical tasks, or the consequences of it being flawed are pretty minimal, perhaps not. But systems that are used by millions of people might be worth formally specifying, just because of the impact of being wrong.**
 
-_But these days, if an app on my phone has a bug, then an update will come out pretty soon to fix it. It's just not that critical, surely?_
+_But the apps on my phone are used by millions of people. These days, if an app has a bug, then an update will come out pretty soon to fix it. It's just not that critical, surely?_
 
-**Right, but what about the phone software that actually distributes those updates? If that goes wrong, millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
+**Right, but what about the software that actually distributes those updates? If that goes wrong, millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
 
 _Ah... yes, good point. But even so, isn't formal specification going to be a lot of effort?_
 
