@@ -378,12 +378,18 @@ _That could still get a bit tedious?_
 
 _Cool! So is there anything else I should know about QuickCheck?_
 
-**One point is that it can't process all POs. In particular, POs generated from operations and statements tend not to be processable. You can still run `qc`, but those POs will show a status of `UNCHECKED`.**
+**One point is that it can't process all POs. You can still run `qc`, but those POs will show a status of `UNCHECKED`.**
 
-_Is that a work in progress?_
+_Why can't you check them?_
 
-**Yes, though it's difficult - specifications with state are harder to reason about.**
+**There are various reasons. For example, one common case is where you have a recursive function without a measure defined. That produces an obligation on the `measure_f` call, but since there is no measure, that function is not defined. In effect it is inviting you to define a measure, and there would be a warning telling you this too. Another simple example is with operations that contain loops. Here the logic is too complicated to analyse at the moment, though it is an area for future improvement. You should get an explanation for why a PO is UNCHECKED.**
 
+```
+PO #85, UNCHECKED (Obligation for missing measure function)
+PO #96, UNCHECKED (Loop modifies state)
+PO #98, UNCHECKED (Not yet supported for operations)
+PO #100, UNCHECKED (Earlier statements may have updated state at 817:18)
+```
 _Okay. Anything else?_
 
 **You may sometimes find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
