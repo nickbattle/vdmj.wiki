@@ -253,7 +253,8 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are six of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>][-i <status>]* [-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>]
+  [-i <status>]* [-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
 
   -?|-help           - show command help
   -q|-v|-n           - run with minimal or verbose output
