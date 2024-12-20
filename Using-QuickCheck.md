@@ -91,7 +91,8 @@ _Ah, hence the name! I see. So could QuickCheck find a counterexample here?_
 **Let's try:**
 ```
 > qc
-PO #1, FAILED in 0.001s: Counterexample: i = 0, s = []
+PO #1, FAILED in 0.001s
+Counterexample: i = 0, s = []
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 (forall s:seq of (nat), i:nat &
@@ -147,7 +148,8 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 
 > qc
-PO #1, FAILED in 0.003s: Counterexample: i = 1, s = []
+PO #1, FAILED in 0.003s
+Counterexample: i = 1, s = []
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 (forall s:seq of (nat), i:nat1 &
@@ -251,11 +253,11 @@ _What's a strategy?_
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are six of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
-Usage: quickcheck [-?|-help][-q|-v][-t <secs>][-i <status>]*[-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>][-i <status>]* [-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
 
   -?|-help           - show command help
-  -q|-v              - run with minimal or verbose output
-  -t <secs>          - timeout in secs
+  -q|-v|-n           - run with minimal or verbose output
+  -t <msecs>         - timeout in milliseseconds
   -i <status>        - only show this result status
   -s <strategy>      - enable this strategy (below)
   -<strategy:option> - pass option to strategy
@@ -312,7 +314,8 @@ functions
 PO #1, MAYBE in 0.074s
 
 > qc -fixed:size 2000
-PO #1, FAILED in 1.195s: Counterexample: i = 1001
+PO #1, FAILED in 1.195s
+Counterexample: i = 1001
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
 (forall i:nat1 &
@@ -359,7 +362,8 @@ s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
 i:nat1 = {1, ..., 100};
 
 > qc
-PO #1, FAILED in 0.054s: Counterexample: i = 4, s = [1, 1, 10]
+PO #1, FAILED in 0.054s
+Counterexample: i = 4, s = [1, 1, 10]
 ----
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 (forall s:seq of (nat), i:nat1 &
@@ -404,7 +408,8 @@ functions
 	g(a) == [hd a] ^ tl a;
 
 > qc
-PO #1, FAILED in 0.012s: Counterexample: a = []
+PO #1, FAILED in 0.012s
+Counterexample: a = []
 Causes Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
 ----
 f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
@@ -444,7 +449,8 @@ functions
 	f(s) == card s;
 
 > qc
-PO #1, FAILED in 0.004s: Counterexample: s = {}, T = bool
+PO #1, FAILED in 0.004s
+Counterexample: s = {}, T = bool
 ----
 f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
 (forall s:set of (@T) &
@@ -455,7 +461,7 @@ f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
 
 _Yes, okay. Anything else?_
 
-**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's five seconds, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`. Setting it to zero means no timeout. There's also a `-q` option to do the checks without much output, which is useful if you have another display of the results in a GUI tool, and a `-v` option to be verbose, which can help if you're unsure what's happening.**
+**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's 5000ms, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`. Setting it to zero means no timeout. There's also a `-q` option to do the checks without much output, which is useful if you have another display of the results in a GUI tool, and a `-v` option to be verbose, which can help if you're unsure what's happening. The -n option gives nominal output, which is just the status and the duration.**
 
 **But otherwise, I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
 
