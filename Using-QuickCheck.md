@@ -1,4 +1,4 @@
-_So [QuickCheck](../blob/master/quickcheck/documentation/DesignSpec.pdf "High Level Design") sounds like something that won't take long to explain?_
+_So [QuickCheck](../../blob/master/quickcheck/documentation/DesignSpec.pdf "High Level Design") sounds like something that won't take long to explain?_
 
 **Well, the basics are pretty quick yes, but the name really means that checks are performed quickly.**
 
