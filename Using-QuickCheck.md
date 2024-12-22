@@ -397,6 +397,32 @@ PO #100, UNCHECKED (Earlier statements may have updated state at 817:18)
 ```
 _Okay. Anything else?_
 
+**You sometimes get a `Note` with a `MAYBE` result from `qc`, which is hinting that there might be a problem, even though it could not find a counterexample. For example:**
+```
+    f: nat * map nat to nat -> nat
+    f(n, m) ==
+        if n > 1000
+        then m(n)
+        else n;
+
+    Proof Obligation 1: (Unproved)
+    f: map apply obligation in 'DEFAULT' (test.vdmsl) at line 5:10
+    (forall n:nat, m:map nat to nat &
+      ((n > 1000) =>
+        n in set dom m))
+
+    > qc
+    PO #1, MAYBE (Note: does not check m?) in 0.007s
+    >
+```
+**You see that it is saying that the obligation "does not check `m`?"**
+
+_So what is that telling me?_
+
+**It means that although it could not find a counterexample to this obligation, it is suspicious that the specification does not appear to check the value of `m` before the use of the map in `m(n)`. So how can it meet the obligation that `n in set dom m` for certain? Really it ought to have something like this domain test as a precondition, although there might be other good reasons why this is actually okay. It's a suspicious situation that might help you to determine whether the `MAYBE` is safe or not.**
+
+_Okay, that's worth knowing. Anything else I should know?_
+
 **You may sometimes find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. This is rare, but it can happen. In that case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
 
 **Here's a small example:**
