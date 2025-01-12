@@ -52,9 +52,9 @@ _A square root seems pretty obvious to me._
 
 _Well... yeah_
 
-** But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
+**But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
-_Oh, good point. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
+_Oh, no. I just assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
 **It depends. If your application isn't performing safety critical tasks, or the consequences of it being flawed are pretty minimal, perhaps not. But systems that are used by millions of people might be worth formally specifying, just because of the impact of being wrong.**
 
