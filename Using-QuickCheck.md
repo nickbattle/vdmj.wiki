@@ -333,7 +333,7 @@ _Hmm, so using a larger size is more likely to find a counterexample, but it wil
 
 _Okay, what's "reasons"?_
 
-**So this one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.
+**So this one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.**
 
 _But not definitely wrong_
 
@@ -341,13 +341,15 @@ _But not definitely wrong_
 
 _Okay and what about "constant"?_
 
-**This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is greater than MAX_WIDGETS, that might cause an issue if your specification doesn't expect that.**
+**This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is one greater than MAX_WIDGETS, that might cause an issue if your specification doesn't expect that.**
 
 _So the constants bias the test values somehow?_
 
-**That's right. The strategy finds the constants and then "nudges" them up and down to see whether they cause counterexamples.**
+**That's right. The strategy finds the constants and then "nudges" them up and down to see whether arguments with those values cause counterexamples.**
 
-_I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
+_And we've talked about "random"._
+
+_Some strategies have options, I see. I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
 
 **The idea is that the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own sensible values.**
 
