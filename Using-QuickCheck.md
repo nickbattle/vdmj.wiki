@@ -22,11 +22,11 @@ _Well... not really. I mean, it just returns the i'th element. It looks fine._
 
 **So what would happen if I passed an empty sequence?**
 
-_Ah yes, okay I see..._
+_Ah..._
 
 **Or if I passed a valid sequence, but an index of zero or one beyond the end of the sequence?**
 
-_Right, it would fail. But why don't the language tools tell me about this?_
+_Right, it would fail in those cases. But why don't the language tools tell me about this?_
 
 **Well, the spec "isn't wrong" - it works perfectly if you use the function as intended. But if you aren't careful, there are problems. So really, the tools are saying that this is perfectly acceptable, BUT you have an obligation to call the function with sensible arguments.**
 
@@ -250,7 +250,7 @@ _Okay, so QuickCheck is small and fast and tries to find problems, but ultimatel
 
 _What's a strategy?_
 
-**Internally, `qc` uses several _strategies_ to find counterexamples. There are six of them built into the tool, which you can see with `-help`:**
+**Internally, `qc` uses several _strategies_ to find counterexamples. There are a number of them built into the tool, which you can see with `-help`:**
 ```
 > qc -help
 Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>]
@@ -272,12 +272,14 @@ Enabled strategies:
   finite [-finite:size <size>]
   trivial (no options)
   direct (no options)
+  reasons (no options)
+  constant (no options)
 
 Disabled strategies (add with -s <name>):
   random [-random:size <size>][-random:seed <seed>]
 > 
 ```
-**So that shows the general usage, and that there are five enabled strategies ("fixed", "search", "finite", "trivial" and "direct") and one disabled one ("random"). More strategies can be added as plugins.**
+**So that shows the general usage, and that there are seven enabled strategies and one disabled one. More strategies can be added as plugins.**
 
 _Why would you disable a strategy?_
 
@@ -328,6 +330,22 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
 _Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
 **Exactly.**
+
+_Okay, what's "reasons"?_
+
+**So this one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.
+
+_But not definitely wrong_
+
+**That's right. It's a heuristic that shows you something, more like a "hint".**
+
+_Okay and what about "constant"?_
+
+**This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is greater than MAX_WIDGETS, that might cause an issue if your specification doesn't expect that.**
+
+_So the constants bias the test values somehow?_
+
+**That's right. The strategy finds the constants and then "nudges" them up and down to see whether they cause counterexamples.**
 
 _I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
 
