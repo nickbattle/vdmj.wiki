@@ -305,7 +305,7 @@ _Umm... you'd better give me an example._
 
 **Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is possible to prove that obligation expression, but it is also possible to directly show that the body of the function is a total function - because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result.**
 
-_Okay, I see. So what do the extra options do, like `-fixed:size`?_
+_Okay, I see. So what do the extra strategy options do, like `-fixed:size`?_
 
 **The `size` option sets the number of values for strategies to generate. Sizes usually default to a small number like 20, so that the tool is quick. But if you want to really chew on a particular PO, you could increase this to (say) 1000 values or more. For example:**
 ```
@@ -331,25 +331,7 @@ _Hmm, so using a larger size is more likely to find a counterexample, but it wil
 
 **Exactly.**
 
-_Okay, what's "reasons"?_
-
-**So this one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.**
-
-_But not definitely wrong_
-
-**That's right. It's a heuristic that shows you something, more like a "hint".**
-
-_Okay and what about "constant"?_
-
-**This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is one greater than MAX_WIDGETS, that might cause an issue if your specification doesn't expect that.**
-
-_So the constants bias the test values somehow?_
-
-**That's right. The strategy finds the constants and then "nudges" them up and down to see whether arguments with those values cause counterexamples.**
-
-_And we've talked about "random"._
-
-_Some strategies have options, I see. I can guess what `-random:seed` does, but what are the `-fixed:create` and `-fixed:file` options for?_
+_And what are the `-fixed:create` and `-fixed:file` options for?_
 
 **The idea is that the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own sensible values.**
 
@@ -393,7 +375,23 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 **Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain subsets of the POs.**
 
-_Okay, that makes sense. And you can also give specific PO numbers to `qc`?_
+_Okay, so what is the "reasons" strategy?_
+
+**So this one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.**
+
+_But not definitely wrong_
+
+**That's right. It's a heuristic that shows you something, more like a "hint".**
+
+_Okay and what about "constant"?_
+
+**This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is one greater than `MAX_WIDGETS`, that might cause an issue if your specification doesn't expect that.**
+
+_So the constants bias the test values somehow?_
+
+**That's right. The strategy finds the constants and then "nudges" them up and down to see whether arguments with those values cause counterexamples.**
+
+_Okay, that makes sense. You can also give specific PO numbers to `qc`?_
 
 **Yes, after the other options. By default, it will check all of the POs in the current module or class. But you can use special range.qc files for subsets of POs and then check them by passing the PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`, or you can give function or module/class name patterns to process all of the POs that match those patterns.**
 
@@ -415,9 +413,10 @@ PO #96, UNCHECKED (Loop modifies state)
 PO #98, UNCHECKED (Not yet supported for operations)
 PO #100, UNCHECKED (Earlier statements may have updated state at 817:18)
 ```
+
 _Okay. Anything else?_
 
-**You sometimes get a `Note` with a `MAYBE` result from `qc`, which is hinting that there might be a problem, even though it could not find a counterexample. For example:**
+**You sometimes get a `Note` with a `MAYBE` result from `qc`, which is hinting that there might be a problem, even though it could not find a counterexample. This comes from the "reasons" strategy that we talked about. For example:**
 ```
     f: nat * map nat to nat -> nat
     f(n, m) ==
