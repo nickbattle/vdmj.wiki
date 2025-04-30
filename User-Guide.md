@@ -8,7 +8,7 @@ _That's way too long to read, unless it's really useful. So who should bother re
 
 _I imagine IDEs and editors are much easier to use though. So who would ever want to use the command line anyway?_
 
-**The command line is lightweight, in terms of the load on your machine. The core functionality comes in a single 2.4Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
+**The command line is lightweight, in terms of the load on your machine. The core functionality comes in a single 2.7Mb Java jar. That's really small and fast, so if you already have a specification, it is often the easiest way to run ad-hoc simulations. And of course you can run it from other scripts, which may also be useful.**
 
 _OK, I see. So obviously I could read the User Guide for the details, but roughly what does the document tell me?_
 
