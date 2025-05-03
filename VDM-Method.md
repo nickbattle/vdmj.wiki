@@ -40,7 +40,7 @@ _Okay, so I write a specification in one of these dialects. But then what do I d
 
 _That's... quite subtle: what it does, rather than how it does it? Can you explain a bit more?_
 
-**Perhaps we should really say the problem can be the communication between the people who know what it should do and the people who know how to do it. The former group are experts in the field the software covers; the latter are software engineers who are experts in that field.**
+**Perhaps we should really say there can be problems with the communication between the people who know what it should do and the people who know how to do it. The former group are experts in whatever field the software covers; the latter are software engineers who are experts in that field.**
 
 _But you're saying that the "what it does" aspect is more difficult to describe than people think?_
 
@@ -52,7 +52,7 @@ _A square root seems pretty obvious to me._
 
 _Well... yeah?_
 
-**But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
+**But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. If you're building a sophisticated mathematics package, or working in a field with complex numbers, that could be important.**
 
 _Oh. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
@@ -62,7 +62,7 @@ _But the apps on my phone are used by millions of people. These days, if an app 
 
 **Right, but what about the software that actually _distributes_ those updates? If that goes wrong, millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
 
-_Ah... that would be a disaster. But even so, isn't formal specification going to be a lot of effort?_
+_Ah... that would be a disaster, yes. But even so, isn't formal specification going to be a lot of effort?_
 
 **Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
@@ -72,7 +72,7 @@ _So it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing down what something does, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
+**Well, by writing down what something does precisely, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
