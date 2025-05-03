@@ -38,23 +38,23 @@ _Okay, so I write a specification in one of these dialects. But then what do I d
 
 **So it turns out that one of the hardest parts of designing and building a software system is deciding what it should do, as opposed to how it should do it.**
 
-_That's... quite subtle: what it does, rather than how it does it. Can you explain a bit more?_
+_That's... quite subtle: what it does, rather than how it does it? Can you explain a bit more?_
 
-**Think about something very simple like a square root function. The "what it does" would say that the output, when squared, is the same as the input. But the "how it does it" might be a description of [Newton's method](https://en.wikipedia.org/wiki/Newton%27s_method), or [Halley's method](https://en.wikipedia.org/wiki/Halley%27s_method), say.**
+**Perhaps we should really say the problem can be the communication between the people who know what it should do and the people who know how to do it. The former group are experts in the field the software covers; the latter are software engineers who are experts in that field.**
 
-_But you're saying that the "what it does" aspect is more difficult than people think?_
+_But you're saying that the "what it does" aspect is more difficult to describe than people think?_
 
-**Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them.**
+**Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them. Think about a simple function for example, like calculating a square root.**
 
 _A square root seems pretty obvious to me._
 
 **Right, because it's just a button on a calculator. Everyone knows what they are. But are they really that simple?**
 
-_Well... yeah_
+_Well... yeah?_
 
 **But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. Did you think of that?**
 
-_Oh, no. I just assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
+_Oh. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
 **It depends. If your application isn't performing safety critical tasks, or the consequences of it being flawed are pretty minimal, perhaps not. But systems that are used by millions of people might be worth formally specifying, just because of the impact of being wrong.**
 
@@ -62,7 +62,7 @@ _But the apps on my phone are used by millions of people. These days, if an app 
 
 **Right, but what about the software that actually _distributes_ those updates? If that goes wrong, millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
 
-_Ah... yeah, that would be a disaster. But even so, isn't formal specification going to be a lot of effort?_
+_Ah... that would be a disaster. But even so, isn't formal specification going to be a lot of effort?_
 
 **Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
@@ -92,7 +92,7 @@ _But we haven't written it yet?_
 
 _But end users wouldn't understand all this formal stuff, surely?_
 
-**Of course. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
+**Of course not. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
