@@ -72,7 +72,7 @@ _So it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing down how you intend something to work, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
+**Well, by writing what something does, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
@@ -92,7 +92,7 @@ _But we haven't written it yet?_
 
 _But end users wouldn't understand all this formal stuff, surely?_
 
-**Of course not. But the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
+**Right, but the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
@@ -116,7 +116,7 @@ _So all these things are encoded somehow in the specification?_
 
 _And I think I can see that these are "what it does" aspects rather than "how it does it"._
 
-**Good, yes. These are describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when on the ground, because it's obvious. Why would you do that? It's crazy. But a computer system will just do what it's told, crazy or not.**
+**Good, yes. These are describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when on the ground, because it's obvious. Why would you do that? It's crazy! But a computer system will just do what it's told, crazy or not.**
 
 _So somehow we can use the formal specification to show that the actions of the system will never break these rules?_
 
