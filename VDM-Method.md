@@ -72,7 +72,7 @@ _So it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing what something does, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
+**Well, by writing down what something does, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
