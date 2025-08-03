@@ -116,7 +116,7 @@ _So all these things are encoded somehow in the specification?_
 
 _And I think I can see that these are "what it does" aspects rather than "how it does it"._
 
-**Good, yes. These are describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when on the ground, because it's obvious. Why would you do that? It's crazy! But a computer system will just do what it's told, crazy or not.**
+**Good, yes. These are describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when a plane is on the ground because it's obvious. Why would you do that? It's crazy! But a computer system will just do what it's told, crazy or not.**
 
 _So somehow we can use the formal specification to show that the actions of the system will never break these rules?_
 
