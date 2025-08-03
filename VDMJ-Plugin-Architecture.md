@@ -46,7 +46,7 @@ _So I'm hoping there's more information somewhere about how to do all of these t
 
 _So something like VDMJ's type checker or PO generator... those are just normal plugins?_
 
-**Yes. So the reason there is a `-i` command-line switch and a `print` console command is because the interpreter plugin provides those things. In principle, you could replace this plugin with a user-provided version that offered different options, but fitted into the same lifecycle.**
+**Yes. So the reason there is a `-i` command-line switch and a `print` console command is because the command-line plugin (`CMDPlugin`) provides those things. In principle, you could replace this plugin with a user-provided version that offered different options, but fitted into the same lifecycle.**
 
 _And... dare I ask what a "lifecycle" is?_
 
