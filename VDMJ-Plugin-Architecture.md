@@ -23,7 +23,7 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
 **Okay, a single VDMJ extension can include any or all of the following:**
 
 * **It can add new annotations**
-* **It can add an Analysis Plugin, which in turn can add:**
+* **It can add one or more Analysis Plugins, which in turn can add:**
   * **new analys(es) of the VDM specification**
   * **new actions on lifecycle events, like type checking**
   * **new command-line switches to influence the new analys(es)**
