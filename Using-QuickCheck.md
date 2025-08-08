@@ -250,4 +250,119 @@ _Okay, so QuickCheck is small and fast and tries to find problems, but ultimatel
 
 _What's a strategy?_
 
-**Now we're getting into the internals of [how QuickCheck works](QuickCheck-Strategies).**
+**Now we're getting into the internals of [how QuickCheck works](QuickCheck-Strategies). That discussion describes the various strategies and how they work.**
+
+_Okay, let's stick to the basic usage for now. So does `qc` always check all of the POs in your spec?_
+
+**By default, it only checks the current module or class. But there are a lot of options that you can pass to change that:**
+
+```
+> qc -help
+Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>]
+  [-i <status>]* [-s <strategy>]* [-<strategy:option>]* [<PO numbers/ranges/patterns>]
+
+  -?|-help           - show command help
+  -q|-v|-n           - run with minimal or verbose output
+  -t <msecs>         - timeout in milliseseconds
+  -i <status>        - only show this result status
+  -s <strategy>      - enable this strategy (below)
+  -<strategy:option> - pass option to strategy
+  PO# numbers        - only process these POs
+  PO# - PO#          - process a range of POs
+  <pattern>          - process PO names or modules matching
+...
+```
+_Okay, that makes sense. But you can also give specific PO numbers to `qc`?_
+
+**Yes, after the other options. You can check a list of POs by passing their PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`, or you can give function or module/class name pattern(s) to process all of the POs that match.**
+
+_That could still get a bit tedious?_
+
+**Remember, we have the VDMJ `script` command. So you can put all of these `qc` commands into a script and execute them easily.**
+
+_Cool! So is there anything else I should know about QuickCheck?_
+
+**One point is that it can't process all POs. You can still run `qc`, but some POs will show a status of `UNCHECKED`.**
+
+_Why can't you check them?_
+
+**There are various reasons. For example, one common case is where you have a recursive function without a measure defined. That produces an obligation on the `measure_f` call, but since there is no measure, that function is not defined. In effect it is inviting you to define a measure, and there would be a warning telling you this too. Another example is with operations that throw exceptions. Here the logic is too complicated to analyse at the moment, though it is an area for future improvement. You should get an explanation for why a PO is UNCHECKED, like this.**
+
+```
+PO #85, UNCHECKED (Obligation for missing measure function)
+PO #98, UNCHECKED (Not yet supported for operations)
+```
+
+_Okay. Anything else?_
+
+**You may sometimes find that the evaluation of the PO with some particular values produces a runtime error _in the PO itself_. In this case, you will get a normal VDMJ error message, as well as a counterexample and the PO. The error is to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
+
+**Here's a small example:**
+```
+functions
+	f: seq of nat -> nat
+	f(a) == let s = g(a) in hd s;
+	
+	g: seq of nat -> seq of nat
+	g(a) == [hd a] ^ tl a;
+
+> qc
+PO #1, FAILED in 0.012s
+Counterexample: a = []
+Causes Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
+----
+f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
+(forall a:seq of (nat) &
+  (let s:seq of (nat) = g(a) in
+    s <> []))
+
+> break f
+Created break [1] in 'DEFAULT' (test.vdm) at line 3:13
+3:  	f(a) == let s = g(a) in hd s;
+
+> qcrun 1
+=> print f([])
+Stopped break [1] in 'DEFAULT' (test.vdm) at line 3:13
+3:  	f(a) == let s = g(a) in hd s;
+MainThread> s
+6:  	g(a) == [hd a] ^ tl a;
+MainThread> s
+Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
+6:  	g(a) == [hd a] ^ tl a;
+MainThread> 
+```
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution. The debugging session shows the `qcrun` command, which will invoke a `print` command from a PO with a counterexample. You can see in this case it made `print f([])`, which we then step up to the point of the error.**
+
+_Okay, so `qcrun` looks useful for debugging counterexamples generally. Anything else I should know?_
+
+**One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. But remember you can give `qc` a list of names, meaning "all the POs in this list of functions", which is more stable (until you rename the functions!). You can see the problem.**
+
+_Yes, tricky to fix that one. Anything else?_
+
+**One thing to mention is the `@QuickCheck` annotation. This can be used to bind particular types to a polymorphic function's type parameters when QC checks it. By default, `@T` parameters are bound to `real`, but that may not be sensible for all functions. For example:**
+
+```
+functions
+	-- @QuickCheck @T = bool, set of bool;
+	f[@T]: set of @T -> nat1
+	f(s) == card s;
+
+> qc
+PO #1, FAILED in 0.004s
+Counterexample: s = {}, T = bool
+----
+f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
+(forall s:set of (@T) &
+  (card s) > 0)
+```
+
+**Notice that the counterexample shows `@T` bound to `bool`, which was the first of the types given in the `@QuickCheck`. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
+
+_Yes, okay. Anything else?_
+
+**There's a timeout on the tool, so that really complex examples don't lock up the machine. By default it's 5000ms, which should be plenty of time for most POs, but you can get a result status of `TIMEOUT` if a spec is very complex. This is roughly the same as `MAYBE`. You can change the value using the `-t` option to `qc`. Setting it to zero means no timeout. There's also a `-q` option to do the checks without much output, which is useful if you have another display of the results in a GUI tool, and a `-v` option to be verbose, which can help if you're unsure what's happening. The `-n` option gives nominal output, which is just the status and the duration.**
+
+_Phew. But most of the time you just run `qc`, right?_
+
+**Yes. It's intended to give sensible and useful results by default. The other options are for more advanced use, but we can talk about those in a separate conversation.**
+

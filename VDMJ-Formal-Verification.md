@@ -48,11 +48,15 @@ _Okay, so suppose I write a specification and fill it with constraints, and I've
 
 _And how do I do that?_
 
-**You ask VDMJ to generate "proof obligations", which are small boolean expressions that describe what must always be the case, or never be the case.**
+**You ask VDMJ to generate "proof obligations"**
+
+_So an obligation sounds like something I have to do?_
+
+**Yes. POs are small boolean expressions that describe what your specification must always do, or must never do. If the expressions are always _true_, then your specification is internally consistent.**
 
 _And what do I do with them?_
 
-**You prove them!**
+**You prove they are always true!**
 
 _Sounds simple... Just kidding, it sounds hard?_
 
@@ -60,13 +64,13 @@ _Sounds simple... Just kidding, it sounds hard?_
 
 _You mean it can do these proofs?_
 
-**Ah no, that would require a _proof assistant_, but it can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
+**Ah no, that requires a _proof assistant_. But VDMJ can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
 
-_But it doesn't help me prove things?_
+_But it doesn't help me prove these POs?_
 
-**It may be able to show you that some proof obligations look easily provable. I mean _very_ easily. That's useful, because it tells you how healthy your specification is. But ultimately, you need to use a proof assistant to discharge proof obligations.**
+**It may be able to show you that some obligations look easily provable. I mean _very_ easily. That's useful, because it tells you how healthy your specification is. But ultimately, you need to use a proof assistant to discharge proof obligations.**
 
-_So it sounds like VDMJ will help you get yourself into a position where proof is possible, but not actually complete those proofs for you?_
+_So it sounds like VDMJ will help you get yourself into a position where proof looks possible, but not actually complete those proofs for you?_
 
 **That's about right. To do the final step, you would translate your specification and its obligations into another formalism and use its proof assistant. VDMJ can help with the translation, but not the proof process after that.**
 
