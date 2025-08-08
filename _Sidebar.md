@@ -8,6 +8,7 @@
   - [Using the neovim Editor](Using-the-neovim-Editor)
 - [VDMJ Formal Verification](VDMJ-Formal-Verification)
   - [Using QuickCheck](Using-QuickCheck)
+  - [QuickCheck Strategies](QuickCheck-Strategies)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
