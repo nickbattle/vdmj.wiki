@@ -6,12 +6,13 @@
   - [Using VSCode](Using-VSCode)
   - [Using the Kate Editor](Using-the-Kate-Editor)
   - [Using the neovim Editor](Using-the-neovim-Editor)
+- [VDMJ Formal Verification](VDMJ-Formal-Verification)
+  - [Using QuickCheck](Using-QuickCheck)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
   - [Combinatorial Testing Guide](Combinatorial-Testing-Guide)
   - [High Precision Guide](High-Precision-Guide)
-  - [Using QuickCheck](Using-QuickCheck)
 - VDMJ Docs for Tool Developers
   - [VDMJ Plugin Architecture](VDMJ-Plugin-Architecture)
   - [VDMJ High Level Design](VDMJ-High-Level-Design)

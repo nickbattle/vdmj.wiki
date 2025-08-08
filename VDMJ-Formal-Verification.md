@@ -1,0 +1,75 @@
+_So you've explained that I can write a specification in a VDM dialect and then I can analyse that formally in some way?_
+
+**That's right. Formal verification gives you the highest confidence in your specification.**
+
+_Are you implying you get some confidence without this step?_
+
+**Oh yes, definitely. Simply writing your specification in VDM gives you some confidence, because you probably had to think of a lot more little details than you realised and your syntax has been checked. Then if the typechecker has verified it, that gives you some extra confidence, because it means the types of everything are consistent, and so on.**
+
+_And so on...?_
+
+**So, after the typechecker, you could partially check the runtime semantics by using the interpreter. That will give you yet more confidence that the operations and functions you specified are as you intended, and honour their constraints. Similarly, you can use combinatorial testing to automatically generate large numbers of tests that will be verified by the interpreter.**
+
+_But this still isn't proof?_
+
+**Exactly. No matter how many ad-hoc or combinatorial tests you perform, there could be some corner cases that you don't think of that violate the constraints. If those cases are encountered when you go into production, the system could crash or produce invalid results. Whether that's important...**
+
+_Right, I mean sometimes I really don't care that much, surely?_
+
+**Sometimes not, I agree. It just depends on your application and the true cost of any errors you make. But if you're using a formal specification, there's a good chance that you really care about the correctness of your design.**
+
+_Yeah, about that..._
+
+**About... what?**
+
+_You said "correctness". What does that mean, exactly?_
+
+**Okay, I'm glad you're thinking about this. It's important to understand what we mean when we say a specification is correct or that it's verification has 'proved it to be correct'.**
+
+_I'm assuming VDM can't read my mind, for example._
+
+**Sadly not. So we have to decide who or what is going to be the judge of correctness. In fact this issue is so confusing that we talk about proofs of "internal consistency" these days, rather than proofs of "correctness".**
+
+_Okay, but just moves the goalposts... what does internal consistency mean?_
+
+**It means your specification will always do what you said it should do, without reference to anything outside itself.**
+
+_Hmm... okay. But a normal program will always do what I said it should do, even if that's garbage in, garbage out?_
+
+**Agreed. But remember we were talking about the VDM method and specifying "what" rather than "how"? A program tells a computer _how_ to calculate something or process some data or events or whatever. Your specification is about defining _what_ should be done and not done. If it's well written, it should be full of constraints that help us to understand what the final program should always/never do.**
+
+_So internal consistency is about constraints?_
+
+**Well, I'd say that without constraints, your specification is limited to the few implicit constraints that you get for free - for example from the type system, limiting what values certain things can have. But explicit constraints help you to really describe what your system is doing, in clear terms. For example, a _state invariant_ helps to describe all of the state data in your model, by saying what must always or never be true about it, regardless of what operations you perform. It's the same with preconditions and postconditions, type invariants, recursive measures and so on.**
+
+_Okay, so suppose I write a specification and fill it with constraints, and I've run it through the type checker and written tests and that all looks fine. What then?_
+
+**You need to find out what exactly has to be proved, in order to know that it will _never_ violate its constraints.**
+
+_And how do I do that?_
+
+**You ask VDMJ to generate "proof obligations", which are small boolean expressions that describe what must always be the case, or never be the case.**
+
+_And what do I do with them?_
+
+**You prove them!**
+
+_Sounds simple... Just kidding, it sounds hard?_
+
+**It can be, yes. It depends on your specification, of course. VDMJ can help though.**
+
+_You mean it can do these proofs?_
+
+**Ah no, that would require a _proof assistant_, but it can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
+
+_But it doesn't help me prove things?_
+
+**It may be able to show you that some proof obligations look easily provable. I mean _very_ easily. That's useful, because it tells you how healthy your specification is. But ultimately, you need to use a proof assistant to discharge proof obligations.**
+
+_So it sounds like VDMJ will help you get yourself into a position where proof is possible, but not actually complete those proofs for you?_
+
+**That's about right. Do do the final step, you would translate your specification into another formalism and use its proof assistant. VDMJ can help with the translation, but not the proof process after that.**
+
+_Okay. So if I want to go through this process, where should I start?_
+
+**I think it's best to start by looking at [QuickCheck](Using-QuickCheck).**
