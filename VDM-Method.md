@@ -120,7 +120,7 @@ _And I think I can see that these are "what it does" aspects rather than "how it
 
 _So somehow we can use the formal specification to show that the actions of the system will never break these rules?_
 
-**Yes, in principle at least. So we can run ad-hoc simulations of specific scenarios, or we can generate thousands of scenarios, or we can use a proof assistant to show that every conceivable scenario will meet the constraints in the specification.**
+**Yes, in principle at least. So we can run ad-hoc simulations of specific scenarios, or we can generate thousands of scenarios, or we can use a [proof assistant](VDMJ-Formal-Verification) to show that every conceivable scenario will meet the constraints in the specification.**
 
 _In principle?_
 
