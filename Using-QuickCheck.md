@@ -4,7 +4,7 @@ _So [QuickCheck](../blob/master/quickcheck/documentation/DesignSpec.pdf "High Le
 
 _Okay, so what checks are we talking about here?_
 
-**Do you remember we talked about _proof obligations_, sometimes called a "POs"?**
+**Do you remember we talked about _proof obligations_, sometimes called "POs"?**
 
 _Right, but... why don't you give me an example?_
 
@@ -22,7 +22,7 @@ _Well... not really. I mean, it just returns the i'th element. It looks fine._
 
 **So what would happen if I passed an empty sequence?**
 
-_Ah..._
+_Ah._
 
 **Or if I passed a valid sequence, but an index of zero or one beyond the end of the sequence?**
 
@@ -180,7 +180,7 @@ PO #1, MAYBE in 0.001s
 ```
 _LOL, well I suppose `MAYBE` is an improvement. But what does that mean?_
 
-**The `MAYBE` resut means that it couldn't find any counterexamples.**
+**The `MAYBE` result means that it couldn't find any counterexamples.**
 
 _But if there are no counterexamples, it must always be true, surely?_
 
@@ -196,7 +196,7 @@ _So `qc` can't really prove anything?_
 
 _But this still only means that it should be provable, not that it is actually proved?_
 
-**Yes. We have to be careful in what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have good reason to believe that a proof should be easy to find, and the tool may explain how it came to that conclusion. This is very useful, but it is not a formal proof.**
+**Yes. We have to be careful with what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have good reason to believe that a proof should be easy to find, and the tool may explain how it came to that conclusion. This is very useful, but it is not a formal proof.**
 
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
 ```
@@ -254,7 +254,7 @@ _What's a strategy?_
 
 _Okay, let's stick to the basic usage for now. So does `qc` always check all of the POs in your spec?_
 
-**By default, it only checks the current module or class. But there are a lot of options that you can pass to change that. The `-help` option lists them:**
+**By default, it only checks POs in the current module or class. But there are a lot of options that you can pass to change that. The `-help` option lists them:**
 
 ```
 > qc -help
@@ -278,7 +278,7 @@ _Okay, that makes sense. But you can also give specific PO numbers to `qc`?_
 
 _That could still get a bit tedious?_
 
-**Remember, we have the VDMJ `script` command. So you can put all of these `qc` commands into a script and execute them easily.**
+**Remember, we have the VDMJ `script` command. So if you are doing lots of complicated `qc` commands, you can put them into a script and execute them easily.**
 
 _Cool! So is there anything else I should know about QuickCheck?_
 
@@ -286,7 +286,7 @@ _Cool! So is there anything else I should know about QuickCheck?_
 
 _Why can't you check them?_
 
-**There are various reasons. For example, one common case is where you have a recursive function without a measure defined. That produces an obligation on the `measure_f` call, but since there is no measure, that function is not defined. In effect it is inviting you to define a measure, and there would be a warning telling you this too. Another example is with operations that throw exceptions. Here the logic is too complicated to analyse at the moment, though it is an area for future improvement. You should get an explanation for why a PO is UNCHECKED, like this.**
+**There are various reasons. For example, one common case is where you have a recursive function without a measure defined. That produces an obligation on the `measure_f` call, but since there is no measure, that function is not defined. In effect it is inviting you to define a measure, and there would be a warning from the typechecker telling you this too. Another example is with operations that throw exceptions. Here the logic is too complicated to analyse at the moment, though it is an area for future improvement. You should get an explanation for why a PO is UNCHECKED, like this.**
 
 ```
 PO #85, UNCHECKED (Obligation for missing measure function)
@@ -295,7 +295,25 @@ PO #98, UNCHECKED (Not yet supported for operations)
 
 _Fair enough. Anything else?_
 
-**You may sometimes find that the check of the PO with some particular values produces a runtime error _in the PO itself_. In this case, you will get a normal VDMJ error message, as well as a counterexample. The error is shown to help you work out why the PO itself is failing, which usually indicates an underlying issue in your spec.**
+**One point to note is that, in general, proof obligations that come from VDM operations are much more complicated than those that come from functions. It's because operations can change state data, and because you can have complex control flows, such as loops. These can still be processed by `qc`, but they will probably take longer to find counterexamples.**
+
+_Do you have to run `qc` differently to handle operation POs?_
+
+**No, it's exactly the same, and you can mix function and operation POs in one `qc` check. But operation POs are more complicated, as I said. In some cases, VDM++ operation POs cannot be checked because the system state has not been defined in the language. For example, the `pre_op` function that accompanies a VDM-SL operation called `op` has a well defined "sigma" argument that represents the module state. But there is no such equivalent defined for VDM++ or VDM-RT object state.**
+
+_That's quite a surprise... why isn't the state defined for VDM++?_
+
+**I'm guessing, but I think it was a pragmatic decision to define the object oriented aspects of the language as a priority, presumably with the intention of covering the proof theory later. But the latter step was never taken, in part because it is significantly harder to represent the system state when it can be shared by an arbitrary set of objects. Remember VDM++ also introduces concurrency, which significantly complicates the proof theory.**
+
+_So is it impossible to do formal verification in VDM++?_
+
+**You can do some verification work, especially if you are only working with functions. But if you get much more complicated than that, many of the POs produced will be `UNCHECKED` and there is no proof theory for concurrency at all. So what you can verify is limited.**
+
+
+_Okay, I'll try to stick with VDM-SL when I'm being formal! So what else should I know?_
+
+
+**You may sometimes find that the check of the PO with some particular values produces a runtime error _in the PO itself_. In this case, you will get a normal VDMJ error message, as well as a counterexample. The error is shown to help you work out why the PO itself is failing, which indicates an underlying issue in your spec.**
 
 **Here's a small example:**
 ```
