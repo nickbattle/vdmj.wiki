@@ -1,4 +1,4 @@
-_What's a QuickCheck strategy?_
+_Okay, what's a QuickCheck strategy?_
 
 **Internally, `qc` uses several _strategies_ to find counterexamples. There are a number of them built into the tool, which you can see with `-help`:**
 ```
@@ -29,43 +29,43 @@ Disabled strategies (add with -s <name>):
   random [-random:size <size>][-random:seed <seed>]
 > 
 ```
-**So that shows the general usage and that there are seven enabled strategies and one disabled one. More strategies can be added as plugins.**
+**So that shows there are seven enabled strategies and one disabled one. More strategies can be added as plugins.**
 
-_Why would you disable a strategy?_
+_Why would you ever disable a strategy?_
 
 **You might choose to disable strategies that are very specialized or expensive to run, or if they more or less duplicate an enabled one. For example, the "random" strategy chooses moderately random numbers for a `nat1`; the "fixed" strategy chooses 1, 2, 3, ... Those are very similar, so the random one is disabled by default. If they were both enabled, it would still work but it would not be as quick.**
 
 _So strategies generate values of particular types?_
 
-**Yes, the strategies look at the `forall` and `exists` quantifiers in the PO, and try to produce a set of values for each binding in them, in the hope of finding value combinations that cause the PO to be false - a counterexample.**
+**Yes, the strategies look at the `forall` and `exists` quantifiers in the PO, and try to produce a set of values for each binding, in the hope of finding value combinations that cause the PO to be false -- a counterexample.**
 
 _And the "fixed" and "random" strategies do that by...?_
 
 **By choosing fixed or random values for the basic types, like numbers and booleans and characters, and then composing those together to make larger types, like records, sets, sequences, maps and so on.**
 
-_Okay, so what does the "search" strategy do?_
+_Okay, so what does the "search" strategy do differently?_
 
-**It takes a different approach. Instead of generating lots of values for each `forall` binding, it searches the body of the PO expression, looking for boolean checks that it might be able to violate. So if the PO has `x <> 0` somewhere, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
+**It takes a very different approach. Instead of generating lots of values for each `forall` binding, it searches the body of the PO expression, looking for boolean checks that it _might_ be able to violate. So if the PO has `x <> 0` somewhere, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
 
-_And those values just get added to the collection?_
+_And those values just get added to some collection?_
 
-**Yes. So each strategy adds its contributions to a pot and then all the values are used to test whether the PO produces a false value. If that happens, a counterexample has been found and the testing process stops.**
+**Yes. Each strategy adds its contributions to a pot and then all the values are used to test whether the PO produces a false value. If that happens, a counterexample has been found and the checking process stops.**
 
 _Okay. What about "finite"?_
 
-**That one works for finite types - like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
+**That one works for finite types -- like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
 
 _Is the "trivial" strategy as trivial as it sounds?_
 
-**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because specs often guard against `<something>` before doing something that requires it to be true. So the POs reflect that, but these are "trivially true". We saw an example of that earlier.**
+**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because specs often guard against `<something>` before doing something that requires that to be true. So the POs reflect that, but these are "trivially true". We saw an example of this earlier.**
 
 _And "direct"?_
 
-**This strategy is slightly different in that it is not trying to discharge obligations themselves. Rather, it works out what the obligation is trying to verify, and achieves the same effect "directly" - by a different analysis of the specification itself.**
+**This strategy is slightly different in that it is not trying to discharge obligations themselves. Rather, it works out what the obligation is trying to verify, and tries to achieve the same effect "directly" -- by a different analysis of the specification itself.**
 
 _Umm... you'd better give me an example._
 
-**Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is possible to prove that obligation expression, but it is also possible to directly show that the body of the function is a total function - because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result.**
+**Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is sometimes possible to prove that obligation, but it is also possible to directly show that the body of the function is a total function -- because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result of the given type.**
 
 _Okay, I see. So what do the extra strategy options do, like `-fixed:size`?_
 
@@ -87,15 +87,15 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
   (let s:seq of (nat1) = [a | a in set {1, ... ,1000}] in
     i in set inds s))
 ```
-**So you see here that the 2000 value run took nearly 50x longer than the default, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
+**So you see here that the 2000 value run took nearly 50x longer than the default run, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
 
-_Hmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
+_Hmmm, so using a larger size is more likely to find a counterexample, but it will take longer?_
 
 **Exactly.**
 
 _And what are the `-fixed:create` and `-fixed:file` options for?_
 
-**Remember the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to use your own fixed values, as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own sensible values.**
+**Remember the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to give your own fixed values as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own sensible values.**
 
 _Ah! So that's what the `-fixed:create` does?_
 
@@ -135,26 +135,26 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 ```
 
-**Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could have a collection of specialized range files to focus on certain subsets of the POs.**
+**Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could create a collection of specialized range files to focus on certain subsets of the POs.**
 
 _Okay, so what about the "reasons" strategy?_
 
-**This one is slightly different. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about, and if you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.**
+**This one is slightly different, again. It uses a _heuristic_ to  try to help you with `MAYBE` cases. It looks at the obligation, to see what variables it reasons about. If you haven't got earlier clauses (conditional tests for example) that check those variables, there's a good chance that something may be wrong. So it will point out that although (say) the obligation is that `k in set dom m` you haven't actually reasoned about `k` or `m`, which is suspicious.**
 
 _But not definitely wrong._
 
-**That's right. It's a heuristic that shows you something, more like a "hint".**
+**That's right. It's a heuristic that shows you something, more like a "hint". As I said, it only does this when the result is `MAYBE`.**
 
-_Okay and what about "constant"?_
+_Okay and what about the "constant" strategy?_
 
 **This one uses the fact that, often, specifications have constants in them, like `MAX_WIDGETS` or `256` or `{1, ..., 1024}`. These are presumably important in the main specification, so there is a good chance that values that are "close" to these constants may cause problems. For example, if you pass a size value that is one greater than `MAX_WIDGETS`, that might cause an issue if your specification doesn't expect that.**
 
-_So the constants bias the test values somehow?_
+_So the constants bias the strategy values somehow?_
 
-**That's right. The strategy finds the constants and then "nudges" them up and down to see whether arguments with those values cause counterexamples.**
+**That's right. The strategy finds the constants used in the obligation and then checks whether any bindings are of the same type. If so, it "nudges" the constants up and down to see whether bindings with those values cause counterexamples.**
 
 _Anything else I should know?_
 
-**No, I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
+**I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
 
 _Well, if I get any strategy ideas, I'll let you know!_

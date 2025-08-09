@@ -40,7 +40,7 @@ _Hmmm... okay. But a normal program will always do what I said it should do, eve
 
 _So internal consistency is about constraints?_
 
-**Well, I'd say that without constraints, your specification is limited to the few implicit constraints that you get for free - for example from the type system, limiting what values certain things can have. But explicit constraints help you to really describe what your system is doing, in clear terms. For example, a _state invariant_ helps to describe all of the state data in your model, by saying what must always or never be true about it, regardless of what operations you perform. You can define these using rules with sensible names, to make it clear. It's the same with preconditions and postconditions, type invariants, recursive measures and so on.**
+**Well, I'd say that without constraints, your specification is limited to the few implicit constraints that you get for free -- for example from the type system, limiting what values certain things can have. But explicit constraints help you to really describe what your system is doing, in clear terms. For example, a _state invariant_ helps to describe all of the state data in your model, by saying what must always or never be true about it, regardless of what operations you perform. You can define these using rules with sensible names, to make it clear. It's the same with preconditions and postconditions, type invariants, recursive measures and so on.**
 
 _Okay, so suppose I write a specification and fill it with constraints, and I've run it through the type checker and written tests and that all looks fine. What then?_
 
@@ -48,7 +48,7 @@ _Okay, so suppose I write a specification and fill it with constraints, and I've
 
 _And how do I do that?_
 
-**You ask VDMJ to generate "proof obligations"**
+**You ask VDMJ to generate "proof obligations".**
 
 _So an obligation sounds like something I have to do?_
 
@@ -58,7 +58,7 @@ _And what do I do with them?_
 
 **You prove they are always true!**
 
-_Sounds simple... Just kidding, it sounds hard?_
+_Sounds simple... Just kidding, it sounds quite hard?_
 
 **It can be, yes. It depends on your specification. VDMJ can help though.**
 
