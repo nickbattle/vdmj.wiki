@@ -1,20 +1,20 @@
-_You said that loops added complexity to POs in VDM operations. Can you explain more about that?_
+_You said that loops add complexity to POs in VDM operations. Can you explain more about that?_
 
-**Okay, so if you think about a function to start with, that is a simple expression and there is always a single path through that expression to get to some sub-expression, yes?**
+**Okay, so if you think about a VDM explicit function to start with, that is a simple expression and there is always a single path through that expression to get to some sub-expression, yes?**
 
 _Yes, that makes sense._
 
-**So if that sub-expression has somethinng that we have to verify, like an arithmetic division which cannot have a zero denominator, we have an unambiguous path from the start of the function to that point. So that path appears in the obligation. We call it the "context" leading up to the "base" obligation at the end, like `x <> 0`.**
+**So if that sub-expression has something that we have to verify, like an arithmetic division which cannot have a zero denominator, we have an unambiguous path from the start of the function to that point. So that path appears in the obligation. We call it the "context" leading up to the "base" obligation at the end, like `x <> 0`.**
 
 _And you're saying that's not as simple with operations with loops?_
 
-**It's complicated even without loops! Remember that an operation is a sequence of statements, generally. So each of these may have branches, like an if/then/else, and to get to a point at the end of a sequence of these things, there are multiple paths that could have been taken to get there.**
+**Operatins are complicated even without loops! Remember that an operation is a sequence of statements, generally, not an expression. Each of these statements may have branches, like an if/then/else, and there are multiple paths that could be taken through the sequence to reach a point with an obligation.**
 
 _Okay. So the path context in the POs must be quite complicated too._
 
 **Well, yes and no. In principle, yes each PO context would have to consider all possible paths to get to the base obligation. But in practice that's too complicated for all but the simplest operations.**
 
-_So... what happens?_
+_So what happens instead?_
 
 **We generate multiple POs.**
 
@@ -43,15 +43,15 @@ operations
 	);
 ```
 
-**So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will this produce?**
+**So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will the return statement produce?**
 
-_I think there should be two, one for each path to the base, for the then and else._
+_I think there should be two, one for each path to the base, for the then and else respectively._
 
 **Nope. There are four.**
 
 _But...?_
 
-**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations, one that `sv <> 0` and one that `is_nat(1/sv)`. Here's the PO list:**
+**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations on the return, one that `sv <> 0` and one that `is_nat(1/sv)`. Here's the full PO list:**
 
 ```
 > pog
@@ -89,17 +89,17 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 13:17
 
 _Ah okay. Yes, I see what that's doing. I also notice the `mk_Sigma` parameter for the state?_
 
-**Yes, that's another difference from functions. With operation POs, we have to allow for all possible system states. So there is a `mk_Sigma` that gives bindings for each state variable -- here, just `sv`.**
+**Yes, that's another difference from functions. With operation POs, we have to allow for all possible system states. So there is a `mk_Sigma` pattern that gives bindings for each state variable -- here, just `sv`.**
 
 _And it looks like state is updated by redefining a variable in scope? Like the `let sv : nat = sv + 1` case?_
 
-**Right. That's another difference. Operations can update state values, but a PO is just an expression, so it can't naively update a variable. But it has to know that an update has happened on a path, so we do that by replacing the variable with another value, with a more local scope -- after that `let` the `sv` has a different value. Normally the typechecker would give you warnings about variable hiding if you did this in your own specification.**
+**Right. That's another difference. Operations can update state values, but a PO is just an expression, so it can't naively update a variable. But it has to know that an update has happened on a path, so we do that by replacing the variable with another value, with a more local scope -- after that `let` the `sv` has a different value. Normally the typechecker would give you warnings about variable hiding if you did this in your own specification, but it's useful in POs.**
 
 _Couldn't you do it by creating new names, like `sv$2` or something?_
 
 **Yes, that's another approach. But you have to do a lot of variable substitution to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler.**
 
-_Okay. So what about loops? They have multiple paths, but... you don't know how many._
+_Okay. So what about loops? They have multiple paths, but... you don't know how many?_
 
 **Right! That's the big difference with loops. We can't predict ahead of time how many loops there will be, except in simple cases. You could "unwind" simple loops into sequential statements and then calculate the paths as above, but that gets difficult with more complex cases, especially with nested loops.**
 
@@ -125,7 +125,7 @@ _Hmmm... that sounds tricky. I mean, simple cases are easy but, in general, that
 
 _Annotate?_
 
-**An annotation is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`.**
+**An annotation is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`. The annotation has to be at the start of the comment like this.**
 
 _You'd better show me again, sorry..._
 
@@ -149,7 +149,7 @@ _You'd better show me again, sorry..._
 
 _Okay, that's simple. But where is the invariant?_
 
-**So firstly, if we try to generate POs, it will tell us that the invariant is missing. Here's the first PO:**
+**So firstly, I want to show what happens without the invariant. If we try to generate POs, it will generate loop obligations but tell us that the invariant is missing. Here's the first PO:**
 ```
 Proof Obligation 1: (Unproved)
 check invariant before while condition
@@ -161,7 +161,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:9
         (let $LoopInvariant : bool = true in
           $LoopInvariant)))))
 ```
-**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it is true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, `-- Missing @LoopInvariant, assuming true` and it creates a `$LoopInvariant` of true.**
+**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it is true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, `-- Missing @LoopInvariant, assuming true` and it creates a `$LoopInvariant` placeholder, which is true.**
 
 _Hmm... so as it stands, that PO is trivially true?_
 
@@ -173,15 +173,15 @@ PO #1, PROVABLE by trivial $LoopInvariant in 0.005s
 > 
 ```
 
-_So the real loop invariant here would have to say that the two variables are going up and down in a predictable, related way?_
+_So a real loop invariant would have to say that the two variables are going up and down in a predictable, related way?_
 
-**Yes. In fact if we add the variables together, the result is always the starting value, `a`. This is a common pattern in loop invariants that process one variable "into" another in some way. So let's add that as an annotation and see how the obligation changes:**
+**Yes. In fact if we add the `local` and `sv` variables together, the result is always the starting value, `a`. This is a common pattern in loop invariants that process one variable "into" another in some way. So let's add that as an annotation and see how the obligation changes:**
 
 ```
 	-- @LoopInvariant(sv + local = a)
 	while (sv > 0) do
 	(
-...
+	...
 
 Proof Obligation 1: (Unproved)
 check invariant before while condition
@@ -242,15 +242,6 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
             (let local : nat = (local + 1) in
               ((sv + local) = a))))))))
 
-Proof Obligation 5: (Unproved)
-check invariant after while loop
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (let local : nat = 0 in
-    (let sv : nat = a in
-      (forall local:nat, sv:nat &
-        (((sv + local) = a) and (not (sv > 0)) =>
-          ((sv + local) = a))))))
 ```
 **So you'll notice these are similar to each other. We've looked at PO #1. But PO #2 is for the start of the first while loop iteration. Notice that it includes a `sv > 0` context, because that's the while-loop condition that must be true if the loop happens at all.**
 
@@ -266,11 +257,13 @@ _Hmm, okay. So then PO#4 says it's a check after the loop body. So that takes th
 
 **Exactly. So you can see this feels like an inductive proof pattern? We create a PO for the initial loop entry, then show that if the invariant holds at the start, then it holds at the end. That means it holds for the start of the next loop, and so on for any number of loops.**
 
-_Ah! Yes, I thought that pattern was familiar. So the PO#5 just covers the case after the loop, when the loop condition is false, but the invariant must still hold?_
+_Ah! Yes, I thought that pattern was familiar. Why isn't there an obligation for the point after the loop?_
 
-**Correct. And that completes the PO list for this one loop.**
+**The problem is that the context for that obligation would have to use the invariant to constrain the possible values after the loop, along with the fact that the while-condition is false. It then verifies that the invariant is met. Well of course it is, because that's the context for this position in the specification. So actually, there is no point in producing this obligation.**
 
-_So what does QuickCheck make of this?_
+**If we cause another obligation after the loop, you would see the context saying that "variables which meet the invariant and the negation of the while-condition implies...". So the check after the loop is implicit in what follows it.**
+
+_Okay, so what does QuickCheck make of these POs?_
 
 **Let's try:**
 ```
@@ -279,7 +272,6 @@ PO #1, MAYBE in 0.002s
 PO #2, MAYBE in 0.003s
 PO #3, MAYBE in 0.284s
 PO #4, MAYBE in 0.238s
-PO #5, PROVABLE by trivial (sv + local) = a in 0.002s
 > 
 ```
 **That may be a bit disappointing. But remember, this invariant is correct (I assert, without proof!), so QuickCheck won't find any counterexamples. It says `MAYBE` because it hasn't tried all possible natural numbers -- it can't. The last one is trivially true because the invariant is asserted in the context and then checked, so it's not very useful.**
@@ -309,11 +301,9 @@ Counterexample: local = 0, sv = 2, a = 0 @PO line #4
           (let sv : nat = (sv - 1) in
             (let local : nat = (local + 1) in
               ((sv * local) = a))))))))
-
-PO #5, PROVABLE by trivial (sv * local) = a in 0.001s
 >
 ```
-**So now they have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such), and the last one, which is trivial. Notice also that the PO#4 reports a counterexample "@PO line #4"?**
+**So now they have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample "@PO line #4"?**
 
 _Which means...?_
 
