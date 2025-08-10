@@ -259,9 +259,16 @@ _Hmm, okay. So then PO#4 says it's a check after the loop body. So that takes th
 
 _Ah! Yes, I thought that pattern was familiar. Why isn't there an obligation for the point after the loop?_
 
-**The problem is that the context for that obligation would have to use the invariant to constrain the possible values after the loop, along with the fact that the while-condition is false. It then verifies that the invariant is met. Well of course it is, because that's the context for this position in the specification. So actually, there is no point in producing this obligation.**
+**The problem is that the context for that obligation would have to use the invariant to constrain the possible values after the loop, along with the fact that the while-condition is false. Then, the base obligation verifies that the invariant is met. Well of course it is, because that's the context for this position in the specification! So actually, there is no point in producing this obligation, as it is trivially true. Like this:**
 
-**If we cause another obligation after the loop, you would see the context saying that "variables which meet the invariant and the negation of the while-condition implies...". So the check after the loop is implicit in what follows it.**
+```
+     ...
+      (forall local:nat, sv:nat &
+        (((sv + local) = a) and (not (sv > 0)) =>
+		  (sv + local) = a)))))
+```
+
+**If we cause another obligation after the loop, you would see the context above. So the check after the loop is implicit in what follows it.**
 
 _Okay, so what does QuickCheck make of these POs?_
 
@@ -274,7 +281,7 @@ PO #3, MAYBE in 0.284s
 PO #4, MAYBE in 0.238s
 > 
 ```
-**That may be a bit disappointing. But remember, this invariant is correct (I assert, without proof!), so QuickCheck won't find any counterexamples. It says `MAYBE` because it hasn't tried all possible natural numbers -- it can't. The last one is trivially true because the invariant is asserted in the context and then checked, so it's not very useful.**
+**That may be a bit disappointing. But remember, this invariant is correct (I assert, without proof!), so QuickCheck won't find any counterexamples. It says `MAYBE` because it hasn't tried all possible natural numbers -- it can't.**
 
 _Could we try deliberate breaking the invariant?_
 
@@ -467,9 +474,11 @@ _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
 _You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
-**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure.**
+**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure. Here's a screenshot of a loop invariant failure:**
 
-_Maybe all this has just driven me loopy!_
+![LoopInvariantFail](images/LoopInvariantFail.png)
+
+_Maybe all this has driven me loopy!_
 
 **That would be understandable. It's quite a bit more complicated than the obligation work we've done with functions. But it is rational, and it does allow us to find problems with many more specifications than before this was added.**
 
@@ -530,7 +539,9 @@ _Why 13?_
 
 _Okay. And is this checked by the runtime as well? I mean, that `loop_measure_13` is another ghost, isn't it?_
 
-**Yes, it's ghostly. So you can see the value in the runtime environment as you step through and the decrease is checked at runtime. But you can't refer to that variable directly.**
+**Yes, it's ghostly, so you can't refer to that variable directly. So you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we break the measure, it looks like this:**
+
+![LoopMeasureFail](images/LoopMeasureFail.png)
 
 _Cool. Is there more?_
 
