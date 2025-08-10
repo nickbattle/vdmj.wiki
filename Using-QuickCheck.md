@@ -295,7 +295,7 @@ PO #98, UNCHECKED (Not yet supported for operations)
 
 _Fair enough. Anything else?_
 
-**One point to note is that, in general, proof obligations that come from VDM operations are much more complicated than those that come from functions. It's because operations can change state data, and because you can have complex control flows, [such as loops](QuickCheck-Loop-Annotations). These can still be processed by `qc`, but they will probably take longer to find counterexamples.**
+**One point to note is that, in general, proof obligations that come from VDM operations are much more complicated than those that come from functions. It's because operations can change state data, and because you can have complex control flows, [such as loops](Loop-Invariant-Annotations). These can still be processed by `qc`, but they will probably take longer to find counterexamples.**
 
 _Do you have to run `qc` differently to handle operation POs?_
 

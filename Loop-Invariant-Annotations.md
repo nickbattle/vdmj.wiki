@@ -12,7 +12,7 @@ _And you're saying that's not as simple with operations with loops?_
 
 _Okay. So the path context in the POs must be quite complicated too._
 
-**Well, yes and no. In principle, yes the context would have to consider all possible paths to get to the base obligation. But in practice that's too complicated for all but the simplest cases.**
+**Well, yes and no. In principle, yes each PO context would have to consider all possible paths to get to the base obligation. But in practice that's too complicated for all but the simplest operations.**
 
 _So... what happens?_
 
@@ -45,13 +45,13 @@ operations
 
 **So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will this produce?**
 
-_Right, so there should be two, one for each path to the base, for the then and else._
+_I think there should be two, one for each path to the base, for the then and else._
 
 **Nope. There are four.**
 
 _But...?_
 
-**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `rat`. So actually there are two base obligations, one that `sv <> 0` and one that `is_nat(1/sv)`. Here's the PO list:**
+**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations, one that `sv <> 0` and one that `is_nat(1/sv)`. Here's the PO list:**
 
 ```
 > pog
@@ -95,13 +95,13 @@ _And it looks like state is updated by redefining a variable in scope? Like the 
 
 **Right. That's another difference. Operations can update state values, but a PO is just an expression, so it can't naively update a variable. But it has to know that an update has happened on a path, so we do that by replacing the variable with another value, with a more local scope -- after that `let` the `sv` has a different value. Normally the typechecker would give you warnings about variable hiding if you did this in your own specification.**
 
-_Couldn't you do it by creating new names, like `sv'` or something?_
+_Couldn't you do it by creating new names, like `sv$2` or something?_
 
-**Yes, that's another approach. But you have to do a lot of variable mapping to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler.**
+**Yes, that's another approach. But you have to do a lot of variable substitution to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler.**
 
 _Okay. So what about loops? They have multiple paths, but... you don't know how many._
 
-**Right! That's the big difference with loops. We can't predict ahead of time how many loops there will be, except in simple cases. You could "unwind" simple loops into sequential statement and then calculate the paths as above, but that gets difficult with more complex cases, especially with nested loops.**
+**Right! That's the big difference with loops. We can't predict ahead of time how many loops there will be, except in simple cases. You could "unwind" simple loops into sequential statements and then calculate the paths as above, but that gets difficult with more complex cases, especially with nested loops.**
 
 _So what do we do?_
 
@@ -109,7 +109,7 @@ _So what do we do?_
 
 _You're kidding._
 
-**Well, a little yes, but basically we need more information from the user to be able to generate useful obligations. Have you come across the idea of _loop invariants_?**
+**Well, a little yes, but basically we need more information from the user to be able to generate useful obligations. Have you come across the idea of _loop invariants_ before?**
 
 _Yeah... remind me?_
 
@@ -117,15 +117,15 @@ _Yeah... remind me?_
 
 _But presumably it checks something useful?_
 
-**Right. You could just say `1+1=2` or `true`, but that wouldn't be useful. In general, we need to reason about the things that the loop is modifying, to show how they relate to each other.**
+**Right. You could just say `1+1=2` or `true`, but that wouldn't be useful. In general, we need to reason about the variables that the loop is modifying, to show how they relate to each other.**
 
 _Hmmm... that sounds tricky. I mean, simple cases are easy but, in general, that's hard?_
 
-**Yes, that's what I mean by us making it the user's problem, though it may be possible to automatically find loop invariants in future. For now though, you have to annotate your loops.**
+**Yes, that's what I mean by us making it the user's problem, though it may be possible to automatically find loop invariants in future. For now though, you have to annotate your own loops.**
 
 _Annotate?_
 
-**An annotation is just a comment that you add to the specification before the loop, with a special form. In this case it's something like `-- @LoopInvariant(a + b = c)`.**
+**An annotation is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`.**
 
 _You'd better show me again, sorry..._
 
@@ -149,7 +149,7 @@ _You'd better show me again, sorry..._
 
 _Okay, that's simple. But where is the invariant?_
 
-**So firstly, if we try to generate POs, it will tell us that the invariant is missing. Here's the first one:**
+**So firstly, if we try to generate POs, it will tell us that the invariant is missing. Here's the first PO:**
 ```
 Proof Obligation 1: (Unproved)
 check invariant before while condition
@@ -161,7 +161,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:9
         (let $LoopInvariant : bool = true in
           $LoopInvariant)))))
 ```
-**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it is true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, "-- Missing @LoopInvariant, assuming true" and it creates a `$LoopInvariant` of true.**
+**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it is true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, `-- Missing @LoopInvariant, assuming true` and it creates a `$LoopInvariant` of true.**
 
 _Hmm... so as it stands, that PO is trivially true?_
 
@@ -173,12 +173,11 @@ PO #1, PROVABLE by trivial $LoopInvariant in 0.005s
 > 
 ```
 
-_So the real loop invariant here would have to say that the two variables are going up and down in a predictable way?_
+_So the real loop invariant here would have to say that the two variables are going up and down in a predictable, related way?_
 
 **Yes. In fact if we add the variables together, the result is always the starting value, `a`. This is a common pattern in loop invariants that process one variable "into" another in some way. So let's add that as an annotation and see how the obligation changes:**
 
 ```
-...
 	-- @LoopInvariant(sv + local = a)
 	while (sv > 0) do
 	(
@@ -253,7 +252,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
         (((sv + local) = a) and (not (sv > 0)) =>
           ((sv + local) = a))))))
 ```
-**So you'll notice these are similar to each other. We've looked at PO #1. But PO #2 is for the start of the first while loop iteration. Notice that it includes a `sv > 0` context, because that's the while loop condition that must be true if the loop happens at all.**
+**So you'll notice these are similar to each other. We've looked at PO #1. But PO #2 is for the start of the first while loop iteration. Notice that it includes a `sv > 0` context, because that's the while-loop condition that must be true if the loop happens at all.**
 
 _Got it. And PO#3 is a subtype obligation to make sure the decrement of the `sv` value is a `nat`. But that includes context that says `forall local:nat, sv:nat & ((sv + local) = a) and (sv > 0) =>`. What's that about?_
 
@@ -265,15 +264,15 @@ _This is strange. You mean we don't know the exact values of the loop modified v
 
 _Hmm, okay. So then PO#4 says it's a check after the loop body. So that takes the situation at the start, modifies it according to the body, and then asserts that the invariant must still hold?_
 
-**Exactly. So you can see this feels like an inductive proof process? We create a PO for the initial loop entry, then show that if the invariant holds at the start, then it holds at the end. That means it holds for the start of the next loop, and so on for any number of loops.**
+**Exactly. So you can see this feels like an inductive proof pattern? We create a PO for the initial loop entry, then show that if the invariant holds at the start, then it holds at the end. That means it holds for the start of the next loop, and so on for any number of loops.**
 
-_Ah! Yes, I knew that pattern was familiar. So the PO#5 just covers the case after the loop, when the loop condition is false, but the invariant must still hold?_
+_Ah! Yes, I thought that pattern was familiar. So the PO#5 just covers the case after the loop, when the loop condition is false, but the invariant must still hold?_
 
 **Correct. And that completes the PO list for this one loop.**
 
 _So what does QuickCheck make of this?_
 
-**Here:**
+**Let's try:**
 ```
 > qc
 PO #1, MAYBE in 0.002s
@@ -314,11 +313,11 @@ Counterexample: local = 0, sv = 2, a = 0 @PO line #4
 PO #5, PROVABLE by trivial (sv * local) = a in 0.001s
 >
 ```
-**So now they all have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such), and the last one, which is trivial. Notice also that the PO#4 reports a counterexample "@PO line #4"?**
+**So now they have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such), and the last one, which is trivial. Notice also that the PO#4 reports a counterexample "@PO line #4"?**
 
 _Which means...?_
 
-**Line #4 is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the forall that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-later foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
+**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the forall that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-later foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
 
 _So this is saying that the counterexample was bound at line #4, and those values pass the invariant check and the `sv > 0` check, and can be modified by the body, but then at the end they don't satisfy the invariant._
 
@@ -329,7 +328,6 @@ _Right, I get the idea. So that's how we handle while-loops. Are the various for
 **Roughly, yes, but there are some differences. Let's tweak our example to be a for-loop and see what happens:**
 
 ```
-...
 		-- @LoopInvariant(sv + local = a)
 		for x = 1 to a do
 		(
@@ -377,7 +375,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 
 _Why no before and after POs this time?_
 
-**With for-loops, there is a variable (here, `x`) bound by the loop, and this can be included in the loop invariant. But obviously that variable is not in scope outside the loop, so we can't make an invariant check there.**
+**With for-loops, there is a variable (here, `x`) bound by the loop, and this can be included in the loop invariant. But obviously that variable is not in scope outside the loop, so we can't make a naive invariant check there.**
 
 _Ah yes, of course. But if there were obligations after the loop, those would see the effect of the loop in their context, presumably?_
 
@@ -398,7 +396,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 ```
 Error 6007: At least one @LoopInvariant must be independent of x in 'DEFAULT' (test.vdm) at line 13:9
 ```
-**You are allowed to define multiple `@LoopInvariant` clauses for one loop, but with for-loops at least one of them must be independent of the loop variable. Invariants are "anded" together if you declare several like this.**
+**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable. Invariants are "anded" together if you declare several like this.**
 
 _Ah, I see, so the ones with loop variables are used inside the loop, and those without are used outside?_
 
@@ -406,13 +404,13 @@ _Ah, I see, so the ones with loop variables are used inside the loop, and those 
 
 _Got it. So does that cover for-loops?_
 
-**Just one more thing. With for-set and for-seq loops, you have to include a "ghost variable" in the invariant.**
+**Just one more thing. With for-set and for-seq loops, you can include a "ghost variable" in the invariant.**
 
 _Sounds spooky!_
 
-**Ha ha. The point is, if you say, `for all x in set {1,2,3} do...`, what order will the loop execute in?**
+**Ha! The point is, if you say, `for all x in set {1,2,3} do...`, what order will the loop execute in?**
 
-_Oh. I've never thought about that. Sets don't have a defined order, surely?_
+_Oh. I've never thought about that. Sets don't have a defined order, so I'm not sure._
 
 **Right. So for-set loops have to be slightly different. Let's tweak the example yet again:**
 
@@ -475,31 +473,31 @@ _So... is that variable real? I mean, is it something that actually occurs durin
 
 _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
-**Yes, there is a danger -- it should actually work, but it's a lot less confusing if the loops have different ghost names. So you can use `@LoopGhost(my_ghost)` or something to give a loop an explicit ghost variable name.**
+**Yes, there is a danger -- it _should_ work, but it's a lot less confusing if the loops have different ghost names. So you can use `@LoopGhost(inner_ghost)` or something to give a loop an explicit ghost variable name.**
 
 _You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
-**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand, I'm sure.**
+**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure.**
 
 _Maybe all this has just driven me loopy!_
 
-**That would be understandable. It's quite a bit more complicated that the obligation work we've done with functions. But it is rational, and it does allow us to find problems with many more specifications than before this was added.**
+**That would be understandable. It's quite a bit more complicated than the obligation work we've done with functions. But it is rational, and it does allow us to find problems with many more specifications than before this was added.**
 
 _Okay. Dare I ask if there is more to know?_
 
-**Well, just to say that for-seq loops are basically the same idea as for-set loops, but with ghost sequences. Try it for yourself.**
+**Well, just to say that for-seq loops are basically the same idea as for-set loops, but with ghost sequences. Try it for yourself sometime.**
 
 _I will. Anything else?_
 
 **One last annotation to mention... `@LoopMeasure`**
 
-_Does that have anything to do with recursive measures, as with functions?_
+_Does this have anything to do with recursive measures, as with functions?_
 
 **It's related, but this isn't about recursion. It's about loop termination, specifically while-loop termination.**
 
 _You don't bother with for-loops?_
 
-**Their termination is guaranteed, because they work out their loop parameters once at the start.**
+**Their termination is guaranteed, because they work out their loop parameters once at the start, and iterate over a fixed range.**
 
 _Ah yes, of course. But while-loops are different?_
 
@@ -507,11 +505,11 @@ _Ah yes, of course. But while-loops are different?_
 
 _Just like function measures._
 
-**Yes, it's the same idea, but here used to prove termination of a loop rather than termination of a recursive loop. So in our original while-loop example, the variable `sv` is actually a valid measure of the loop, because it decreases with each loop iteration, stopping at zero.**
+**Yes, it's the same idea, but here used to prove termination of a loop rather than termination of a recursive function invocation. So in our original while-loop example, the variable `sv` would be a valid measure of the loop, because it decreases with each loop iteration, stopping at zero.**
 
 _So what happens if we add that @LoopMeasure annotation?_
 
-**You get a new proof obligation of course!**
+**You get a new proof obligation of course! Let's try:**
 
 ```
 		-- @LoopInvariant(sv + local = a)
