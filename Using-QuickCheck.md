@@ -295,7 +295,7 @@ PO #98, UNCHECKED (Not yet supported for operations)
 
 _Fair enough. Anything else?_
 
-**One point to note is that, in general, proof obligations that come from VDM operations are much more complicated than those that come from functions. It's because operations can change state data, and because you can have complex control flows, such as loops. These can still be processed by `qc`, but they will probably take longer to find counterexamples.**
+**One point to note is that, in general, proof obligations that come from VDM operations are much more complicated than those that come from functions. It's because operations can change state data, and because you can have complex control flows, [such as loops](QuickCheck-Loop-Annotations). These can still be processed by `qc`, but they will probably take longer to find counterexamples.**
 
 _Do you have to run `qc` differently to handle operation POs?_
 
@@ -307,7 +307,7 @@ _That's quite a surprise... why isn't the state defined for VDM++?_
 
 _So is it impossible to do formal verification in VDM++?_
 
-**You can do some verification work, especially if you are only working with functions. But if you get much more complicated than that, many of the POs produced will be `UNCHECKED` and there is no proof theory for concurrency at all. So what you can verify is limited.**
+**You can do some verification work, especially if you are only working with functions. But if you get much more complicated than that, many of the POs produced will be `UNCHECKED` and there is no proof theory for VDM++ concurrency at all. So what you can verify is limited.**
 
 
 _Okay, I'll try to stick with VDM-SL when I'm being formal! So what else should I know?_
