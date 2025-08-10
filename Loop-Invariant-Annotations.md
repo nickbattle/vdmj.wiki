@@ -317,7 +317,7 @@ PO #5, PROVABLE by trivial (sv * local) = a in 0.001s
 
 _Which means...?_
 
-**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the forall that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-later foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
+**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the forall that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
 
 _So this is saying that the counterexample was bound at line #4, and those values pass the invariant check and the `sv > 0` check, and can be modified by the body, but then at the end they don't satisfy the invariant._
 
@@ -465,7 +465,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
             sv <> 0))))))
 
 ```
-**So you'll see there is a variable called `GHOST$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `GHOST$` value is the complete set, here `{1, ..., a}.**
+**So you'll see there is a variable called `GHOST$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `GHOST$` value is the complete set, here `{1, ..., a}`.**
 
 _So... is that variable real? I mean, is it something that actually occurs during a simulation?_
 
