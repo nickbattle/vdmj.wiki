@@ -474,7 +474,7 @@ _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
 _You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
-**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure. Here's a screenshot of a loop invariant failure:**
+**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure. Here's a screenshot of a loop invariant failure in VSCode:**
 
 ![LoopInvariantFail](images/LoopInvariantFail.png)
 
@@ -539,7 +539,7 @@ _Why 13?_
 
 _Okay. And is this checked by the runtime as well? I mean, that `loop_measure_13` is another ghost, isn't it?_
 
-**Yes, it's ghostly, so you can't refer to that variable directly. So you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we break the measure, it looks like this:**
+**Yes, it's ghostly, so you can't refer to that variable directly. So you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we add a breakpoint during a measure, it looks like this in VSCode:**
 
 ![LoopMeasureFail](images/LoopMeasureFail.png)
 
