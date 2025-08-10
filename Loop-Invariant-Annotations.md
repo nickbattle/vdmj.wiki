@@ -535,11 +535,11 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 15:9
 
 _Why 13?_
 
-**It's just because the loop starts on line 13, otherwise we would need some way to invent a unique name that doesn't clash with those already declared.**
+**It's because the loop annotation is on line 13, otherwise we would need some way to invent a unique name that doesn't clash with those already declared.**
 
 _Okay. And is this checked by the runtime as well? I mean, that `loop_measure_13` is another ghost, isn't it?_
 
-**Yes, it's ghostly, so you can't refer to that variable directly. So you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we add a breakpoint during a measure, it looks like this in VSCode:**
+**Yes, it's ghostly, so you can't refer to that variable directly. But you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we add a breakpoint during a measure, it looks like this in VSCode:**
 
 ![LoopMeasureFail](images/LoopMeasureFail.png)
 
