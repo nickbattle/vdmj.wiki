@@ -9,6 +9,7 @@
 - [VDMJ Formal Verification](VDMJ-Formal-Verification)
   - [Using QuickCheck](Using-QuickCheck)
   - [QuickCheck Strategies](QuickCheck-Strategies)
+  - [Loop Invariant Annotations](QuickCheck-Loop-Annotations)
 - VDMJ Docs for Specifiers
   - [One Page Guide](One-Page-Guide)
   - [User Guide](User-Guide)
