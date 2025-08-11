@@ -470,7 +470,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 
 _So... is that variable real? I mean, is it something that actually occurs during a simulation?_
 
-**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `GHOST$` value. But you can't just use it in your spec, like any other variable.**
+**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `GHOST$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(GHOST$))`, assuming `total` should always be the sum of the cases so far.**
 
 _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
