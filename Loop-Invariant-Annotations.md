@@ -474,7 +474,7 @@ _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
 _You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
-**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you will understand what's happening, I'm sure. Here's a screenshot of a loop invariant failure in VSCode:**
+**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you should understand what's happening. You can even put a breakpoint on the invariant annotation itself, if that helps, but remember it's not a function call, so control jumps to the invariant annotation as you step through the loop. Here's a screenshot of a loop invariant failure in VSCode:**
 
 ![LoopInvariantFail](images/LoopInvariantFail.png)
 
