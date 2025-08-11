@@ -8,7 +8,9 @@ _Yes, that makes sense._
 
 _And you're saying that's not as simple with operations with loops?_
 
-**Operatins are complicated even without loops! Remember that an operation is a sequence of statements, generally, not an expression. Each of these statements may have branches, like an if/then/else, and there are multiple paths that could be taken through the sequence to reach a point with an obligation.**
+**Operations are complicated even without loops!**
+
+**Remember that an explicit operation is a sequence of statements, not an expression. Each of these statements may have branches, like an if/then/else, and there are multiple paths that could be taken through the sequence to reach a point with an obligation.**
 
 _Okay. So the path context in the POs must be quite complicated too._
 
@@ -39,19 +41,19 @@ operations
 		then sv := sv + 1
 		else sv := sv * 2;
 
-		return 1/sv   -- base obligation here!
+		return 1/sv   -- proof obligation here!
 	);
 ```
 
-**So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will the return statement produce?**
+**So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will the final return statement division produce?**
 
-_I think there should be two, one for each path to the base, for the then and else respectively._
+_I think there should be two, one for each path to the base, for the then and else paths respectively._
 
 **Nope. There are four.**
 
 _But...?_
 
-**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations on the return, one that `sv <> 0` and one that `is_nat(1/sv)`. Here's the full PO list:**
+**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations on the return, one that `sv <> 0` and one that `is_nat(1/sv)`. Then there are two paths to get to each, as you say. Here's the full PO list:**
 
 ```
 > pog
@@ -87,9 +89,11 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 13:17
 
 ```
 
-_Ah okay. Yes, I see what that's doing. I also notice the `mk_Sigma` parameter for the state?_
+**So you can see the `a > 10` cases and the `not (a > 10)` cases, for each base obligation.**
 
-**Yes, that's another difference from functions. With operation POs, we have to allow for all possible system states. So there is a `mk_Sigma` pattern that gives bindings for each state variable -- here, just `sv`.**
+_Ah okay. Yes, I see what that's doing. I also notice the `mk_Sigma` forall parameter for the state?_
+
+**Yes, that's another difference from functions. With operation POs, we have to allow for all possible system states. So there is a `mk_Sigma` pattern that gives bindings for each state variable -- here just `sv`, but of course you can have more state fields.**
 
 _And it looks like state is updated by redefining a variable in scope? Like the `let sv : nat = sv + 1` case?_
 
@@ -97,7 +101,7 @@ _And it looks like state is updated by redefining a variable in scope? Like the 
 
 _Couldn't you do it by creating new names, like `sv$2` or something?_
 
-**Yes, that's another approach. But you have to do a lot of variable substitution to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler.**
+**Yes, that's another approach. But then you have to do a lot of variable substitution to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler, at the risk of a little confusion.**
 
 _Okay. So what about loops? They have multiple paths, but... you don't know how many?_
 
