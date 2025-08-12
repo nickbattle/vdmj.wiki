@@ -24,7 +24,7 @@ _Formalisms?_
 
 _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
-**I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. There are others.**
+**I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. It has also been taught at the universities in Porto, Dublin, Manchester, Kyushu, Aberystwyth and Wisconsin. There are others.**
 
 _So if I understand this, I can use VDM to write a specification of a system in a special language?_
 
