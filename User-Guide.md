@@ -140,7 +140,7 @@ _Okay, my head is spinning a bit now. Is there anything else in the User Guide?_
 
 _So quickly, what's an annotation?_
 
-**They're a way to add functionality to a specification without changing what the specification means. So for example you can use an `@Warning` annotation to suppress particular warnings, if you are sure they are harmless.**
+**They're a way to add functionality to a specification without changing what the specification means. So for example you can use an `@Warning` annotation to suppress particular warnings, if you are sure they are harmless. And there is a `@LoopInvariant` annotation to help verify the behaviour of loops.**
 
 _Okay, is there anything else?_
 
