@@ -52,7 +52,7 @@ _A square root seems pretty obvious to me._
 
 _Well... yeah?_
 
-**But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. If you're building a sophisticated mathematics package, or working in a field with complex numbers, that could be important.**
+**But a square root could produce two results remember, one positive and one negative. And if the input isn't positive, we need to be able to handle imaginary numbers. If you're building a sophisticated mathematics package, or working in an engineering field with complex numbers, that could be important.**
 
 _Oh. I assumed you were talking about positive roots of positive inputs. So you're saying that it's worth spending time to specify all this stuff in detail? Is that really true?_
 
