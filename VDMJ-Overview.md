@@ -40,7 +40,7 @@ _And then?_
 
 _So that's like a normal language interpreter running a program?_
 
-**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state or type invariants are violated, the evaluation will stop and allow you to look at where you are and see the variables, to find out why you broke a rule.**
+**It's similar, but remember that there are a lot of constraints that have to be checked as a VDM specification is executed. So if any preconditions or postconditions are violated, or any state, loop or type invariants are violated, the evaluation will stop and allow you to look at where you are and see the variables, to find out why you broke a rule.**
 
 _Which sounds like a debugger?_
 
@@ -56,7 +56,7 @@ _That sounds really slow?_
 
 _Hmm. So if all of the test simulations pass, you know that the specification of the system is valid, in some sense?_
 
-**Yes. It means that if you implement what was specified, and the inputs meet all of the preconditions you defined, the system will behave in a way that meets all of the postconditions you defined, without violating any of the constraints. That's a very strong position to be in, when you start implementing something.**
+**Yes, testing gives a strong indication, but not as strong as [formal verification](VDMJ-Formal-Verification). It means that if you implement what was specified, and the inputs meet all of the preconditions you defined, the system will behave in a way that meets all of the postconditions you defined, without violating any of the constraints. That's a very strong position to be in, when you start implementing something.**
 
 _Yeah, I can see that! So, is there anything else VDMJ can do?_
 
