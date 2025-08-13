@@ -26,7 +26,11 @@ _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
 **I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. It has also been taught at the universities in Porto, Dublin, Manchester, Kyushu, Aberystwyth and Wisconsin. There are others.**
 
-_So if I understand this, I can use VDM to write a specification of a system in a special language?_
+_But it's used in industry too, not just for teaching?_
+
+**It definitely has been used on a variety of projects. For example, the first European validated Ada compiler was developed using VDM. And the semantics of CHILL and Modula-2 were described in their standards using VDM. There are more examples on [Wikipedia](https://en.wikipedia.org/wiki/Vienna_Development_Method?utm_source=chatgpt.com#Industrial_experience).**
+
+_Okay. So if I understand this, I can use VDM to write a specification of a system in a special language?_
 
 **Yes. You can choose one of three dialects of VDM.**
 
