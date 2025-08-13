@@ -54,7 +54,7 @@ _And... dare I ask what a "lifecycle" is?_
 
 _Would anyone want to change the lifecycle?_
 
-**It's very unlikely. But if you really wanted to do so, you could.**
+**It's very unlikely. But if you really wanted to do so, you could. For example, it's slightly changed by the VDMJUnit component, so that it can read VDM source files from Java resources as well as regular files -- because this is what JUnit tests normally do.**
 
 _So you could put your own lifecycle in the same extension jar?_
 
