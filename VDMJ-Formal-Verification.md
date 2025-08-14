@@ -12,7 +12,9 @@ _And so on...?_
 
 _But this still isn't proof?_
 
-**Exactly. No matter how many ad-hoc or combinatorial tests you perform, there could be some corner cases that you didn't think of that violate the constraints. If those cases are encountered when you go into production, the system could crash or produce invalid results. Whether that's important...**
+**Exactly. No matter how many ad-hoc or combinatorial tests you perform, there could be some corner cases that you didn't think of that violate the constraints. If those cases are encountered when you go into production, the system could crash or produce invalid results.**
+
+**Whether that's important is a different question...**
 
 _Right, I mean sometimes I really don't care that much, surely?_
 
