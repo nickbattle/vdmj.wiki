@@ -26,9 +26,9 @@ _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
 **I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. It has also been taught at the universities in Porto, Dublin, Manchester, Kyushu, Aberystwyth and Wisconsin. There are others.**
 
-_But it's used in industry too, not just for teaching?_
+_But it's used in industry too? I mean, it's not just for teaching?_
 
-**It definitely has been used on a variety of projects. For example, the first European validated Ada compiler was developed using VDM. And the semantics of CHILL and Modula-2 were described in their standards using VDM. There are more examples on [Wikipedia](https://en.wikipedia.org/wiki/Vienna_Development_Method?utm_source=chatgpt.com#Industrial_experience).**
+**Yes, it's used in a variety of industrial projects. For example, the first European validated Ada compiler was developed using VDM. And the semantics of CHILL and Modula-2 were described in their standards using VDM. More recently, the next generation of chip and PIN cards, [EMV2](https://www.emvco.com/), is being modelled in VDM. And it is used in several projects for safety-critical medical devices. There are some more examples on [Wikipedia](https://en.wikipedia.org/wiki/Vienna_Development_Method?utm_source=chatgpt.com#Industrial_experience).**
 
 _Okay. So if I understand this, I can use VDM to write a specification of a system in a special language?_
 
@@ -46,7 +46,7 @@ _That's... quite subtle: what it does, rather than how it does it? Can you expla
 
 **Perhaps we should really say there can be problems with the communication between the people who know what it should do and the people who know how to do it. The former group are experts in whatever field the software covers; the latter are software engineers who are experts in that field.**
 
-_But you're saying that the "what it does" aspect is more difficult to describe than people think?_
+_But you're saying that the "what it does" aspect is more difficult to describe than you'd think?_
 
 **Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them. Think about a simple function for example, like calculating a square root.**
 
@@ -60,7 +60,7 @@ _Well... yeah?_
 
 _Okay, you got me: I assumed you were talking about positive roots of positive inputs. But surely it's not worth spending time to specify all this small stuff in detail?_
 
-**Well, that was just an example to help you see the point. You probably wouldn't specify a maths library like that, but surprisingly often, the assumptions that "customers" and "developers" make are not the same. Sometimes that is harmless or resolved quickly. But not always and the resulting problems can be expensive.**
+**Well, that was just an example to help you see the point. You probably wouldn't specify a maths library like that, but surprisingly often, the assumptions that "customers" and "developers" make are not the same. Sometimes that's harmless or resolved quickly. But not always and the resulting problems can be expensive.**
 
 _But you wouldn't go to this trouble for every development, surely?_
 
@@ -68,11 +68,11 @@ _But you wouldn't go to this trouble for every development, surely?_
 
 _But the apps on my phone are used by millions of people. These days, if an app has a bug, an update will come out pretty soon to fix it. It's just not that critical, surely?_
 
-**Right, but what about the software that actually _distributes_ those updates? If that goes wrong, you can't then distribute updates to fix the problem. Millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
+**That's true. But what about the software that actually _distributes_ those updates? If that goes wrong, you can't then distribute updates to fix the problem. Millions of phones could be [bricked](https://en.wikipedia.org/wiki/Brick_(electronics)). So that's pretty critical.**
 
 _Ah... that would be a disaster, yes. But even so, isn't formal specification going to be a lot of effort?_
 
-**Well, the first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
+**Not necessarily. The first thing to understand is that your formal specification will be a LOT smaller than the final system that you write your programs in.**
 
 _So it must be condensed somehow, or not cover everything?_
 
@@ -96,7 +96,7 @@ _That sounds too good to be true!_
 
 _But we haven't written it yet?_
 
-**Yes, that's the point. So rather than wasting lots of time writing something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
+**Yes, that's the point. So rather than wasting lots of time building something the end user doesn't want, you can show them your understanding early in the project and let them try it out - in an abstract way, of course.**
 
 _But end users wouldn't understand all this formal stuff, surely?_
 
@@ -132,13 +132,13 @@ _So somehow we can use the formal specification to show that the actions of the 
 
 _In principle?_
 
-**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, and they are often vague or ambiguous.**
+**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, probably written in English, and they are often vague or ambiguous, just like English.**
 
 _I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
 
-**Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system.**
+**Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system. But remember the formal model can act as an 'oracle' for testing the real system, so unlike natural language requirement, the model is active and can be used to verify the implementation, if you follow careful practices.**
 
-_So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes? How does that work?_
+_So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes, different testing? How does that work?_
 
 **Yes, you would do things differently. It mainly affects the start of the project, where the modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/EverythingYouEver.pdf).**
 

@@ -4,11 +4,11 @@ _So you've explained that I can write a specification in a VDM dialect and then 
 
 _Are you suggesting you get some confidence without this step?_
 
-**Yes, definitely! Simply writing your specification in VDM gives you some confidence, because you probably had to think of a lot more little details than you realised and your syntax has been checked. Then if the typechecker has verified it, that gives you some extra confidence, because it means the types of everything are consistent, and so on.**
+**Yes, definitely! The simple act of writing your specification in VDM gives you some confidence, because you probably had to think of a lot more aspects than you realised, and your syntax will have been checked. Then if the typechecker has verified it, that gives you some extra confidence, because it means the types of everything are consistent, and so on.**
 
 _And so on...?_
 
-**Well, after the typechecker, you could partially check the runtime semantics by using the interpreter. That will give you yet more confidence that the operations and functions you specified are as you intended, and honour their constraints. Similarly, you can use combinatorial testing to automatically generate large numbers of tests that will be verified by the interpreter.**
+**Well, after the typechecker, you could partially check the runtime semantics by using the interpreter. That will give you yet more confidence that the operations and functions you specified are as you intended, and honour their constraints. Similarly, you can use combinatorial testing to automatically generate large numbers of tests -- perhaps millions -- that will be verified by the interpreter.**
 
 _But this still isn't proof?_
 
@@ -30,7 +30,7 @@ _You said "correctness". What does that mean, exactly?_
 
 _I'm assuming VDMJ can't read my mind, for example._
 
-**Sadly not. So we have to decide who or what is going to be the judge of correctness. In fact this point is so confusing that we talk about proof of "internal consistency" these days, rather than proof of "correctness", which includes the implementation.**
+**Sadly not. So we have to decide who or what is going to be the judge of correctness. In fact this point is so confusing that it's better to talk about proof of "internal consistency", rather than proof of "correctness", which includes the implementation.**
 
 _Okay, but that just moves the goalposts... what does internal consistency mean?_
 
@@ -38,13 +38,13 @@ _Okay, but that just moves the goalposts... what does internal consistency mean?
 
 _Hmmm... okay. But a normal program will always do what I said it should do, even if that's garbage in, garbage out?_
 
-**Good point. But remember we were talking about the VDM method and specifying "what" rather than "how"? A program tells a computer _how_ to calculate something or process some data or events or whatever, but we just assume this program is doing what we want. A formal specification is about defining _what_ should be done and not done by the implementation. If it's well written, it should be full of constraints that help us to understand what the final program should always/never do.**
+**Good point. But remember we were talking about the VDM method and specifying "what" rather than "how"? A program tells a computer _how_ to calculate something or process some data or events or whatever, but that _assumes_ this program is doing what we want. A formal specification is about defining _what should be done_ by the implementation. If it's well written, it should be full of constraints that help us to understand what the final program should always/never do.**
 
 _So internal consistency is about constraints?_
 
-**Not really, but they help to define what a spec means. Consistency is about knowing that whatever we throw at the specification, if it meets the initial preconditions, then it will always produce a result which meets the final postconditions, without violating any state invariants, type invariants, loop invariants, recursive measures or internal preconditions along the way.**
+**Well, not really, but they help to define what a spec means. Consistency is about knowing that whatever we throw at the specification, if it meets the initial preconditions, then it will always produce a result which meets the final postconditions, without violating any state invariants, type invariants, loop invariants, recursive measures or internal preconditions along the way.**
 
-**Without constraints, your specification is limited to the few implicit constraints that you get for free -- for example from the type system, limiting what values certain things can have. But explicit constraints help you to describe what your system is doing in clear terms. For example, a _state invariant_ helps to describe all of the state data in your model, by saying what must always or never be true about it, regardless of what operations you perform. You can define this using rules with sensible names, to make it explicit. It's the same with preconditions, postconditions and so on.**
+**Without constraints, your specification is limited to the few implicit constraints that you get for free -- for example from the type system, limiting what values certain things can have. But explicit constraints help you to describe what your system must do in clear terms. For example, a _state invariant_ helps to describe all of the state data in your model, by saying what must always or never be true about it, regardless of what operations you perform. You can define this using rules with sensible names, to make it explicit. It's the same with preconditions, postconditions and so on.**
 
 _Okay, so suppose I write a specification and fill it with helpful constraints, and I've run it through the type checker and written tests and that all looks fine. What then?_
 
@@ -56,13 +56,13 @@ _And how do I do that?_
 
 _So obligations sound like something I have to do?_
 
-**Yes. POs are small boolean expressions that describe what your specification must always do, or must never do. If the expressions are always _true_, then your specification is internally consistent.**
+**Yes. POs are small boolean expressions that describe what your specification must always do, or must never do. If all these expressions are always _true_, then your specification is internally consistent.**
 
 _So what do I do with them?_
 
 **You try to prove they are always true!**
 
-_Sounds simple!! Just kidding, it sounds quite hard?_
+_Sounds simple!! (Just kidding, it sounds quite hard?)_
 
 **It can be, yes. It depends on your specification. VDMJ can help though.**
 
@@ -80,7 +80,7 @@ _So it sounds like VDMJ will help you get yourself into a position where proof l
 
 _But, hold on. If I have to translate it in order to prove it, why not just write the specification in this other formalism to begin with, if it has better proof support?_
 
-**Okay, that's a good point. The problem is that the formalisms which have strong automated proof support have specification languages which are very terse and not very expressive. They have to be like that to enable the proof support. But that means if you want to specify something very complicated, it can mean a lot of very hard work.**
+**Okay, that's a good point. The problem is that the formalisms which have strong automated proof support have specification languages which are very terse and not very expressive. They have to be like that to enable the proof support. But that means if you want to specify something very complicated, it can mean a lot of very hard work to write it in the method's language.**
 
 _But translating things is awkward too, surely?_
 
