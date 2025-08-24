@@ -221,7 +221,7 @@ _So why didn't that work with that same clause in the precondition?_
 
 _And you said that finite types could be checked exhaustively? Does that lead to a provable PO?_
 
-**Yes! It works when your proof pbligation _only_ uses finite types, and the size of the type must be less than 100,000 by default. But sometimes it can indicate these POs are provable. For example, imagine a function like this:**
+**Yes! It works when your proof obligation _only_ uses finite types, and the size of the type must be less than 100,000 by default. But sometimes it can indicate these POs are provable. For example, imagine a function like this:**
 ```
 functions
 	f: set of set of bool -> nat1
