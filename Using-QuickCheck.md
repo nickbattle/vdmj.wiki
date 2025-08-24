@@ -263,6 +263,7 @@ Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>]
 
   -?|-help           - show command help
   -q|-v|-n           - run with minimal or verbose output
+  -e|-u              - show eval errors, or use undefined
   -t <msecs>         - timeout in milliseseconds
   -i <status>        - only show this result status
   -s <strategy>      - enable this strategy (below)
@@ -272,7 +273,7 @@ Usage: quickcheck [-?|-help][-q|-v|-n][-t <msecs>]
   <pattern>          - process PO names or modules matching
 ...
 ```
-_Okay, that makes sense. But you can also give specific PO numbers to `qc`?_
+_Okay, that makes sense. But it looks like you can give specific PO numbers to `qc`?_
 
 **Yes, after the other options. You can check a list of POs by passing their PO number(s). You can also give an inclusive range of PO numbers with a hyphen, like `100 - 120`, or you can give function or module/class name pattern(s) to process all of the POs that match. You can also mix these approaches in one invocation.**
 
@@ -309,9 +310,7 @@ _So is it impossible to do formal verification in VDM++?_
 
 **You can do some verification work, especially if you are only working with functions. But if you get much more complicated than that, many of the POs produced will be `UNCHECKED` and there is no proof theory for VDM++ concurrency at all. So what you can verify is limited.**
 
-
 _Okay, I'll try to stick with VDM-SL when I'm being formal! So what else should I know?_
-
 
 **You may sometimes find that the check of the PO with some particular values produces a runtime error _in the PO itself_. In this case, you will get a normal VDMJ error message, as well as a counterexample. The error is shown to help you work out why the PO itself is failing, which indicates an underlying issue in your spec.**
 
@@ -334,28 +333,105 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
   (let s:seq of (nat) = g(a) in
     s <> []))
 
-> break f
-Created break [1] in 'DEFAULT' (test.vdm) at line 3:13
-3:  	f(a) == let s = g(a) in hd s;
-
-> qcrun 1
-=> print f([])
-Stopped break [1] in 'DEFAULT' (test.vdm) at line 3:13
-3:  	f(a) == let s = g(a) in hd s;
-MainThread> s
-6:  	g(a) == [hd a] ^ tl a;
-MainThread> s
-Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
-6:  	g(a) == [hd a] ^ tl a;
-MainThread> 
 ```
 **So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
 
-**The debugging session shows the `qcrun` command, which will try to invoke a `print` command for a PO with a counterexample. You can see in this case it made `print f([])`, which we then step up to the point of the error.**
+_So it's best to try to fix POs in functions that are called first?_
 
-_Okay, so `qcrun` looks useful for debugging counterexamples generally. Anything else I should know?_
+**If possible, yes. In this case, you can make g's parameter a `seq1 of nat`, for example. That will eliminate the obligation in g, but then you will get push-back to f's parameter to say that it should also be a `seq1 of nat`, unless you add a precondition, say. Sometimes chasing errors like this can get quite subtle.**
 
-**One point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. But remember you can give `qc` a list of names, meaning "all the POs in this list of functions", which is more stable (until you rename the functions!). You can see the problem.**
+_Is that what the [-e|-u] option is about?_
+
+**Yeah, that's... really subtle.**
+
+_Go on... try me :-)_
+
+**Okay, look at this spec:**
+```
+functions
+	f: seq of int * seq of int -> seq of int
+	f(l1, l2) ==
+		cases mk_(l1, l2):
+			mk_([], l)	-> l,
+			mk_(l, [])	-> l,
+			others		-> if hd l1 <= hd l2 then [hd l1] else [hd l2]
+		end;
+```
+**So this is a bit strange, but it's the simplest example to show you what's happening. If you generate POs for this, you get something like this:**
+```
+Proof Obligation 3: (Unproved)
+f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 7:51
+(forall l1:seq of int, l2:seq of int &
+  (not (exists mk_([], l):((seq of int)) * ((seq of int)) & mk_([], l) = mk_(l1, l2)) =>
+    (not (exists mk_(l, []):((seq of int)) * ((seq of int)) & mk_(l, []) = mk_(l1, l2)) =>
+      (((hd l1) <= (hd l2)) =>
+        l1 <> []))))
+```
+**Notice that there are two existentials, representing the two case patterns that look for empty lists. So when we get to the `others` clause, we should know that neither l1 or l2 are empty lists. But if we try `qc`, we get this:**
+```
+> qc 3
+PO #3, FAILED in 0.027s
+Causes Error 4010: Cannot take head of empty sequence in 'DEFAULT' (console) at line 4:21
+Counterexample: l2 = [], l1 = [-10]
+----
+(forall l1:seq of int, l2:seq of int &
+  (not (exists mk_([], l):((seq of int)) * ((seq of int)) & mk_([], l) = mk_(l1, l2)) =>
+    (not (exists mk_(l, []):((seq of int)) * ((seq of int)) & mk_(l, []) = mk_(l1, l2)) =>
+      (((hd l1) <= (hd l2)) =>
+        l1 <> []))))
+```
+
+_Err, hold on... so that counterexample should have been caught by the second case, `mk_(l, [])`, surely?_
+
+**Right. And the second existential should catch that. There is a pair of `seq of ints` that match `mk_(l1, l2)`, and that existential has a `not`, so we should not reach line 4, where it fails.**
+
+_So... what's going on?_
+
+**The problem is that there is an infinite number of `seq of int` values. So although `qc` can generate many to try, it can't generate them all. So the `exists` expression returns `undefined` if it can't find a pair of `seq of int` that match.**
+
+_Right... so... what then?_
+
+**Well, that means that you have `undefined => something`, and to determine the truth of that, it has to evaluate the right hand side. In our case, the RHS involves both `hd l1` and `hd l2`, but l2 is empty. So it fails.**
+
+_So `qc` is wrong then?_
+
+**Mmmm, kind of. It's proceeding on the basis of incomplete information, and that results in a failure. What we really want here is to say, "if you're not sure, don't report errors as failures".**
+
+_And that's what the `[-e|-u]` flag is about?_
+
+**Exactly. By default, you get `-e` behaviour, which reports errors, even when they are based on `undefined` values. But with `-u`, the undefined branches of a PO check are ignored, unless they produce hard true/false answers.**
+
+_So can we try that here? What is the result?_
+
+**Sure:**
+```
+> qc -u 3
+PO #3, MAYBE in 0.326s
+> 
+```
+_Ugh, our old friend `MAYBE`_
+
+**Of course! Because it can't quantify over the whole value space for `seq of int`, so the result is going to be uncertain if it is based on that existential. It's unavoidable, unless we start to do symbolic evaluations in the strategies.**
+
+_So why not run with `-u` all the time?_
+
+**You can do that, and in some cases you will get "better" results. But in practice, it means you get more `MAYBEs` and a lot more `TIMEOUTs`. It slows everything down for very little advantage.**
+
+_Why more timeouts?_
+
+**Because by swallowing errors on `undefined` branches, it leave it open to searching more values. That might find genuine counterexamples that don't depend on `undefined` values, but it's more likely to try lots of values and still conclude it's `MAYBE`. In many cases that will take too long and timeout. So in practice, the `-u` mode usually doesn't actually help you that much. It just slows everything down.**
+
+_So should people ignore it? Why is it there??_
+
+**It's useful if you see counterexamples like the one we used, which seem "wrong". Then you can try using `-u` to see whether the error is the result of partial `undefined` results. If so, the obligation is `MAYBE` rather than `FAILED`. You can't use `-u` to turn a perfectly good counterexample into a `MAYBE`, so in that sense it's safe.**
+
+_Phew. That's pretty subtle. I hope this is rare?_
+
+**Yes! It seems very rare from the testing we've done so far. The test suite we use generates over 6000 POs and only one had this problem.**
+
+_Thank heavens. Okay... what else should I know?_
+
+**One small point to remember is that, if you're changing your specification, the PO numbers will change. This could be annoying if you have prepared scripts with `qc` commands for specific PO numbers. But remember you can give `qc` a list of names, meaning "all the POs in this list of functions", which is more stable (until you rename the functions!). You can see the problem.**
 
 _Yes, tricky to fix that one. Anything else?_
 
