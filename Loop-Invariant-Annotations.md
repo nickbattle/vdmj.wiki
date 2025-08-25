@@ -1,111 +1,6 @@
-_You said that loops add complexity to POs in VDM operations. Can you explain more about that?_
+_Okay. So you were explaining that loops have multiple paths, but... you don't know how many?_
 
-**Okay, so if you think about a VDM explicit function to start with, that is a simple expression and there is always a single path through that expression to get to some sub-expression, yes?**
-
-_Yes, that makes sense._
-
-**So if that sub-expression has something that we have to verify, like an arithmetic division which cannot have a zero denominator, we have an unambiguous path from the start of the function to that point. So that path appears in the obligation. We call it the "context" leading up to the "base" obligation at the end, like `x <> 0`.**
-
-_And you're saying that's not as simple with operations with loops?_
-
-**Operations are complicated even without loops!**
-
-**Remember that an explicit operation is a sequence of statements, not an expression. Each of these statements may have branches, like an if/then/else, and there are multiple paths that could be taken through the sequence to reach a point with an obligation.**
-
-_Okay. So the path context in the POs must be quite complicated too._
-
-**Well, yes and no. In principle, yes each PO context would have to consider all possible paths to get to the base obligation. But in practice that's too complicated for all but the simplest operations.**
-
-_So what happens instead?_
-
-**We generate multiple POs.**
-
-_One for each...?_
-
-**For each path to the base obligation. So we reduce the hideous complexity of the operation context to a set of much simpler cases that look more like function POs with a simple context.**
-
-_I think that makes sense, but can you show me an example?_
-
-**Sure. Look at this simple operation:**
-
-```
-state Sigma of
-	sv : nat
-end
-
-operations
-	op: nat ==> nat
-	op(a) ==
-	(
-		if a > 10
-		then sv := sv + 1
-		else sv := sv * 2;
-
-		return 1/sv   -- proof obligation here!
-	);
-```
-
-**So you can see that there is an if/then/else branch that either increments or doubles a state variable, and then returns its reciprocal. This is obviously nonsense, but it just helps us to understand what happens. So how many POs will the final return statement division produce?**
-
-_I think there should be two, one for each path to the base, for the then and else paths respectively._
-
-**Nope. There are four.**
-
-_But...?_
-
-**Well, you probably missed it, but the return type of the operation is a `nat`, but the reciprocal is a `real`. So actually there are two base obligations on the return, one that `sv <> 0` and one that `is_nat(1/sv)`. Then there are two paths to get to each, as you say. Here's the full PO list:**
-
-```
-> pog
-Generated 4 proof obligations:
-
-Proof Obligation 1: (Unproved)
-op: non-zero obligation in 'DEFAULT' (test.vdm) at line 13:17
-(forall a:nat, mk_Sigma(sv):Sigma &
-  ((a > 10) =>
-    (let sv : nat = (sv + 1) in
-      sv <> 0)))
-
-Proof Obligation 2: (Unproved)
-op: non-zero obligation in 'DEFAULT' (test.vdm) at line 13:17
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (not (a > 10) =>
-    (let sv : nat = (sv * 2) in
-      sv <> 0)))
-
-Proof Obligation 3: (Unproved)
-op: subtype obligation in 'DEFAULT' (test.vdm) at line 13:17
-(forall a:nat, mk_Sigma(sv):Sigma &
-  ((a > 10) =>
-    (let sv : nat = (sv + 1) in
-      is_nat((1 / sv)))))
-
-Proof Obligation 4: (Unproved)
-op: subtype obligation in 'DEFAULT' (test.vdm) at line 13:17
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (not (a > 10) =>
-    (let sv : nat = (sv * 2) in
-      is_nat((1 / sv)))))
-
-```
-
-**So you can see the `a > 10` cases and the `not (a > 10)` cases, for each base obligation.**
-
-_Ah okay. Yes, I see what that's doing. I also notice the `mk_Sigma` forall parameter for the state?_
-
-**Yes, that's another difference from functions. With operation POs, we have to allow for all possible system states. So there is a `mk_Sigma` pattern that gives bindings for each state variable -- here just `sv`, but of course you can have more state fields.**
-
-_And it looks like state is updated by redefining a variable in scope? Like the `let sv : nat = sv + 1` case?_
-
-**Right. That's another difference. Operations can update state values, but a PO is just an expression, so it can't naively update a variable. But it has to know that an update has happened on a path, so we do that by replacing the variable with another value, with a more local scope -- after that `let` the `sv` has a different value. Normally the typechecker would give you warnings about variable hiding if you did this in your own specification, but it's useful in POs.**
-
-_Couldn't you do it by creating new names, like `sv$2` or something?_
-
-**Yes, that's another approach. But then you have to do a lot of variable substitution to make sure you're using the right variables in each context step. By overridding the value, we can keep it simpler, at the risk of a little confusion.**
-
-_Okay. So what about loops? They have multiple paths, but... you don't know how many?_
-
-**Right! That's the big difference with loops. We can't predict ahead of time how many loops there will be, except in simple cases. You could "unwind" simple loops into sequential statements and then calculate the paths as above, but that gets difficult with more complex cases, especially with nested loops.**
+**Right! That's the big difference with loops, as I said. We can't predict ahead of time how many loops there will be, except in simple cases. But operation POs depend on being able to calculate the possible paths through the operation body.**
 
 _So what do we do?_
 
@@ -113,15 +8,15 @@ _So what do we do?_
 
 _You're kidding._
 
-**Well, a little yes, but basically we need more information from the user to be able to generate useful obligations. Have you come across the idea of _loop invariants_ before?**
+**Well, a little yes, but we need more information from the user to be able to generate useful obligations for loops. Have you come across the idea of _loop invariants_ before?**
 
-_Yeah... remind me?_
+_It sounds familiar... remind me?_
 
 **A loop invariant is a bool predicate that is true before the loop, and at the start of each loop iteration, and at the end of each loop iteration, and after the loop completes.**
 
 _But presumably it checks something useful?_
 
-**Right. You could just say `1+1=2` or `true`, but that wouldn't be useful. In general, we need to reason about the variables that the loop is modifying, to show how they relate to each other.**
+**Right. You could just say `x + x = 2 * x` or `y or not y`, but that wouldn't be useful. In general, we need to reason about the variables that the loop is modifying, to show how they relate to each other.**
 
 _Hmmm... that sounds tricky. I mean, simple cases are easy but, in general, that's hard?_
 
@@ -142,7 +37,7 @@ _You'd better show me again, sorry..._
 		dcl local : nat := 0;
 		sv := a;
 
-		while (sv > 0) do
+		while sv > 0 do
 		(
 			sv := sv - 1;
 			local := local + 1
@@ -153,7 +48,8 @@ _You'd better show me again, sorry..._
 
 _Okay, that's simple. But where is the invariant?_
 
-**So firstly, I want to show what happens without the invariant. If we try to generate POs, it will generate loop obligations but tell us that the invariant is missing. Here's the first PO:**
+**So first, I want to show you what happens without the invariant. If we try to generate POs, it will generate loop obligations but tell us that the invariant is missing. Here's the first PO:**
+
 ```
 Proof Obligation 1: (Unproved)
 check invariant before while condition
@@ -165,7 +61,8 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:9
         (let $LoopInvariant : bool = true in
           $LoopInvariant)))))
 ```
-**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it is true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, `-- Missing @LoopInvariant, assuming true` and it creates a `$LoopInvariant` placeholder, which is true.**
+
+**Notice that the comment says, "check invariant before while condition"? So this is saying that there ought to be a loop invariant and we need to check it's true before the loop. The context shows the creation of `local` and the setting of `sv` before the loop, but then it says, `-- Missing @LoopInvariant, assuming true` and it creates a `$LoopInvariant` placeholder, which is true.**
 
 _Hmm... so as it stands, that PO is trivially true?_
 
@@ -179,11 +76,11 @@ PO #1, PROVABLE by trivial $LoopInvariant in 0.005s
 
 _So a real loop invariant would have to say that the two variables are going up and down in a predictable, related way?_
 
-**Yes. In fact if we add the `local` and `sv` variables together, the result is always the starting value, `a`. This is a common pattern in loop invariants that process one variable "into" another in some way. So let's add that as an annotation and see how the obligation changes:**
+**Yes. In fact, if we add the `local` and `sv` variables together, the result is always the starting value, `a`. This is a common pattern in loop invariants that process one variable "into" another in some way. So let's add that as an annotation and see how the obligation changes:**
 
 ```
 	-- @LoopInvariant(sv + local = a)
-	while (sv > 0) do
+	while sv > 0 do
 	(
 	...
 
@@ -201,7 +98,7 @@ _Okay, and that seems pretty easily provable?_
 
 **Agreed, though QuickCheck finds it difficult to _disprove_ because it doesn't work symbolically and there are an infinite number of natural numbers for it to consider. So it gives a `MAYBE` result.**
 
-_Unfortunate. But I guess this obligation looks provable anyway. Presumably there are other POs for other points in the loop, in this case?_
+_Disppointing. But I guess this obligation looks provable anyway. Presumably there are other POs for other points in the loop, in this case?_
 
 **Very good! Yes, let's look at them all:**
 
@@ -251,24 +148,24 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 
 _Got it. And PO#3 is a subtype obligation to make sure the decrement of the `sv` value is a `nat`. But that includes context that says `forall local:nat, sv:nat & ((sv + local) = a) and (sv > 0) =>`. What's that about?_
 
-**Well spotted! So that's saying that in an arbitrary loop iteration, all we know is that for the possible settings for `local` and `sv`, the loop invariant must hold and the while condition must have passed too. So that's the basis that we have for trying to show that the `sv` decrement is legal.**
+**Well spotted! So that's saying that in an arbitrary loop iteration, all we know is that for all the possible values of `local` and `sv`, the loop invariant must hold and the while condition must have passed too. So that's the basis that we have for trying to show that the `sv` decrement is legal.**
 
 _This is strange. You mean we don't know the exact values of the loop modified variables?_
 
-**That's right. We know the general case, as given to us by the invariant. But we don't know precisely what the state is for any given loop iteration. There is some ambiguity here, but the `forall` and invariant mean that we are covering all cases.**
+**That's right. We know the general case, as given to us by the invariant. But we don't know precisely what the state is for any given loop iteration. There is some ambiguity here, but the `forall` and invariant mean that we are covering all loop cases, assuming the invariant is sensible and reasons about the variables that are updated in the loop.**
 
 _Hmm, okay. So then PO#4 says it's a check after the loop body. So that takes the situation at the start, modifies it according to the body, and then asserts that the invariant must still hold?_
 
-**Exactly. So you can see this feels like an inductive proof pattern? We create a PO for the initial loop entry, then show that if the invariant holds at the start, then it holds at the end. That means it holds for the start of the next loop, and so on for any number of loops.**
+**Exactly. So you can see this feels like an inductive proof pattern? We create a PO for the initial loop entry, then show that if the invariant holds at the start, then it holds at the end. That means it holds for the start of the next loop too, and so on for any number of loops.**
 
 _Ah! Yes, I thought that pattern was familiar. Why isn't there an obligation for the point after the loop?_
 
-**The problem is that the context for that obligation would have to use the invariant to constrain the possible values after the loop, along with the fact that the while-condition is false. Then, the base obligation verifies that the invariant is met. Well of course it is, because that's the context for this position in the specification! So actually, there is no point in producing this obligation, as it is trivially true. Like this:**
+**The problem is that the context for that obligation would have to use the invariant to constrain the possible values after the loop, along with the fact that the while-condition is false. Then, the base obligation verifies that the invariant is met. Well of course it will be, because that's the context for this position in the specification! So actually, there is no point in producing this obligation, as it is trivially true. It looks like this:**
 
 ```
      ...
       (forall local:nat, sv:nat &
-        (((sv + local) = a) and (not (sv > 0)) =>
+        (((sv + local) = a) and (not (sv > 0)) =>	-- Note the "not" because the loop has ended
 		  (sv + local) = a)))))
 ```
 
@@ -289,7 +186,7 @@ PO #4, MAYBE in 0.238s
 
 _Could we try deliberate breaking the invariant?_
 
-**LOL, of course, let's try:**
+**LOL, I like the way you think! Yes, of course, let's try:**
 ```
 	-- @LoopInvariant(sv * local = a)  -- NOTE! CHANGED "+" to "*" !!
 
@@ -307,26 +204,26 @@ Counterexample: local = 0, sv = 2, a = 0 @PO line #4
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall local:nat, sv:nat &
+      (forall local:nat, sv:nat &				-- line 4
         (((sv * local) = a) and (sv > 0) =>
           (let sv : nat = (sv - 1) in
             (let local : nat = (local + 1) in
               ((sv * local) = a))))))))
 >
 ```
-**So now they have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample "@PO line #4"?**
+**So now we have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample is `@PO line #4`?**
 
 _Which means...?_
 
-**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the forall that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
+**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the `forall` that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
 
-_So this is saying that the counterexample was bound at line #4, and those values pass the invariant check and the `sv > 0` check, and can be modified by the body, but then at the end they don't satisfy the invariant._
+_So this is saying that the counterexample was bound at line #4, and those values pass the invariant check and the `sv > 0` check at line 5, and can be modified by the body on lines 6 and 7, but then at the end they don't satisfy the invariant._
 
-**Precisely. And no wonder, that invariant is nonsense! But hopefully you can see that an obligation like this might catch a subtle error in the loop invariant.**
+**Precisely. And no wonder, that corrupted invariant is nonsense! But hopefully you can see that an obligation like this might catch a subtle error in the loop invariant, or the loop design.**
 
 _Right, I get the idea. So that's how we handle while-loops. Are the various for-loops the same?_
 
-**Roughly, yes, but there are some differences. Let's tweak our example to be a for-loop and see what happens:**
+**Roughly, yes, but there are some differences. Let's tweak our example to be a for-index loop and see what happens:**
 
 ```
 		-- @LoopInvariant(sv + local = a)
@@ -376,7 +273,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 
 _Why no before and after POs this time?_
 
-**With for-loops, there is a variable (here, `x`) bound by the loop, and this can be included in the loop invariant. But obviously that variable is not in scope outside the loop, so we can't make a naive invariant check there.**
+**With for-index loops, there is a variable (here, `x`) bound by the loop, and this can be included in the loop invariant. But obviously that variable is not in scope outside the loop, so we can't make a naive invariant check there.**
 
 _Ah yes, of course. But if there were obligations after the loop, those would see the effect of the loop in their context, presumably?_
 
@@ -397,7 +294,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 ```
 Error 6007: At least one @LoopInvariant must be independent of x in 'DEFAULT' (test.vdm) at line 13:9
 ```
-**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable. Invariants are "anded" together if you declare several like this.**
+**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable. Multiple invariants are "anded" together if you declare several like this.**
 
 _Ah, I see, so the ones with loop variables are used inside the loop, and those without are used outside?_
 
@@ -413,7 +310,7 @@ _Sounds spooky!_
 
 _Oh. I've never thought about that. Sets don't have a defined order, so I'm not sure._
 
-**Right. So for-set loops have to be slightly different. Let's tweak the example yet again:**
+**Right, this isn't defined. So for-set loops have to be slightly different. Let's tweak the example yet again:**
 
 ```
 	-- @LoopInvariant(sv + local = a)
@@ -468,17 +365,17 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 ```
 **So you'll see there is a variable called `GHOST$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `GHOST$` value is the complete set, here `{1, ..., a}`.**
 
-_So... is that variable real? I mean, is it something that actually occurs during a simulation?_
+_So... is that variable real? I mean, is it something that actually has a vlue during a simulation?_
 
 **Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `GHOST$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(GHOST$))`, assuming `total` should always be the sum of the cases so far.**
 
 _But what about if I had nested for-set loop? Wouldn't the ghosts get confused?_
 
-**Yes, there is a danger -- it _should_ work, but it's a lot less confusing if the loops have different ghost names. So you can use `@LoopGhost(inner_ghost)` or something to give a loop an explicit ghost variable name.**
+**Yes, there is a danger -- it's a lot less confusing if the loops have different ghost names. So you can use `@LoopGhost(inner_ghost)` or something to give a for loop an explicit ghost variable name.**
 
 _You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
-**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the @LoopInvariant comment when the value is being checked. Now that you know how these work though, you should understand what's happening. You can even put a breakpoint on the invariant annotation itself, if that helps, but remember it's not a function call, so control jumps to the invariant annotation as you step through the loop. Here's a screenshot of a loop invariant failure in VSCode:**
+**Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the `-- @LoopInvariant` comment when the value is being checked. Now that you know how these work though, you should understand what's happening. You can even put a breakpoint on the invariant annotation itself, if that helps. But remember it's not a function call, so control jumps to the invariant annotation and back again as you step through the loop. Here's a screenshot of a loop invariant failure in VSCode:**
 
 ![LoopInvariantFail](images/LoopInvariantFail.png)
 
@@ -529,10 +426,10 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 15:9
     (let sv : nat = a in
       (forall local:nat, sv:nat &
         (((sv + local) = a) and (sv > 0) =>
-          (let loop_measure_13 : nat = sv in
+          (let loop_measure_13 : nat = sv in       --- set here
             (let sv : nat = (sv - 1) in
               (let local : nat = (local + 1) in
-                sv < loop_measure_13))))))))
+                sv < loop_measure_13))))))))       --- checked here
 ```
 
 **So note that this is saying that for every loop iteration, if we pick up `sv` and call it `loop_measure_13` at the start, we can check `sv` again at the end and it will be less than the saved value.**
