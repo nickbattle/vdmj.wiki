@@ -160,9 +160,8 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (let $oldState = mk_Sigma(sv, xv) in
-        (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
-          sv <> 0)))))
+      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+        sv <> 0))))
 
 Proof Obligation 2: (Unproved)
 op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
@@ -177,9 +176,8 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (let $oldState = mk_Sigma(sv, xv) in
-        (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
-          is_nat((1 / sv)))))))
+      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+        is_nat((1 / sv))))))
 
 Proof Obligation 4: (Unproved)
 op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
@@ -189,18 +187,16 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
       (let sv : nat = (sv * 2) in
         is_nat((1 / sv))))))
 
->  
+> 
 ```
-
-_Ugh... what's that "oldState" there for?_
 
 **Okay, let's take them one at a time. Notice that all the POs are on line 16, for a start. That's the location of the `return 1/sv`.**
 
-_I was expecting something on the operation call?_
+_Strange. I was expecting something on the operation call?_
 
 **No. The `op2` call has no obligation placed on it -- no precondition or argument type requirements, say. So the call influences the context, but does not cause obligations itself in this case. Similarly, `op2` has nothing controversial within it. So everything happens at that return statement in `op`.**
 
-_Okay. So for POs #1 and #3, it remembers the state before the call. But then it doesn't do anything? It just says the two state variables could change?_
+_Okay. So for POs #1 and #3, it just says the two state variables could change?_
 
 **Right. That's because `op2` says nothing about what it does. There is no `post` or `ext` clause or `pure` qualifier. As declared, it can do anything it likes to the state.**
 
@@ -210,7 +206,7 @@ _But we can see it only updates `xv`?_
 
 _So we might think it could set `sv` to zero? Even though we know it can't?_
 
-**At the moment, yes. This is an incremental step from an earlier POG that marked all the variables as "ambiguous". So the forall quantifier is better, because it will highlight cases where state changes can produce undefined results, like setting `sv` to zero.**
+**At the moment, yes. Remember, this is an incremental improvement from an earlier POG that marked all the variables as "ambiguous". So the forall quantifier is better, because it will highlight cases where state changes can produce undefined results, like setting `sv` to zero.**
 
 _Does `qc` catch that case then?_
 
@@ -218,16 +214,14 @@ _Does `qc` catch that case then?_
 
 ```
 > qc 1
-PO #1, FAILED in 0.026s
-Counterexample: xv = 0, $oldState = mk_Sigma(12, 0), sv = 0, a = 11 @PO line #5
+PO #1, FAILED in 0.046s
+Counterexample: xv = 0, sv = 0, a = 11 @PO line #4
 ----
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (let $oldState = mk_Sigma(sv, xv) in
-        (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
-          sv <> 0)))))
-
+      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+        sv <> 0))))
 ```
 
 **Yes it does :-)**
@@ -256,7 +250,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
           sv <> 0)))))
 ```
 
-**So you see the comment doesn't know what the `post_op2` does, but we know that sv is not changed.**
+**So you see the comment doesn't know what the `post_op2` does, but we know that sv is not changed, and we have saved the "old" state, before the call, to pass to the `post_op`, along with whatever new state the updates to `sv` and `xv` produce.**
 
 _And what does `qc` make of that now?_
 
@@ -270,7 +264,7 @@ PO #1, MAYBE in 0.795s
 
 _Ah, MAYBE again! So it's not saying it's definitely okay, but it can't find any holes in it now?_
 
-**Exactly. So we can improve the postcondition of `op2` to make it safer for other operations to call it.**
+**Exactly. So we have improved the postcondition of `op2` to make it safer for other operations to call it.**
 
 _And the PO context doesn't say exactly what the operation does?_
 
