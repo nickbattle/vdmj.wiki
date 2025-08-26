@@ -1,6 +1,6 @@
 _I can guess what the [QuickCheck High Level Design](../blob/master/quickcheck/documentation/DesignSpec.pdf "High Level Design") is for, but can you explain it anyway?_
 
-**It's the design of the QuickCheck plugins. So that's a pair of VDMJ and LSP plugins that add the "qc" and "qr" commands, and the ability to respond to the "QuickCheck" button in the VDM-VSCode GUI.**
+**It's the design of the QuickCheck plugins. These are VDMJ and LSP plugins that add the `qc` and `qr` commands to the VDMJ and LSP consoles, and the ability to respond to the "QuickCheck" button in the VDM-VSCode GUI.**
 
 _Does it follow the same style as the other VDMJ designs?_
 
