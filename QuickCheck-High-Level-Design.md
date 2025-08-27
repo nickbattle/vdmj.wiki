@@ -22,6 +22,8 @@ _Okay. Then?_
 
 _I remember seeing Comments in other designs. So is that all?_
 
-**A final section covers the usage of the two commands, `qc` and `qr`. Though as I said, this isn't really about explaining how to verify a model, it's just about what the various tool options do -- there are quite a lot of options in `qc`!**
+**A section covers the usage of the two commands, `qc` and `qr`. Though as I said, this isn't really about explaining how to verify a model, it's just about what the various tool options do -- there are quite a lot of options in `qc`!**
+
+**Lastly, a section gives a walkthrough of the "random" strategy, with advice about how to write your own strategies.**
 
 _Okay, thanks for the summary._
