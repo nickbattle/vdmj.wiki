@@ -134,9 +134,9 @@ _And you're saying there might be a rule about the undercarriage?_
 
 **Well, you would probably go on to specify how the rules change as the plane takes off. The engines can use full power, for example. At some point the undercarriage must be raised, perhaps with a constraint that you must be at a certain minimum altitude and airspeed. So that will make the specifier wonder why there were no rules about the undercarriage in the earlier phase. They ask the experts. The experts say "Well duh, the undercarriage is lowered on the ground." Everyone has a laugh and the model is corrected to say that. But the process of walking through the "what" of the whole system led you to uncover these small details, as part of making it all consistent.**
 
-_And this level of description is definitely all about "what it does". I see that now._
+_I see. So it's the consistency of the formal model that lets you find things. And this level of description is definitely all about "what it does". I see that now._
 
-**Right! We're not talking about programming here. This is jus trying to unambiguously capture the rules about what the system must always do and must never do. It's quite a skilled job and distinct from that of programming. It's closer to requirements engineering, but with a splash of formality.**
+**Right! We're not talking about programming here. This is just trying to unambiguously capture the rules about what the system must always do and must never do. It's quite a skilled job and distinct from that of programming. It's closer to requirements engineering, but with a splash of formality.**
 
 _So somehow we can use the formal specification to show that the actions of the system will never break these rules?_
 
