@@ -24,7 +24,7 @@ _Formalisms?_
 
 _Okay, I see. So lots of places teach VDM because it's a good place to start?_
 
-**I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. It has also been taught at the universities in Porto, Dublin, Manchester, Kyushu, Aberystwyth and Wisconsin. There are others.**
+**I don't know about _lots_, but it's definitely used for teaching at Aarhus University in Denmark and Newcastle in the UK. It has also been taught at the universities in Porto, Dublin, Manchester, London, Kyushu, Aberystwyth and Wisconsin. There are others.**
 
 _But it's used in industry too? I mean, it's not just for teaching?_
 
@@ -44,13 +44,13 @@ _Okay, so I write a specification in one of these dialects. But then what do I d
 
 _That's... quite subtle: what it does, rather than how it does it? Can you explain a bit more?_
 
-**Perhaps we should really say there can be problems with the communication between the people who know what it should do and the people who know how to do it. The former group are experts in whatever field the software covers; the latter are software engineers who are experts in that field.**
+**It's the difference between requirements and design. Perhaps we should really say there can be problems with the communication between the people who know what it should do and the people who know how to do it. The former group are experts in whatever field the software covers; the latter are software engineers who are experts in that field.**
 
 _But you're saying that the "what it does" aspect is more difficult to describe than you'd think?_
 
 **Sometimes. The problem is that aspects of the "what" are often considered obvious by the people setting requirements, so they don't actually specify them. Think about a simple function for example, like calculating a square root.**
 
-_A square root seems pretty obvious to me._
+_That seems pretty obvious to me._
 
 **Right, because it's just a button on a calculator. Everyone knows what they are. But are they really that simple?**
 
@@ -80,7 +80,7 @@ _So it must be condensed somehow, or not cover everything?_
 
 _Still not seeing why that helps though?_
 
-**Well, by writing down what something does precisely, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
+**Well, by writing down what something must do precisely, you are forced to think carefully about what you really mean. Our square root function can be specified as taking positive inputs and producing positive roots, say. Then the tools will help to check that what you say is consistent and precise, and ultimately allow you to run test simulations of the final system.**
 
 _Before it's written?_
 
@@ -100,7 +100,7 @@ _But we haven't written it yet?_
 
 _But end users wouldn't understand all this formal stuff, surely?_
 
-**Right, but the tools allow you to wrap the formal model in an animation of some sort. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
+**Right, but the tools allow you to wrap the formal model in an animation of some sort -- a simple GUI, say. So end users can experiment with the proposed system in a friendly way without having to understand the formal notation.**
 
 _Hmm. Okay, so give me an example of what I could do with VDM and how that helps me?_
 
@@ -124,7 +124,19 @@ _So all these things are encoded somehow in the specification?_
 
 _And I think I can see that these are "what it does" aspects rather than "how it does it"._
 
-**Good, yes. These are describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when a plane is on the ground because it's obvious. Why would you do that? It's crazy! But a computer system will just do what it's told, crazy or not.**
+**Good, yes. These are requirements, describing things that the system must always do, or must never do. That is "what" not "how", and sometimes, obvious "what" aspects are overlooked by people. You may not explicitly say that you shouldn't be able to raise the undercarriage when a plane is on the ground because it's obvious. Why would you do that? It's crazy! But a computer system will just do what it's told, crazy or not.**
+
+_Okay, I see that. But if it's something that experts wouldn't think of, and the developers wouldn't think of it either, how can a formal specification hope to define it? I mean, why would you think of it when specifying formally, if you wouldn't think of it anyway?_
+
+**That's a fair point. But the idea is that by elaborating the "what" aspects of the system, these details come out, to make it consistent. For example, you can imagine a set of rules for what a plane can and can't do when it is parked or before takeoff. There might be limitations on the power level of the engines for example, and certain other systems must be engaged or not when you're not in the air.**
+
+_And you're saying there might be a rule about the undercarriage?_
+
+**Well, you would probably go on to specify how the rules change as the plane takes off. The engines can use full power, for example. At some point the undercarriage must be raised, perhaps with a constraint that you must be at a certain minimum altitude and airspeed. So that will make the specifier wonder why there were no rules about the undercarriage in the earlier phase. They ask the experts. The experts say "Well duh, the undercarriage is lowered on the ground." Everyone has a laugh and the model is corrected to say that. But the process of walking through the "what" of the whole system led you to uncover these small details, as part of making it all consistent.**
+
+_And this level of description is definitely all about "what it does". I see that now._
+
+**Right! We're not talking about programming here. This is jus trying to unambiguously capture the rules about what the system must always do and must never do. It's quite a skilled job and distinct from that of programming. It's closer to requirements engineering, but with a splash of formality.**
 
 _So somehow we can use the formal specification to show that the actions of the system will never break these rules?_
 
@@ -140,7 +152,7 @@ _I see. So when you start implementing this for real, you know that it works. At
 
 _So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes, different testing? How does that work?_
 
-**Yes, you would do things differently. It mainly affects the start of the project, where the modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/EverythingYouEver.pdf).**
+**Yes, you would do things differently. It mainly affects the start of the project, where the requirement modelling takes place. There's a whole presentation about the process [here](../blob/master/vdmj/documentation/EverythingYouEver.pdf).**
 
 _Interesting. So if I wanted to learn how to write my own VDM specifications, can you help?_
 
