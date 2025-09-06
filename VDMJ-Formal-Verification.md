@@ -84,7 +84,7 @@ _But, hold on. If I have to translate it in order to prove it, why not just writ
 
 _But translating things is awkward too, surely?_
 
-**Yes, it's not ideal. But the idea is that it's easier to write yor specification in an expressive formalism, like VDM, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL or Lean or whatever.**
+**Yes, it's not ideal. But the idea is that it's easier to write your specification in an expressive formalism, like VDM, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL or Lean or whatever.**
 
 _Okay, I get the idea. So if I want to go through this process, where should I start?_
 
