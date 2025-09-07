@@ -8,7 +8,7 @@
   - [Using the Kate Editor](Using-the-Kate-Editor)
   - [Using the neovim Editor](Using-the-neovim-Editor)
   - [High Precision Guide](High-Precision-Guide)
-- VDMJ Docs for Specifiers
+- VDMJ Help for Specifiers
   - [User Guide](User-Guide)
   - [VDMJ Formal Verification](VDMJ-Formal-Verification)
     - [Using QuickCheck](Using-QuickCheck)
@@ -16,7 +16,7 @@
     - [Operation Obligations](Operation-Obligations)
     - [Loop Invariant Annotations](Loop-Invariant-Annotations)
     - [Combinatorial Testing Guide](Combinatorial-Testing-Guide)
-- VDMJ Docs for Tool Developers
+- VDMJ Help for Tool Developers
   - [VDMJ Plugin Architecture](VDMJ-Plugin-Architecture)
   - [VDMJ High Level Design](VDMJ-High-Level-Design)
   - [Annotation Guide](Annotation-Guide)
@@ -24,6 +24,6 @@
   - [External Format Guide](External-Format-Guide)
   - [VDMJ Plugin Writer's Guide](VDMJ-Plugin-Writers-Guide)
   - [QuickCheck High Level Design](QuickCheck-High-Level-Design)
-- VDMJ Docs for LSP Developers
+- VDMJ Help for LSP Developers
   - [LSP High Level Design](LSP-High-Level-Design)
   - [LSP Plugin Writer's Guide](LSP-Plugin-Writers-Guide)
