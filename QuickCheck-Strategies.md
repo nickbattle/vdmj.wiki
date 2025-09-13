@@ -24,12 +24,13 @@ Enabled strategies:
   direct (no options)
   reasons (no options)
   constant (no options)
+  undefined (no options)
 
 Disabled strategies (add with -s <name>):
   random [-random:size <size>][-random:seed <seed>]
 > 
 ```
-**So that shows there are seven enabled strategies and one disabled one. More strategies can be added as plugins.**
+**So that shows there are several enabled strategies and one disabled one. More strategies can be added as plugins.**
 
 _Why would you ever disable a strategy?_
 
@@ -153,8 +154,20 @@ _So the constants bias the strategy values somehow?_
 
 **That's right. The strategy finds the constants used in the obligation and then checks whether any bindings are of the same type. If so, it "nudges" the constants up and down to see whether bindings with those values cause counterexamples.**
 
-_Anything else I should know?_
+_And the "undefined" strategy?_
 
-**I think that's about it. I should probably add a description of how to write your own QuickCheck strategy at some point, but that's an advanced topic :-)**
+**The idea here is that VDM-SL specifications can define a state vector for variables, but if the definition of the state does not have an "init" clause, the values of the state variables will be undefined until they are given a value by an assignment in an operation.**
+
+_So what happens if you use an undefined value?_
+
+**Most of the time you will get an error. The handling of undefined values in VDM is quite complicated and the interpreter can only partially handle the semantics; producing an error is usually the safest way to handle them, though in the case of pure boolean logic, undefined values do produce predictable results.**
+
+_So what does the strategy actually do?_
+
+**If your spec is VDM-SL and there is a state definition in a module without an initializer, it will add a completely undefined vector to the set of values tested by QuickCheck. So this is trying to catch cases where you forgot to initialize some state, but then try to use it anyway.**
+
+_Okay, that makes sense. Anything else I should know?_
+
+**I think that's about it. There is a description of how to write your own QuickCheck strategy in the [High Level Design](../blob/master/quickcheck/documentation/DesignSpec.pdf "High Level Design"), but that's an advanced topic :-)**
 
 _Well, if I get any strategy ideas, I'll let you know!_
