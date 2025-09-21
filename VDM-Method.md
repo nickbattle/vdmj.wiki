@@ -128,13 +128,15 @@ _And I think I can see that these are "what it does" aspects rather than "how it
 
 _Okay, I see that. But if it's something that experts wouldn't think of, and the developers wouldn't think of it either, how can a formal specification hope to define it? I mean, why would you think of it when specifying formally, if you wouldn't think of it anyway?_
 
-**That's a fair point. But the idea is that by elaborating the "what" aspects of the system, these details come out, to make it consistent. For example, you can imagine a set of rules for what a plane can and can't do when it is parked or before takeoff. There might be limitations on the power level of the engines for example, and certain other systems must be engaged or not when you're not in the air.**
+**That's a fair point. But the idea is that, by elaborating the "what" aspects of the system, these details come out to make it consistent. For example, you can imagine a set of rules for what a plane can and can't do before takeoff, when it's in the air, and when it lands again. There might be limitations on the power level of the engines for example, and certain other systems must be engaged or not when you're on the ground, in the air, or as you come in to land.**
 
 _And you're saying there might be a rule about the undercarriage?_
 
-**Well, you would probably go on to specify how the rules change as the plane takes off. The engines can use full power, for example. At some point the undercarriage must be raised, perhaps with a constraint that you must be at a certain minimum altitude and airspeed. So that will make the specifier wonder why there were no rules about the undercarriage in the earlier phase. They ask the experts. The experts say "Well duh, the undercarriage is lowered on the ground." Everyone has a laugh and the model is corrected to say that. But the process of walking through the "what" of the whole system led you to uncover these small details, as part of making it all consistent.**
+**Well, you would typically specify all the rules, and how these rules change as the plane takes off, and as it lands, because these are important transitions. The engines can use full power as you take off, for example, but not before. At some point after takeoff the undercarriage must be raised, perhaps with a constraint that you must be at a certain minimum altitude and airspeed.**
 
-_I see. So it's the consistency of the formal model that lets you find things. And this level of description is definitely all about "what it does". I see that now._
+**So that will make the specifier wonder why there were no rules about the undercarriage in the earlier phase on the ground. They ask the experts. The experts say, "Well duh, the undercarriage is lowered on the ground." Everyone has a laugh and the model is corrected to say that. But the process of walking through the "what" of the whole system led you to uncover these small details, as part of making it all consistent.**
+
+_I see. So it's the consistency of the formal model that lets you find things that you wouldn't otherwise think of. And this level of description is definitely all about "what it does". I see that now._
 
 **Right! We're not talking about programming here. This is just trying to unambiguously capture the rules about what the system must always do and must never do. It's quite a skilled job and distinct from that of programming. It's closer to requirements engineering, but with a splash of formality.**
 
@@ -144,11 +146,11 @@ _So somehow we can use the formal specification to show that the actions of the 
 
 _In principle?_
 
-**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, probably written in English, and they are often vague or ambiguous, just like English.**
+**The more certain you want to be, the more work it involves. But all of it is based on the fact that we have a formal specification of what the system is supposed to do and not do. Without that, you just have some requirements, probably written in English, and they are often vague or ambiguous, just like English. You can't test a specification written in a natural language, so you have to trust that everyone has the same understanding of it, that it is complete and unambiguous.**
 
-_I see. So when you start implementing this for real, you know that it works. At least as far as the abstract model - you can still have coding errors, presumably?_
+_I see. So when you start implementing something formally specified for real, you know that it works -- at least as far as the abstract model. You can still have coding errors, presumably?_
 
-**Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system. But remember the formal model can act as an 'oracle' for testing the real system, so unlike natural language requirement, the model is active and can be used to verify the implementation, if you follow careful practices.**
+**Oh yes, unless you generate code directly from the formal model, though that only works for very low level parts of a system. But remember the formal model can act as an 'oracle' for testing the real system, so unlike natural language requirements, the model is active and can be used to verify the implementation, if you follow careful practices.**
 
 _So this must make quite a difference to the way that a software development project operates? I mean, there must be different stages, different processes, different testing? How does that work?_
 
