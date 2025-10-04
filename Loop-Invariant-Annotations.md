@@ -326,7 +326,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (let GHOST$ : set of nat1 = {} in
+      (let DONE_13$ : set of nat1 = {} in
         ((sv + local) = a)))))
 
 Proof Obligation 2: (Unproved)
@@ -334,9 +334,9 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall GHOST$:set of nat1, x:nat1, local:nat, sv:nat &
-        ((x in set ({1, ..., a} \ GHOST$)) and ((sv + local) = a) =>
-          (let GHOST$ : set of nat1 = (GHOST$ union {x}) in
+      (forall DONE_13$:set of nat1, x:nat1, local:nat, sv:nat &
+        ((x in set ({1, ..., a} \ DONE_13$)) and ((sv + local) = a) =>
+          (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
             (sv - 1) >= 0))))))
 
 Proof Obligation 3: (Unproved)
@@ -345,9 +345,9 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall GHOST$:set of nat1, x:nat1, local:nat, sv:nat &
-        ((x in set ({1, ..., a} \ GHOST$)) and ((sv + local) = a) =>
-          (let GHOST$ : set of nat1 = (GHOST$ union {x}) in
+      (forall DONE_13$:set of nat1, x:nat1, local:nat, sv:nat &
+        ((x in set ({1, ..., a} \ DONE_13$)) and ((sv + local) = a) =>
+          (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
             (let sv : nat = (sv - 1) in
               (let local : nat = (local + 1) in
                 ((sv + local) = a)))))))))
@@ -357,23 +357,23 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (let GHOST$ : set of nat1 = {1, ..., a} in
+      (let DONE_13$ : set of nat1 = {1, ..., a} in
         (forall local:nat, sv:nat &
           (((sv + local) = a) =>
             sv <> 0))))))
 
 ```
-**So you'll see there is a variable called `GHOST$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `GHOST$` value is the complete set, here `{1, ..., a}`.**
+**So you'll see there is a variable called `DONE_13$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `DONE_13$` value is the complete set, here `{1, ..., a}`.**
 
 _So... is that variable real? I mean, is it something that actually has a vlue during a simulation?_
 
-**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `GHOST$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(GHOST$))`, assuming `total` should always be the sum of the cases so far.**
+**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `DONE_13$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(DONE_13$))`, assuming `total` should always be the sum of the cases so far.**
 
-_But what about if I had a nested for-set loop? Wouldn't the ghosts get confused?_
+_Why the 13 on the end? Is that just a random thing?
 
-**Yes, there is a danger -- it's a lot less confusing if the loops have different ghost names. So you can use `@LoopGhost(INNER_SUM$)` or something to give a for loop an explicit ghost variable name. The dollar symbol isn't required, but it makes ghosts stand out a little.**
+**It just means the loop it relates to starts on line 13. So if you have nested loops, the variables are distinct. But you can change the name of the ghost for any loop by adding an extra argument, like `-- @LoopInvariant(total = sum(SO_FAR), SO_FAR)`.**
 
-_You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
+_Okay. You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
 **Yes. In fact if you single-step a loop execution, you will occasionally see control flick up to the `-- @LoopInvariant` comment when the value is being checked. Now that you know how these work though, you should understand what's happening. You can even put a breakpoint on the invariant annotation itself, if that helps. But remember it's not a function call, so control jumps to the invariant annotation and back again as you step through the loop. Here's a screenshot of a loop invariant failure in VSCode:**
 
@@ -426,19 +426,19 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 15:9
     (let sv : nat = a in
       (forall local:nat, sv:nat &
         (((sv + local) = a) and (sv > 0) =>
-          (let loop_measure_13 : nat = sv in       --- set here
+          (let LOOP_14$ : nat = sv in       --- set here
             (let sv : nat = (sv - 1) in
               (let local : nat = (local + 1) in
-                sv < loop_measure_13))))))))       --- checked here
+                sv < LOOP_14$))))))))       --- checked here
 ```
 
-**So note that this is saying that for every loop iteration, if we pick up `sv` and call it `loop_measure_13` at the start, we can check `sv` again at the end and it will be less than the saved value.**
+**So note that this is saying that for every loop iteration, if we pick up `sv` and call it `LOOP_14$` at the start, we can check `sv` again at the end and it will be less than the saved value.**
 
-_Why 13?_
+_So that 14 is just the line number again?_
 
-**It's because the loop annotation is on line 13, otherwise we would need some way to invent a unique name that doesn't clash with those already declared.**
+**Yes, the `@LoopMeasure` is on line 14, otherwise we would need some way to invent a unique name that doesn't clash with those already declared. As with `@LoopInvariant`, you can pass a second argument with a specific measure variable name if you wish.**
 
-_Okay. And is this checked by the runtime as well? I mean, that `loop_measure_13` is another ghost, isn't it?_
+_Okay. And is this checked by the runtime as well? I mean, that `LOOP_14$` is another ghost, isn't it?_
 
 **Yes, it's ghostly, so you can't refer to that variable directly. But you can see the value in the runtime environment as you step through and the decrease is checked at runtime. If we add a breakpoint during a measure, it looks like this in VSCode:**
 
