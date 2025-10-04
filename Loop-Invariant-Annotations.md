@@ -369,7 +369,7 @@ _So... is that variable real? I mean, is it something that actually has a vlue d
 
 **Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants, so when you step through, perhaps trying to debug your invariant, you can see the `DONE_13$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(DONE_13$))`, assuming `total` should always be the sum of the cases so far.**
 
-_Why the 13 on the end? Is that just a random thing?
+_Why the 13 on the end? Is that just a random thing?_
 
 **It just means the loop it relates to starts on line 13. So if you have nested loops, the variables are distinct. But you can change the name of the ghost for any loop by adding an extra argument, like `-- @LoopInvariant(total = sum(SO_FAR), SO_FAR)`.**
 
