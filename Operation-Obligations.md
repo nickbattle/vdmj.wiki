@@ -160,7 +160,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+      (forall sv:nat, xv:nat & -- Call to op2
         sv <> 0))))
 
 Proof Obligation 2: (Unproved)
@@ -176,7 +176,7 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+      (forall sv:nat, xv:nat & -- Call to op2
         is_nat((1 / sv))))))
 
 Proof Obligation 4: (Unproved)
@@ -220,7 +220,7 @@ Counterexample: xv = 0, sv = 0, a = 11 @PO line #4
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2, could affect sv, xv
+      (forall sv:nat, xv:nat & -- Call to op2
         sv <> 0))))
 ```
 
@@ -246,7 +246,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
   (let sv : nat = (a + 1) in
     ((a > 10) =>
       (let $oldState = mk_Sigma(sv, xv) in
-        (forall sv:nat, xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2, could affect sv, xv
+        (forall sv:nat, xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
           sv <> 0)))))
 ```
 
@@ -319,7 +319,7 @@ Proof Obligation 1: (Unproved)
 op: non-zero obligation in 'DEFAULT' (test.vdm) at line 10:17
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let $oldState = mk_Sigma(sv) in
-    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState, mk_Sigma(sv)) => -- Call to op2, could affect sv, $op2
+    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState, mk_Sigma(sv)) => -- Call to op2
       (let sv : nat = $op2 in
         sv <> 0))))
 ```

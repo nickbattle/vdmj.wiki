@@ -334,8 +334,8 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall DONE_13$:set of nat1, x:nat1, local:nat, sv:nat &
-        ((x in set ({1, ..., a} \ DONE_13$)) and ((sv + local) = a) =>
+      (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
+        (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
           (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
             (sv - 1) >= 0))))))
 
@@ -345,8 +345,8 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall DONE_13$:set of nat1, x:nat1, local:nat, sv:nat &
-        ((x in set ({1, ..., a} \ DONE_13$)) and ((sv + local) = a) =>
+      (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
+        (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
           (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
             (let sv : nat = (sv - 1) in
               (let local : nat = (local + 1) in
