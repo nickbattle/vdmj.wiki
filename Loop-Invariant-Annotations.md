@@ -66,7 +66,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:9
 
 _Hmmm... so as it stands, that PO is trivially true?_
 
-**Right. It's just there to encourage you to create a sensible invariant. It doesn't actually constraint the specification. If we give it to QuickCheck, it says:**
+**Right. It's just there to encourage you to create a sensible invariant. It doesn't actually constrain the specification. If we give it to QuickCheck, it says:**
 
 ```
 > qc 1
@@ -323,7 +323,7 @@ _Ah, I see, so the ones with loop variables are used inside the loop, and those 
 
 _And why are there two extra POs? They look the very similar?_
 
-**If you look closely, you'll see that the last one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case we still know that the invariant is met after the loop, but we don't have the `forall` changing `local` and `sv` because they won't have been changed by the loop.**
+**If you look closely, you'll see that the last one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case we still know that the invariant is met after the loop, but we don't have the `forall <changes>` because nothing will have been changed by the loop.**
 
 _Got it! So does that cover for-loops?_
 
@@ -392,7 +392,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 ```
 **So you'll see there is a variable called `DONE_13$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `DONE_13$` value is the complete set, here `{1, ..., a}`.**
 
-_So... is that variable real? I mean, is it something that actually has a vlue during a simulation?_
+_So... is that variable real? I mean, is it something that actually has a value during a simulation?_
 
 **Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants. So if you step through, perhaps trying to debug your invariant, you can see the `DONE_13$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(DONE_13$))`, assuming `total` should always be the sum of the cases so far.**
 
