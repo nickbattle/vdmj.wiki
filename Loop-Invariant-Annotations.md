@@ -103,6 +103,7 @@ _Disppointing. But I guess this obligation looks provable anyway. Presumably the
 **Very good! Yes, let's look at them all:**
 
 ```
+> pog
 Generated 4 proof obligations:
 
 Proof Obligation 1: (Unproved)
@@ -127,9 +128,10 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall local:nat, sv:nat &
-        (((sv + local) = a) and (sv > 0) =>
-          (sv - 1) >= 0)))))
+      ((sv > 0) =>
+        (forall local:nat, sv:nat &
+          (((sv + local) = a) and (sv > 0) =>
+            (sv - 1) >= 0))))))
 
 Proof Obligation 4: (Unproved)
 check invariant preserved by while body
@@ -137,11 +139,13 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall local:nat, sv:nat &
-        (((sv + local) = a) and (sv > 0) =>
-          (let sv : nat = (sv - 1) in
-            (let local : nat = (local + 1) in
-              ((sv + local) = a))))))))
+      ((sv > 0) =>
+        (forall local:nat, sv:nat &
+          (((sv + local) = a) and (sv > 0) =>
+            (let sv : nat = (sv - 1) in
+              (let local : nat = (local + 1) in
+                ((sv + local) = a)))))))))
+
 ```
 **So you'll notice these are similar to each other. We've looked at PO #1. But PO #2 is for the start of the first while loop iteration. Notice that it includes a `sv > 0 =>` context, because that's the while-loop condition that must be true if the loop happens at all.**
 
@@ -198,19 +202,21 @@ Counterexample: sv = 0, a = 1
 ...
 PO #3, MAYBE in 0.247s
 PO #4, FAILED in 0.001s
-Counterexample: local = 0, sv = 2, a = 0 @PO line #4
+Counterexample: local = 1, sv = 1, a = 1 @PO line #5
 ----
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
-      (forall local:nat, sv:nat &				-- line 4
-        (((sv * local) = a) and (sv > 0) =>
-          (let sv : nat = (sv - 1) in
-            (let local : nat = (local + 1) in
-              ((sv * local) = a))))))))
+      ((sv > 0) =>
+        (forall local:nat, sv:nat &
+          (((sv * local) = a) and (sv > 0) =>
+            (let sv : nat = (sv - 1) in
+              (let local : nat = (local + 1) in
+                ((sv * local) = a)))))))))
 >
 ```
-**So now we have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample is `@PO line #4`?**
+**So now we have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample is `@PO line #5`?**
 
 _Which means...?_
 
