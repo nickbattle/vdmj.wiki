@@ -94,7 +94,24 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
 ```
 **So notice now that the warning comment has gone, and the obligation checks that `sv + local = a` before the loop.**
 
-_Okay, and that seems pretty easily provable?_
+_That's quite neat. But what if I wanted to add normal comments in the spec around that loop too. Would those interfere with the invariant annotation?_
+
+**The only limitation is that annotations must appear at the start of a comment of their own, so only whitespace between the "--" or "/*" and the `@` of the annotation. You can add comments before or after the annotation comment, and even after the annotation itself, like this:**
+
+```
+	-- Comments before are fine
+	-- @LoopInvariant(sv + local = a) and here is fine
+	-- After is fine too
+	while sv > 0 do
+	...
+
+	-- But this annotation would be ignored, @LoopInvariant(sv + local = a)
+	-- because it's not at the start of a comment.
+	while sv > 0 do
+	...
+```
+
+_Okay, thanks. And that invariant obligation we generated seems pretty easily provable?_
 
 **Agreed, though QuickCheck finds it difficult to _disprove_ because it doesn't work symbolically and there are an infinite number of natural numbers for it to consider. So it gives a `MAYBE` result.**
 
