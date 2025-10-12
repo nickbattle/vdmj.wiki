@@ -24,7 +24,7 @@ _Hmmm... that sounds tricky. I mean, simple cases are easy but, in general, that
 
 _Annotate?_
 
-**An annotation is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`. The annotation has to be at the start of the comment like this, though it can be a block or line comment, and things can appear after the invariant in the same comment.**
+**An [annotation](Annotation-Guide.md) is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`. The annotation has to be at the start of the comment like this, though it can be a block or line comment, and things can appear after the invariant in the same comment.**
 
 _You'd better show me again, sorry..._
 
@@ -220,9 +220,9 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 
 _Which means...?_
 
-**Line #4 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the `forall` that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
+**Line #5 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the `forall` that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
 
-_So this is saying that the counterexample was bound at line #4, and those values pass the invariant check and the `sv > 0` check at line 5, and can be modified by the body on lines 6 and 7, but then at the end they don't satisfy the invariant._
+_So this is saying that the counterexample was bound at line #5, and those values pass the invariant check and the `sv > 0` check, and can be modified by the body of the loop, but then at the end they don't satisfy the invariant._
 
 **Precisely. And no wonder, that corrupted invariant is nonsense! But hopefully you can see that an obligation like this might catch a subtle error in the loop invariant, or the loop design.**
 
@@ -284,11 +284,11 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
                   ((sv + local) = a))))))))))
 
 ```
-**So you'll notice that this generates very similar obligations. PO#1 tests the invariant before the loop, PO#2 checks the invariant at the start of the first loop value, when `x=1`, and PO#4 checks that if the loop index is valid and the invariant passes at the start of a loop, then the invariant is true for the next `x` value at the end of the loop, which is the start of the next loop.**
+**So you'll notice that this generates very similar obligations. PO#1 tests the invariant before the loop, PO#2 checks the invariant at the start of the first loop value, when `x = 1`, and PO#4 checks that if the loop index is valid and the invariant passes at the start of a loop, then the invariant is true for the next `x` value at the end of the loop, which is the start of the next loop.**
 
 _What is that `1 <= a` about?_
 
-**That's just to make sure you actually enter the loop. If you pass an `a` value of zero, the loop doesn't actually execute.**
+**That's just to make sure you actually enter the loop, like the `sv > 0` check in the while loop. If you pass an `a` value of zero, the loop doesn't actually execute.**
 
 _Okay, and there were obligations after the loop, those would see the effect of the loop in their context, presumably, as with while loops?_
 
@@ -321,13 +321,13 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
 ```
 Error 6007: At least one @LoopInvariant must be independent of x
 ```
-**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable. Multiple invariants are "anded" together if you declare several like this.**
+**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable(s). Multiple invariants are "anded" together if you declare several like this.**
 
 _Ah, I see, so the ones with loop variables are used inside the loop, and those without are used outside?_
 
 **Almost. Everything is used inside, and those without `x` are used outside.**
 
-_And why are there two extra POs? They look the very similar?_
+_And why are there two extra POs, not just one? They look the very similar?_
 
 **If you look closely, you'll see that the last one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case we still know that the invariant is met after the loop, but we don't have the `forall <changes>` because nothing will have been changed by the loop.**
 
@@ -337,11 +337,11 @@ _Got it! So does that cover for-loops?_
 
 _Sounds spooky!_
 
-**Ha! The point is, if you say, `for all x in set {1, 2, 3} do...`, what order will the loop execute in?**
+**Ha! The point is, if you say, `for all x in set {1, 2, 3} do ...`, what order will the loop execute in?**
 
 _Oh. I've never thought about that. Sets don't have a defined order, so I'm not sure._
 
-**Right, this isn't defined. So for-set loops have to be slightly different. Let's tweak the example yet again:**
+**Right, this isn't defined. So for-set loops have to be slightly different to cover all the possibilities. Let's tweak the example yet again:**
 
 ```
 	-- @LoopInvariant(sv + local = a)
@@ -400,11 +400,11 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 
 _So... is that variable real? I mean, is it something that actually has a value during a simulation?_
 
-**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants. So if you step through, perhaps trying to debug your invariant, you can see the `DONE_13$` value. But you can't just use it in your spec, like any other variable. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(DONE_13$))`, assuming `total` should always be the sum of the cases so far.**
+**Yes and no. It's a ghost, which means it only exists for internal purposes. But the interpreter does add the variable to the runtime environment when it is evaluating loops with invariants. So if you step through, perhaps trying to debug your invariant, you can see the `DONE_13$` value. But you can't just use it in your spec, like other variables. You can use it in the invariant though, meaning "the cases done so far". So you might see something like `-- @LoopInvariant(total = sum(DONE_13$))`, assuming `total` should always be the sum of the cases so far.**
 
 _Why the 13 on the end? Is that just a random thing?_
 
-**It just means the loop it relates to starts on line 13. So if you have nested loops, the variables are distinct. But you can change the name of the ghost for any loop by adding an extra argument, like `-- @LoopInvariant(total = sum(SO_FAR), SO_FAR)`. If you have an invariant that reasons about the ghost, it's sensible to rename it because the "_13" line number may change as you edit the spec!**
+**It just means the loop it relates to starts on line 13. So if you have nested loops, the variables are distinct. But you can change the name of the ghost for any loop by adding an extra argument, like `-- @LoopInvariant(total = sum(SO_FAR), SO_FAR)`. If you have an invariant that reasons about the ghost, it's sensible to rename it because the "_13$" line number may change as you edit the spec!**
 
 _Okay. You mentioned the runtime environment. Does that mean loop invariants are checked at runtime?_
 
@@ -434,11 +434,11 @@ _You don't bother with for-loops?_
 
 _Ah yes, of course. But while-loops are different?_
 
-**They can loop forever in principle. So if you _don't want that to happen_, you can define a `@LoopMeasure` which is an expression whose value should be a natural number that decreases towards zero.**
+**Yes, they can loop forever in principle. So if you _don't want that to happen_, you can define a `@LoopMeasure` which is an expression whose value should be a natural number that decreases towards zero. In the literature these are sometimes called "loop variants".**
 
 _Just like function measures._
 
-**Yes, it's a similar idea, but here used to prove termination of a loop rather than termination of a recursive function invocation. So in our original while-loop example, the variable `sv` would be a valid measure of the loop, because it decreases with each loop iteration, stopping at zero.**
+**Yes, it's a similar idea, but here used to prove termination of a loop rather than termination of a recursive function invocation. So in our original while-loop example, the variable `sv` would be a valid measure of the loop, because it decreases with each loop iteration, stopping at zero. But in general a measure can be an arbitrary expression, and can call helper functions.**
 
 _So what happens if we add that @LoopMeasure annotation?_
 
