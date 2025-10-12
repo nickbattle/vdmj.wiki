@@ -24,7 +24,7 @@ _Hmmm... that sounds tricky. I mean, simple cases are easy but, in general, that
 
 _Annotate?_
 
-**An [annotation](Annotation-Guide.md) is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`. The annotation has to be at the start of the comment like this, though it can be a block or line comment, and things can appear after the invariant in the same comment.**
+**An [annotation](Annotation-Guide) is just a comment that you add to the specification before the loop, with a special syntax. In this case it's something like `-- @LoopInvariant(a + b = c)`. The annotation has to be at the start of the comment like this, though it can be a block or line comment, and things can appear after the invariant in the same comment.**
 
 _You'd better show me again, sorry..._
 
@@ -378,7 +378,8 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
     (let sv : nat = a in
       (({1, ..., a} <> {}) =>
         (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
-          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
+          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$)))
+		     and ((sv + local) = a) =>
             (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
               (sv - 1) >= 0)))))))
 
@@ -390,7 +391,8 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
     (let sv : nat = a in
       (({1, ..., a} <> {}) =>
         (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
-          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
+          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$)))
+		     and ((sv + local) = a) =>
             (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
               (let sv : nat = (sv - 1) in
                 (let local : nat = (local + 1) in
