@@ -96,7 +96,7 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
 
 _That's quite neat. But what if I wanted to add normal comments in the spec around that loop too. Would those interfere with the invariant annotation?_
 
-**The only limitation is that annotations must appear at the start of a comment of their own, so only whitespace between the "--" or "/*" and the `@` of the annotation. You can add comments before or after the annotation comment, and even after the annotation itself, like this:**
+**The only limitation is that annotations must appear at the start of a comment of their own, so only whitespace between the `--` or `/*` and the `@` of the annotation. You can add comments before or after the annotation comment, and even after the annotation itself, like this:**
 
 ```
 	-- Comments before are fine
