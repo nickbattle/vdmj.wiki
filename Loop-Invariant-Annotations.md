@@ -256,19 +256,11 @@ _Right, I get the idea. So that's how we handle while-loops. Are the various for
 		)
 
 > pog
-Generated 4 proof obligations:
+Generated 3 proof obligations:
 
 Proof Obligation 1: (Unproved)
 check invariant before for-loop
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (let local : nat = 0 in
-    (let sv : nat = a in
-      ((sv + local) = a))))
-
-Proof Obligation 2: (Unproved)
-check invariant for first for-loop
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 13:38
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
@@ -276,8 +268,8 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
         (let x : nat1 = 1 in
           ((sv + local) = a))))))
 
-Proof Obligation 3: (Unproved)
-op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
+Proof Obligation 2: (Unproved)
+op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:22
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
@@ -286,9 +278,9 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
           (((x >= 1) and (x <= a)) and ((sv + local) = a) =>
             (sv - 1) >= 0))))))
 
-Proof Obligation 4: (Unproved)
+Proof Obligation 3: (Unproved)
 invariant preservation for next for-loop
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 15:9
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
@@ -299,9 +291,8 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
               (let local : nat = (local + 1) in
                 (let x : nat1 = (x + 1) in
                   ((sv + local) = a))))))))))
-
 ```
-**So you'll notice that this generates very similar obligations. PO#1 tests the invariant before the loop, PO#2 checks the invariant at the start of the first loop value, when `x = 1`, and PO#4 checks that if the loop index is valid and the invariant passes at the start of a loop, then the invariant is true for the next `x` value at the end of the loop, which is the start of the next loop.**
+**So you'll notice that this generates very similar obligations. PO#1 tests the invariant of the first loop value, when `x = 1`, PO#2 is a subtype as before, and PO#3 checks that if the loop index is valid and the invariant passes at the start of a loop, then the invariant is true for the `x+1` value at the end of the loop, which is the start of the next loop.**
 
 _What is that `1 <= a` about?_
 
@@ -312,41 +303,32 @@ _Okay, and there were obligations after the loop, those would see the effect of 
 **That's right. Let's try adding `let z = 1/sv in skip` after the loop. That does nothing, but lets us see what is in the context at that point:**
 
 ```
-Proof Obligation 5: (Unproved)
-op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
+Proof Obligation 4: (Unproved)
+op: non-zero obligation in 'DEFAULT' (test.vdm) at line 20:18
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
       ((1 <= a) =>
         (forall local:nat, sv:nat &
-          (((sv + local) = a) =>
-            sv <> 0))))))
+          (let x : nat1 = (a + 1) in
+            (((sv + local) = a) =>
+              sv <> 0)))))))
 
-Proof Obligation 6: (Unproved)
-op: non-zero obligation in 'DEFAULT' (test.vdm) at line 19:18
+Proof Obligation 5: (Unproved)
+op: non-zero obligation in 'DEFAULT' (test.vdm) at line 20:18
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
       ((1 > a) =>
-        (-- Did not enter loop at 13:9
-          (((sv + local) = a) =>
-            sv <> 0))))))
+        (-- Did not enter loop at 14:9
+          sv <> 0)))))
 ```
 
-**So you can see that these extra POs include the invariant, but they don't reason about the loop variable (which is out of scope now). If the invariant had used `x`, then you would get an error message, saying:**
-
-```
-Error 6007: At least one @LoopInvariant must be independent of x
-```
-**You are allowed to define multiple `@LoopInvariant` clauses for a loop, but with for-loops at least one of them must be independent of the loop variable(s). Multiple invariants are "anded" together if you declare several like this.**
-
-_Ah, I see, so the ones with loop variables are used inside the loop, and those without are used outside?_
-
-**Almost. Everything is used inside, and those without `x` are used outside.**
+**So you can see that the first extra POs include the invariant, but the `x` value is one beyond the end, because the loop has terminated.**
 
 _And why are there two extra POs, not just one? They look the very similar?_
 
-**If you look closely, you'll see that the last one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case we still know that the invariant is met after the loop, but we don't have the `forall <changes>` because nothing will have been changed by the loop.**
+**If you look closely, you'll see that the second one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case, we know that the loop had no effect. So we don't have the `forall <changes>` or the `x+1` value to test. The path just drops straight to the `sv <> 0` test.**
 
 _Got it! So does that cover for-loops?_
 
@@ -366,7 +348,7 @@ _Oh. I've never thought about that. Sets don't have a defined order, so I'm not 
 	...
 
 > pog
-Generated 4 proof obligations:
+Generated 3 proof obligations:
 
 Proof Obligation 1: (Unproved)
 check invariant before for-loop
@@ -378,29 +360,16 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
         ((sv + local) = a)))))
 
 Proof Obligation 2: (Unproved)
-check invariant for first for-loop
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (let local : nat = 0 in
-    (let sv : nat = a in
-      (({1, ..., a} <> {}) =>
-        (forall x in set {1, ..., a} &
-          (let DONE_13$ : set of nat1 = {x} in
-            ((sv + local) = a)))))))
-
-Proof Obligation 3: (Unproved)
 op: subtype obligation in 'DEFAULT' (test.vdm) at line 15:22
 (forall a:nat, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
       (({1, ..., a} <> {}) =>
         (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
-          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$)))
-		     and ((sv + local) = a) =>
-            (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
-              (sv - 1) >= 0)))))))
+          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
+            (sv - 1) >= 0))))))
 
-Proof Obligation 4: (Unproved)
+Proof Obligation 3: (Unproved)
 invariant preservation for next for-loop
 op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
 (forall a:nat, mk_Sigma(sv):Sigma &
@@ -408,11 +377,10 @@ op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
     (let sv : nat = a in
       (({1, ..., a} <> {}) =>
         (forall x:nat1, local:nat, sv:nat, DONE_13$:set of nat1 &
-          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$)))
-		     and ((sv + local) = a) =>
-            (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
-              (let sv : nat = (sv - 1) in
-                (let local : nat = (local + 1) in
+          (((DONE_13$ psubset {1, ..., a}) and (x in set ({1, ..., a} \ DONE_13$))) and ((sv + local) = a) =>
+            (let sv : nat = (sv - 1) in
+              (let local : nat = (local + 1) in
+                (let DONE_13$ : set of nat1 = (DONE_13$ union {x}) in
                   ((sv + local) = a))))))))))
 ```
 **So you'll see there is a variable called `DONE_13$` being used? It starts as the empty set, and then accumulates values as each member of the loop set is chosen. That variable is in scope for the invariant, so it can reason about "what has been done so far". And finally, of course, after the loop the `DONE_13$` value is the complete set, here `{1, ..., a}`.**
