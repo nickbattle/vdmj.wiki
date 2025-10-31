@@ -298,6 +298,10 @@ _What is that `1 <= a` about?_
 
 **That's just to make sure you actually enter the loop, like the `sv > 0` check in the while loop. If you pass an `a` value of zero, the loop doesn't actually execute.**
 
+_So there isn't really a PO before the loop, as with the while-loop? I mean, PO#1 is really the first loop case?_
+
+**It makes more sense if you think of unwinding the `for` loop into a `while` loop. You would declare a loop variable `dcl x:nat := 1;` and then you would perform a `while` loop that runs while `x <= a` and increments `x := x + 1` at the end. So the "before" case is before the while loop, which is when `x=1`. See?**
+
 _Okay, and there were obligations after the loop, those would see the effect of the loop in their context, presumably, as with while loops?_
 
 **That's right. Let's try adding `let z = 1/sv in skip` after the loop. That does nothing, but lets us see what is in the context at that point:**
@@ -315,20 +319,21 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 20:18
               sv <> 0)))))))
 
 Proof Obligation 5: (Unproved)
-op: non-zero obligation in 'DEFAULT' (test.vdm) at line 20:18
-(forall a:nat, mk_Sigma(sv):Sigma &
+op: non-zero obligation in 'DEFAULT' (test.vdm) at line 79:18
+(forall a:nat1, mk_Sigma(sv):Sigma &
   (let local : nat = 0 in
     (let sv : nat = a in
       ((1 > a) =>
-        (-- Did not enter loop at 14:9
-          sv <> 0)))))
+        (-- Did not enter loop at 13:9
+          (((local + sv) = a) =>
+            sv <> 0))))))
 ```
 
 **So you can see that the first extra POs include the invariant, but the `x` value is one beyond the end, because the loop has terminated.**
 
 _And why are there two extra POs, not just one? They look the very similar?_
 
-**If you look closely, you'll see that the second one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case, we know that the loop had no effect. So we don't have the `forall <changes>` or the `x+1` value to test. The path just drops straight to the `sv <> 0` test.**
+**If you look closely, you'll see that the second one has a different `1 > a` test? That means "if the loop is not entered", and you see the comment too. So in that case, we know that the loop had no effect. So we don't have the `forall <changes>`. The path just drops straight to the `sv <> 0` test, though the invariant still holds, because it held before the loop.**
 
 _Got it! So does that cover for-loops?_
 
