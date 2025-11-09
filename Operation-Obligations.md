@@ -196,19 +196,19 @@ _Strange. I was expecting something on the operation call?_
 
 **No. The `op2` call has no obligation placed on it -- no precondition or argument type requirements, say. So the call influences the context, but does not cause obligations itself in this case. Similarly, `op2` has nothing controversial within it. So everything happens at that return statement in `op`.**
 
-_Okay. So for POs #1 and #3, it just says the `xv` variables could change?_
+_Okay. So for POs #1 and #3, it just says the `xv` variable could change?_
 
-**Right. That's because `op2` clearly changes `xv`, even though there is no `post` or `ext` clause or `pure` qualifier.**
+**Right. That's because `op2` clearly changes `xv`, even though there is no `post` or `ext` clause or `pure` qualifier to tell us what the operation does.**
 
 _And we know it only updates `xv`?_
 
-**By analysing the body, yes. In more complex cases, it looks at any operation calls that `op2` makes, and considers their updates and so on transitively across the specification. An `ext` clause really ought to specify that, but we calculate it anyway.**
+**By analysing the body, yes. In more complex cases, we can look at any operation calls that `op2` makes, and considers their updates and so on transitively across the specification. An `ext` clause really ought to specify that, but we calculate it anyway.**
 
 _But we don't know much about how `xv` changes?_
 
 **That's true. Since there is no postcondition, all we know is that `xv` can change, which may mean that obligations following the call are harder to discharge.**
 
-_Okay. So what should we do?_
+_Okay. So what should we do to fix that?_
 
 **We can add a `post` clause to `op2` to make it more explicit.**
 
@@ -232,7 +232,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
           sv <> 0)))))
 ```
 
-**So you see we don't know what the `post_op2` does, but we know that sv is not changed, and we have saved the "old" state, before the call, to pass to the `post_op`, along with whatever new state the update to `xv` produces.**
+**So the PO doesn't know what the `post_op2` does, but we know that sv is not changed, and we have saved the "old" state, before the call, to pass to the `post_op2`, along with whatever new state the update to `xv` produces.**
 
 _And what does `qc` make of that?_
 
@@ -246,7 +246,7 @@ PO #1, MAYBE in 0.039s
 
 _Well, at least it didn't find any problems._
 
-**Exactly. So we have improved the postcondition of `op2`, which has given the obligation more to work with by calling `post_op2`, but it still looks as though the specification is okay.**
+**Exactly. We have improved the postcondition of `op2`, which has given the obligation more to work with by calling `post_op2`, but it still looks as though the specification may be okay.**
 
 _And the PO context doesn't say exactly what the operation does?_
 
@@ -270,7 +270,7 @@ _One last thing...?_
 
 _What happens if operations return values, as well as updating state?_
 
-**Ah yes, thanks for the reminder. Okay, so let's tweak our example lightly and just update a state variable via an operation call that returns a value, rather than the operation updating it:**
+**Ah yes, thanks for the reminder. Okay, so let's tweak our example lightly and update a state variable via an operation call that returns a value, rather than the operation updating it:**
 
 ```
 state Sigma of
@@ -289,7 +289,7 @@ operations
 	post r > a;
 ```
 
-**So we update `sv` with the return value of `op2`. As defined, `op2` could also change the state, but we set `sv` to the return value after the call anyway. The important PO looks like this:**
+**So we update `sv` with the return value of `op2`. As defined, `op2` could also change the state because it is implicit and has no `ext` clause, but we set `sv` to the return value after the call anyway. The important PO looks like this:**
 
 ```
 Proof Obligation 1: (Unproved)
@@ -303,11 +303,11 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 10:17
 
 _So... what's that `$op2`?_
 
-**That's the return value from `op2`. So that is included in the "possible changes" as a result of calling `op2`, and we know that it must take a `nat` value. But you see that it is immediately used to update `sv` before the final obligation.**
+**That's the return value from `op2`. So that is now included in the "possible changes" as a result of calling `op2`, and we know that it must be a `nat` value. But you see that it is immediately used to update `sv` before the final test of `sv`.**
 
 _Ah yes, so that "dollar value" is a temporary copy of the result, before it is used to update `sv`. And presumably, since the postcondition says that it must be greater than the `a` value passed in, the `post_op2` call will enforce that?_
 
-**Yes! So sv will be greater than `a + 1`, and since `a` is a `nat`, that must not be zero. So `qc` can't break it:**
+**Yes! So `sv` will be greater than `a + 1`, and since `a` is a `nat`, that must not be zero. So `qc` can't break it:**
 
 ```
 > qc 1
@@ -317,6 +317,6 @@ PO #1, MAYBE in 0.589s
 
 _Good! And I suppose this extends to other cases?_
 
-**Yes, you can call multiple operations in an expression, or pass operation values to other operations and so on. The POs get a little more complicated, but you can try them for yourself. The important thing is the principle: the PO quantifies over the "ambiguity" and then qualifies the possibilities with some sort of constraint. That's an important idea and we'll come across the same thing when we look at loops.**
+**Yes, you can call multiple operations in an expression, or pass operation values to other operations and so on. The POs get a little more complicated, but you can try them for yourself. The important thing is the principle: the PO quantifies over the "ambiguity" and then qualifies the possibilities with some sort of constraint. That's an important idea and we'll come across the same thing when we look at loop obligations.**
 
 _Okay, let's go [there next](Loop-Invariant-Annotations)_
