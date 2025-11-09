@@ -115,7 +115,7 @@ _Okay, but before we dive into that, what happens when an operation calls anothe
 
 _Though they don't complicate the path. I mean, they're lot loopy or branching._
 
-**Yes, unless they throw exceptions. But that's still something we can't deal with in the operation POG. The branching is too difficult to deal with naively.**
+**That's right, unless they throw exceptions. But that's still something we can't deal with in the operation POG. The branching is too difficult to deal with naively.**
 
 _Okay, so we'll keep it simple. So what happens?_
 
@@ -160,7 +160,7 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2
+      (forall xv:nat & -- Call to op2
         sv <> 0))))
 
 Proof Obligation 2: (Unproved)
@@ -176,7 +176,7 @@ op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2
+      (forall xv:nat & -- Call to op2
         is_nat((1 / sv))))))
 
 Proof Obligation 4: (Unproved)
@@ -196,39 +196,21 @@ _Strange. I was expecting something on the operation call?_
 
 **No. The `op2` call has no obligation placed on it -- no precondition or argument type requirements, say. So the call influences the context, but does not cause obligations itself in this case. Similarly, `op2` has nothing controversial within it. So everything happens at that return statement in `op`.**
 
-_Okay. So for POs #1 and #3, it just says the two state variables could change?_
+_Okay. So for POs #1 and #3, it just says the `xv` variables could change?_
 
-**Right. That's because `op2` says nothing about what it does. There is no `post` or `ext` clause or `pure` qualifier. As declared, it can do anything it likes to the state.**
+**Right. That's because `op2` clearly changes `xv`, even though there is no `post` or `ext` clause or `pure` qualifier.**
 
-_But we can see it only updates `xv`?_
+_And we know it only updates `xv`?_
 
-**By reading the body, yes. And we may be able to do that as the POG gets more sophsiticated. But for now, we depend on the operation declaration to state what it does. If there is no post/ext/pure, we assume it can do anything.**
+**By analysing the body, yes. In more complex cases, it looks at any operation calls that `op2` makes, and considers their updates and so on transitively across the specification. An `ext` clause really ought to specify that, but we calculate it anyway.**
 
-_So we might think it could set `sv` to zero? Even though we know it can't?_
+_But we don't know much about how `xv` changes?_
 
-**At the moment, yes. Remember, this is an incremental improvement from an earlier POG that marked all the variables as "ambiguous". So the forall quantifier is better, because it will highlight cases where state changes can produce undefined results, like setting `sv` to zero.**
-
-_Does `qc` catch that case then?_
-
-**Let's try:**
-
-```
-> qc 1
-PO #1, FAILED in 0.046s
-Counterexample: xv = 0, sv = 0, a = 11 @PO line #4
-----
-(forall a:nat, mk_Sigma(sv, xv):Sigma &
-  (let sv : nat = (a + 1) in
-    ((a > 10) =>
-      (forall sv:nat, xv:nat & -- Call to op2
-        sv <> 0))))
-```
-
-**Yes it does :-)**
+**That's true. Since there is no postcondition, all we know is that `xv` can change, which may mean that obligations following the call are harder to discharge.**
 
 _Okay. So what should we do?_
 
-**So this is telling us that callers of `op2` can't decide what it will do, and there is at least one case where setting `sv` to zero would cause problems. So we can add a `post` or `ext` clause to `op2` to make it more explicit.**
+**We can add a `post` clause to `op2` to make it more explicit.**
 
 ```
 	op2: nat ==> ()
@@ -245,47 +227,42 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (let $oldState = mk_Sigma(sv, xv) in
-        (forall sv:nat, xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
+      (let $oldState0 = mk_Sigma(sv, xv) in
+        (forall xv:nat & post_op2((a + 1), $oldState0, mk_Sigma(sv, xv)) => -- Call to op2
           sv <> 0)))))
 ```
 
-**So you see the comment doesn't know what the `post_op2` does, but we know that sv is not changed, and we have saved the "old" state, before the call, to pass to the `post_op`, along with whatever new state the updates to `sv` and `xv` produce.**
+**So you see we don't know what the `post_op2` does, but we know that sv is not changed, and we have saved the "old" state, before the call, to pass to the `post_op`, along with whatever new state the update to `xv` produces.**
 
-_And what does `qc` make of that now?_
+_And what does `qc` make of that?_
 
 **It says:**
 
 ```
 > qc 1
-PO #1, MAYBE in 0.795s
+PO #1, MAYBE in 0.039s
 > 
 ```
 
-_Ah, MAYBE again! So it's not saying it's definitely okay, but it can't find any holes in it now?_
+_Well, at least it didn't find any problems._
 
-**Exactly. So we have improved the postcondition of `op2` to make it safer for other operations to call it.**
+**Exactly. So we have improved the postcondition of `op2`, which has given the obligation more to work with by calling `post_op2`, but it still looks as though the specification is okay.**
 
 _And the PO context doesn't say exactly what the operation does?_
 
-**Well, it considers all of the possibilities (the `forall`), qualified by the postcondition (the call of `post_op`). If the postcondition was very explicit, there might only be one value that `xv` could have -- `sv + a`. In fact it would be simpler in a way to declare `op2` as an implicit operation defined only by its postcondition, at least while we are designing the model. The postcondition is still useful, and entirely defines what the operation does. This is the design approach in the original VDM method, in fact. All operations start as implicit definitions, only becoming concrete as the modelling progresses.**
+**It considers all of the possibilities (the `forall`), qualified by the postcondition (the call of `post_op2`). If the postcondition was very explicit, there might only be one value that `xv` could have -- `sv + a`. In fact it would be simpler in a way to declare `op2` as an implicit operation defined only by its postcondition, at least while we are designing the model. The postcondition is still useful, and entirely defines what the operation does. This is the design approach in the original VDM method, in fact. All operations start as implicit definitions, only becoming concrete as the modelling progresses.**
 
 ```
 	op2(a : nat)
-	post sv = sv~ and xv = sv~ + a;
+	ext wr xv rd sv     -- xv is updated; sv is only read
+	post xv = sv + a;
 ```
 
-**The obligation you get is exactly the same, because it is being accessed via `post_op`. And `qc` can still analyse the obligation, because although `op2` is implicit, it is not being explicitly called from the PO.**
-
-```
-> qc 1
-PO #1, MAYBE in 0.807s
->
-```
+**The obligation you get is exactly the same, because it is being accessed via `post_op2`. And `qc` can still analyse the obligation, because although `op2` is implicit, it is not being explicitly called from the PO.**
 
 _Ah! I see! I always wondered why implicit operations existed. That make a lot more sense now._
 
-**Good! And I'll let you know if and when we improve the POG to analyse operation bodies to determine what state effects they have. It may sound trivial in cases like our example, but when operations call other operations, and when operation update state in nested loops, it can be a lot harder to work out.**
+**Good!**
 
 _One last thing...?_
 
@@ -312,29 +289,29 @@ operations
 	post r > a;
 ```
 
-**So we update `sv` with the return value of `op2`. As far as we know, `op2` could also try to change state, but we set `sv` to the return value anyway. The important PO looks like this:**
+**So we update `sv` with the return value of `op2`. As defined, `op2` could also change the state, but we set `sv` to the return value after the call anyway. The important PO looks like this:**
 
 ```
 Proof Obligation 1: (Unproved)
 op: non-zero obligation in 'DEFAULT' (test.vdm) at line 10:17
 (forall a:nat, mk_Sigma(sv):Sigma &
-  (let $oldState = mk_Sigma(sv) in
-    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState, mk_Sigma(sv)) => -- Call to op2
+  (let $oldState0 = mk_Sigma(sv) in
+    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState0, mk_Sigma(sv)) => -- Call to op2
       (let sv : nat = $op2 in
         sv <> 0))))
 ```
 
 _So... what's that `$op2`?_
 
-**That's the return value from `op2`. So that is included in the "possible state changes" as a result of calling `op2`, and we know that it must take a `nat` value. But you see that it is immediately used to update `sv` before the final obligation.**
+**That's the return value from `op2`. So that is included in the "possible changes" as a result of calling `op2`, and we know that it must take a `nat` value. But you see that it is immediately used to update `sv` before the final obligation.**
 
-_Ah yes, so that "dollar value" is a temporary copy of the result, before it is used to update `sv`. And presumably, since the postcondition says that it must be greater than the `a` value passed in, the `post_op` call will enforce that?_
+_Ah yes, so that "dollar value" is a temporary copy of the result, before it is used to update `sv`. And presumably, since the postcondition says that it must be greater than the `a` value passed in, the `post_op2` call will enforce that?_
 
 **Yes! So sv will be greater than `a + 1`, and since `a` is a `nat`, that must not be zero. So `qc` can't break it:**
 
 ```
 > qc 1
-PO #1, MAYBE in 1.229s
+PO #1, MAYBE in 0.589s
 > 
 ```
 
