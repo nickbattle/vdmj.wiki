@@ -264,7 +264,7 @@ _Ah! I see! I always wondered why implicit operations existed. That make a lot m
 
 **Good!**
 
-_One last thing...?_
+_One more thing...?_
 
 **Go on.**
 
@@ -319,4 +319,53 @@ _Good! And I suppose this extends to other cases?_
 
 **Yes, you can call multiple operations in an expression, or pass operation values to other operations and so on. The POs get a little more complicated, but you can try them for yourself. The important thing is the principle: the PO quantifies over the "ambiguity" and then qualifies the possibilities with some sort of constraint. That's an important idea and we'll come across the same thing when we look at loop obligations.**
 
-_Okay, let's go [there next](Loop-Invariant-Annotations)_
+_Okay, but one last thing before we do that...?_
+
+**What's that?**
+
+_What happens when operations recurse? I mean, when functions recurse, we can add measures and that produces POs. So is it the same for recursive operations?_
+
+**Almost yes, but it's slightly different. One big difference with operations is that they don't necessarily have to terminate, whereas functions do. So you can optionally add something to verify that a recursive operation does stop recursing, but if you choose not to that isn't an error (or even a warning).**
+
+_Okay. So do you add a "measure" clause, like functions?_
+
+**No, you use a different annotation, `@OperationMeasure`, applied to the operation definition, like this:**
+
+```
+	-- @OperationMeasure(a)
+	fac: nat ==> nat
+	fac(a) ==
+		if a = 1
+		then return 1
+		else return a * fac(a-1);
+```
+
+**The expression in brackets after the annotation is like the expression after a `measure` clause -- that is, the value of the expression must decreate for every recursive call. You can reason about parameters to the operation, and state data.**
+
+_Why not just have a `measure` clause on operations as well as functions?_
+
+**We thought about it. It would be possible, though it's a more invasive (grammar) change than an annotation. Plus operation measures aren't quite the same as function measures, since operations are allowed to loop infinitely. So measures for operations are doing something subtly different, possibly testing system state, for example.**
+
+_So what do the POs look like?_
+
+**You get one PO for every recursive path through the operation body. In this case there is only one:**
+
+```
+Proof Obligation 1: (Unproved)
+fac: recursive operation obligation in 'DEFAULT' (test.vdm) at line 2:9
+(forall a:nat &
+  (let MEASURE_3$ : nat = a in      -- The start value of parameter "a"
+    (not (a = 1) =>
+      (let a : nat = (a - 1) in
+        MEASURE_3$ > a))))          -- At the recusive call, the new "a" parameter should be less
+```
+
+**So hopefully you can see this calculates the measure expression at the start and saves the value in a ghost variable called "MEASURE_3$" (the _3 is the line number of the definition). Then the path through the operation updates the argument "a" to be `a - 1` as it would be passed down to the next recursive level. And finally, the value of the measure expression should be less than that at the start.**
+
+_And you would get an obligation for each path through the operation?_
+
+**For each path that leads to a recursive call, yes. This example only has one recursive point though. In general, as with functions, recursion in operations can be more complex, involving mutual recursion or recursive cycles. But currently the POG only handles direct recursion, like this example.**
+
+_Okay, is that everything about operations?_
+
+**For now, yes!**
