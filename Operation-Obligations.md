@@ -366,6 +366,8 @@ _And you would get an obligation for each path through the operation?_
 
 **For each path that leads to a recursive call, yes. This example only has one recursive point though. In general, as with functions, recursion in operations can be more complex, involving mutual recursion or recursive cycles. But currently the POG only handles direct recursion, like this example.**
 
-_Okay, is that everything about operations?_
+_So is that everything for operations?_
 
-**For now, yes!**
+**For now, yes. Do you want to look at loops next?**
+
+_Okay, let's go [there next](Loop-Invariant-Annotations)._
