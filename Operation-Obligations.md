@@ -340,7 +340,7 @@ _Okay. So do you add a "measure" clause, like functions?_
 		else return a * fac(a-1);
 ```
 
-**The expression in brackets after the annotation is like the expression after a `measure` clause -- that is, the value of the expression must decreate for every recursive call. You can reason about parameters to the operation, and state data.**
+**The expression in brackets after the annotation is like the expression after a `measure` clause -- that is, the value of the expression must decrease for every recursive call. You can reason about parameters to the operation, and state data.**
 
 _Why not just have a `measure` clause on operations as well as functions?_
 
