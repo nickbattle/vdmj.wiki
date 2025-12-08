@@ -352,15 +352,14 @@ _So what do the POs look like?_
 
 ```
 Proof Obligation 1: (Unproved)
-fac: recursive operation obligation in 'DEFAULT' (test.vdm) at line 2:9
+fac: recursive operation obligation in 'DEFAULT' (test.vdm) at line 7:25
 (forall a:nat &
-  (let MEASURE_3$ : nat = a in      -- The start value of parameter "a"
+  (let MEASURE_3$ : nat = a in             -- Calculate the current measure at the start
     (not (a = 1) =>
-      (let a : nat = (a - 1) in
-        MEASURE_3$ > a))))          -- At the recusive call, the new "a" parameter should be less
+      MEASURE_3$ > measure_fac(a - 1))))   -- At the recusive call, the new measure should be less
 ```
 
-**So hopefully you can see this calculates the measure expression at the start and saves the value in a ghost variable called "MEASURE_3$" (the _3 is the line number of the definition). Then the path through the operation updates the argument "a" to be `a - 1` as it would be passed down to the next recursive level. And finally, the value of the measure expression should be less than that at the start.**
+**So hopefully you can see this calculates the measure expression at the start and saves the value in a ghost variable called "MEASURE_3$" (the _3 is the line number of the definition). Then the path through the operation calculate the measure with `a - 1` as it would be passed down to the next recursive level. And finally, the value of the new measure expression should be less than that at the start.**
 
 _And you would get an obligation for each path through the operation?_
 
