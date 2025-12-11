@@ -44,9 +44,17 @@ _And the "fixed" and "random" strategies do that by...?_
 
 **By choosing fixed or random values for the basic types, like numbers and booleans and characters, and then composing those together to make larger types, like records, sets, sequences, maps and so on.**
 
+_And that actually finds counterexamples? Just trying fixed values or random ones? I'm surprised, to be honest!_
+
+**Well, our experience is that it does find counterexamples quite well. It may be that it tends to find very simple ones and perhaps more complex situations, where a counterexample requires particular values for many variables, would not be found. On the other hand, there is a large class of stupid mistakes that everyone makes, and these often involve simple things, like forgetting that a value can be zero or negative or empty etc. These things get caught by very simple strategies.**
+
+_But it does catch "real" problems too, right? This isn't just a toy?_
+
+**Yes, it has caught several subtle errors in specifications -- so subtle that we have to work quite hard to figure out what is actually wrong. Some of the strategies take a much more creative approach to finding counterexamples, so perhaps that helps.**
+
 _Okay, so what does the "search" strategy do differently?_
 
-**It takes a very different approach. Instead of generating lots of values for each `forall` binding, it searches the body of the PO expression, looking for boolean checks that it _might_ be able to violate. So if the PO has `x <> 0` somewhere, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
+**It takes a very different approach. Instead of generating lots of values for each `forall` binding, it searches the body of the PO expression, looking for boolean checks that it _might_ be able to violate. So if the PO has `x <> 0` somewhere, and `x` is a binding that it can give values for, it will try setting `x` to zero, naively. There are a dozen or more of these cases that it can violate easily, without complex analysis.**
 
 _And those values just get added to some collection?_
 
@@ -56,9 +64,13 @@ _Okay. What about "finite"?_
 
 **That one works for finite types -- like `set of bool` or `<A>|<B>|<C>` that have a finite number of values. In these cases, if the type is small enough, we can enumerate all of the possible values, rather than selecting just a few as the other strategies do.**
 
-_Is the "trivial" strategy as trivial as it sounds?_
+_So that obviously sounds good, but you're saying it helps find counterexamples?_
 
-**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because specs often guard against `<something>` before doing something that requires that to be true. So the POs reflect that, but these are "trivially true". We saw an example of this earlier.**
+**More than that. If the input variables are all finite types, and they are not too large, the finite strategy can generate every combination of every possible value. If none of them produce counterexamples, the PO is probably provable. That's very useful to know! So a atrategy can indicate this when it has finished its processing.**
+
+_Okay. Is the "trivial" strategy as trivial as it sounds?_
+
+**Pretty much, yes. This strategy takes advantage of the fact that some POs have a simple structure like `<something> => <something>`. You get this because specs often guard against `<something>` before doing something that requires that to be true. So the POs reflect that, but these are "trivially true".**
 
 _And "direct"?_
 
@@ -66,7 +78,7 @@ _And "direct"?_
 
 _Umm... you'd better give me an example._
 
-**Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is sometimes possible to prove that obligation, but it is also possible to directly show that the body of the function is a total function -- because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result of the given type.**
+**Well, for example, total function obligations are trying to verify that functions declared to be total genuinely produce a result of the right type for every possible argument value. So the PO says, "for all arguments, applying the function with those argument produces a value of the right type". It is sometimes possible to prove that obligation, but it is also possible to directly show that the body of the function is a total function -- because it is comprised entirely of total operators and returns a well defined type, so it will always produce a result of the given type.**
 
 _Okay, I see. So what do the extra strategy options do, like `-fixed:size`?_
 
