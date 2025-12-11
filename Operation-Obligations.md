@@ -411,6 +411,19 @@ _So what do measures do in mutual recursion cases like this?_
 
 **It's the same as with functions. If the call sequence is A, B, A, B etc, then the measure between every A-B call and every B-A call must be decreasing. Think of it as a cycle of calls, where each step has a decreasing measure. Direct recursion is then just a special case of a function or operation calling itself as a decreasing cycle of one. So in our simple case above, the argument passed to each operation is a valid measure, because it always decreases.**
 
+_And if I didn't add these measure?_
+
+**You would get warnings that describe the cycles detected. For our example:**
+
+```
+Warning 5013: Mutually recursive cycle has no measure in 'A' (test.vdm) at line 12:5
+Cycle: [A`fac, B`fac, A`fac]
+Warning 5013: Mutually recursive cycle has no measure in 'B' (test.vdm) at line 32:5
+Cycle: [B`fac, A`fac, B`fac]
+```
+
+**Notice that the same cycle is reported from the two "ends" -- in general, you would have a warning for each call step on the cycle, referring to the others.**
+
 _Phew! So is that everything for operations?_
 
 **For now, yes. Do you want to look at loops next?**
