@@ -363,9 +363,51 @@ fac: recursive operation obligation in 'DEFAULT' (test.vdm) at line 7:25
 
 _And you would get an obligation for each path through the operation?_
 
-**For each path that leads to a recursive call, yes. This example only has one recursive point though. In general, as with functions, recursion in operations can be more complex, involving mutual recursion or recursive cycles. But currently the POG only handles direct recursion, like this example.**
+**For each path that leads to a recursive call, yes. This example only has one recursive point though. In general, as with functions, recursion in operations can be more complex, involving mutual recursion or recursive cycles. For example, if the `fac` example mutally calls a similar operation in another module, which just calls back to the first one, the POs could look like this:**
 
-_So is that everything for operations?_
+```
+module A
+...
+	if a = 1
+	then return 1
+	else return a * B`fac(a-1)   -- Call the fac in module B
+	pre a > 0;
+
+module B
+...
+	fac: nat ==> nat
+	fac(b) == A`fac(b)           -- Call directly back to the fac in A
+	pre b > 0;
+
+Proof Obligation 2: (Unproved)
+fac: recursive operation obligation in 'A' (test.vdm) at line 16:21
+(forall a:nat, mk_Sigma(sv):Sigma & pre_fac(a, mk_Sigma(sv)) =>
+  (let MEASURE_12$ : nat = a in
+    (not (a = 1) =>
+      (forall $oldState:B`Gamma &
+        (B`pre_fac((a - 1), $oldState) =>
+          MEASURE_12$ > B`measure_fac(a - 1, $oldState))))))
+
+Proof Obligation 7: (Unproved)
+fac: recursive operation obligation in 'B' (test.vdm) at line 33:15
+(forall b:nat, mk_Gamma(xv):Gamma & pre_fac(b, mk_Gamma(xv)) =>
+  (let MEASURE_32$ : nat = b in
+    (forall $oldState4:A`Sigma &
+      (A`pre_fac(b, $oldState4) =>
+        MEASURE_32$ > A`measure_fac(b, $oldState4)))))
+```
+
+**So notice that I've added two modules, `A` and `B`, and added `Sigma` and `Gamma` states in those two modules. I've also added preconditions on both `fac` operations. So now, instead of just calling `measure_fac(a-1)`, the call is prefixed by `forall` and `pre_fac` checks, and passes a state vector, a bit like the precondition call, since the measure can reason about state variables.**
+
+_That looks a bit like the `forall` and postcondition checks that we had before, with operation calls?_
+
+**Yes, exactly. It's the same "quantify-qualify" pattern that we've used before. We don't know the state of the remote module, so we quantify over all possibilities, qualifed by the precondition that must be met to allow the call to be made. The precondition itself is checked by a separate PO, so we know that it will always be true at this point. So we are using it to qualify the possible states that the module can be in.**
+
+_So what do measures do in mutual recursion cases like this?_
+
+**It's the same as with functions. If the call sequence is A, B, A, B etc, then the measure between every A-B call and every B-A call must be decreasing. Think of it as a cycle of calls, where each step has a decreasing measure. Direct recursion is then just a special case of a function or operation calling itself as a decreasing cycle of one. So in our simple case above, the argument passed to each operation is a valid measure, because it always decreases.**
+
+_Phew! So is that everything for operations?_
 
 **For now, yes. Do you want to look at loops next?**
 
