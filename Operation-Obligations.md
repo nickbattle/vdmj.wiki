@@ -368,15 +368,18 @@ _And you would get an obligation for each path through the operation?_
 ```
 module A
 ...
-	if a = 1
-	then return 1
-	else return a * B`fac(a-1)   -- Call the fac in module B
+	fac(a) ==
+		if a = 1
+		then return 1
+		else return a * B`fac(a-1)  -- Call the fac in module B
 	pre a > 0;
 
 module B
 ...
-	fac: nat ==> nat
-	fac(b) == A`fac(b)           -- Call directly back to the fac in A
+	fac(b) ==
+		if b = 1
+		then return 1
+		else return b * A`fac(b-1)  -- Call the fac in module A
 	pre b > 0;
 
 Proof Obligation 2: (Unproved)
@@ -388,16 +391,17 @@ fac: recursive operation obligation in 'A' (test.vdm) at line 16:21
         (B`pre_fac((a - 1), $oldState) =>
           MEASURE_12$ > B`measure_fac(a - 1, $oldState))))))
 
-Proof Obligation 7: (Unproved)
-fac: recursive operation obligation in 'B' (test.vdm) at line 33:15
+Proof Obligation 6: (Unproved)
+fac: recursive operation obligation in 'B' (test.vdm) at line 36:25
 (forall b:nat, mk_Gamma(xv):Gamma & pre_fac(b, mk_Gamma(xv)) =>
   (let MEASURE_32$ : nat = b in
-    (forall $oldState4:A`Sigma &
-      (A`pre_fac(b, $oldState4) =>
-        MEASURE_32$ > A`measure_fac(b, $oldState4)))))
+    (not (b = 1) =>
+      (forall $oldState3:A`Sigma &
+        (A`pre_fac((b - 1), $oldState3) =>
+          MEASURE_32$ > A`measure_fac(b - 1, $oldState3))))))
 ```
 
-**So notice that I've added two modules, `A` and `B`, and added `Sigma` and `Gamma` states in those two modules. I've also added preconditions on both `fac` operations. So now, instead of just calling `measure_fac(a-1)`, the call is prefixed by `forall` and `pre_fac` checks, and passes a state vector, a bit like the precondition call, since the measure can reason about state variables.**
+**So notice that I've split the operation between two modules, `A` and `B`, and added `Sigma` and `Gamma` states in those two modules. I've also added preconditions on both `fac` operations. So now, instead of just calling `measure_fac(a-1)`, the call is prefixed by `forall` and `pre_fac` checks, and passes a state vector, a bit like the precondition call, since the measure can reason about state variables.**
 
 _That looks a bit like the `forall` and postcondition checks that we had before, with operation calls?_
 
