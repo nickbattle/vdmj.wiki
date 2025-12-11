@@ -227,8 +227,8 @@ op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
 (forall a:nat, mk_Sigma(sv, xv):Sigma &
   (let sv : nat = (a + 1) in
     ((a > 10) =>
-      (let $oldState0 = mk_Sigma(sv, xv) in
-        (forall xv:nat & post_op2((a + 1), $oldState0, mk_Sigma(sv, xv)) => -- Call to op2
+      (let $oldState = mk_Sigma(sv, xv) in
+        (forall xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
           sv <> 0)))))
 ```
 
@@ -295,8 +295,8 @@ operations
 Proof Obligation 1: (Unproved)
 op: non-zero obligation in 'DEFAULT' (test.vdm) at line 10:17
 (forall a:nat, mk_Sigma(sv):Sigma &
-  (let $oldState0 = mk_Sigma(sv) in
-    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState0, mk_Sigma(sv)) => -- Call to op2
+  (let $oldState = mk_Sigma(sv) in
+    (forall sv:nat, $op2:nat & post_op2((a + 1), $op2, $oldState, mk_Sigma(sv)) => -- Call to op2
       (let sv : nat = $op2 in
         sv <> 0))))
 ```
@@ -325,7 +325,7 @@ _Okay, but one last thing before we do that...?_
 
 _What happens when operations recurse? I mean, when functions recurse, we can add measures and that produces POs. So is it the same for recursive operations?_
 
-**Almost yes, but it's slightly different. One big difference with operations is that they don't necessarily have to terminate, whereas functions do. So you can optionally add something to verify that a recursive operation does stop recursing, but if you choose not to that isn't an error (or even a warning).**
+**Almost yes, but it's slightly different. One big difference with operations is that they don't necessarily have to terminate, whereas functions do. So you can optionally add something to verify that a recursive operation does stop recursing, but it does not prove general termination of operations.**
 
 _Okay. So do you add a "measure" clause, like functions?_
 
@@ -368,6 +368,9 @@ _And you would get an obligation for each path through the operation?_
 ```
 module A
 ...
+	state Sigma of
+...
+	-- @OperationMeasure(a)
 	fac(a) ==
 		if a = 1
 		then return 1
@@ -376,6 +379,9 @@ module A
 
 module B
 ...
+	state Gamma of
+...
+	-- @OperationMeasure(b)
 	fac(b) ==
 		if b = 1
 		then return 1
@@ -387,8 +393,8 @@ fac: recursive operation obligation in 'A' (test.vdm) at line 16:21
 (forall a:nat, mk_Sigma(sv):Sigma & pre_fac(a, mk_Sigma(sv)) =>
   (let MEASURE_12$ : nat = a in
     (not (a = 1) =>
-      (forall $oldState:B`Gamma &
-        (B`pre_fac((a - 1), $oldState) =>
+      (forall $oldState:B`Gamma &             -- Quantify
+        (B`pre_fac((a - 1), $oldState) =>     -- Qualify
           MEASURE_12$ > B`measure_fac(a - 1, $oldState))))))
 
 Proof Obligation 6: (Unproved)
@@ -396,8 +402,8 @@ fac: recursive operation obligation in 'B' (test.vdm) at line 36:25
 (forall b:nat, mk_Gamma(xv):Gamma & pre_fac(b, mk_Gamma(xv)) =>
   (let MEASURE_32$ : nat = b in
     (not (b = 1) =>
-      (forall $oldState3:A`Sigma &
-        (A`pre_fac((b - 1), $oldState3) =>
+      (forall $oldState3:A`Sigma &            -- Quantify
+        (A`pre_fac((b - 1), $oldState3) =>    -- Qualify
           MEASURE_32$ > A`measure_fac(b - 1, $oldState3))))))
 ```
 
@@ -422,7 +428,7 @@ Warning 5013: Mutually recursive cycle has no measure in 'B' (test.vdm) at line 
 Cycle: [B`fac, A`fac, B`fac]
 ```
 
-**Notice that the same cycle is reported from the two "ends" -- in general, you would have a warning for each call step on the cycle, referring to the others.**
+**Notice that the same cycle is reported from the two "ends" -- in general, you would have a warning for each call step on the cycle without a measure, referring to the other steps.**
 
 _Phew! So is that everything for operations?_
 
