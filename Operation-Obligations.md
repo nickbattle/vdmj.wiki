@@ -411,7 +411,7 @@ _So what do measures do in mutual recursion cases like this?_
 
 **It's the same as with functions. If the call sequence is A, B, A, B etc, then the measure between every A-B call and every B-A call must be decreasing. Think of it as a cycle of calls, where each step has a decreasing measure. Direct recursion is then just a special case of a function or operation calling itself as a decreasing cycle of one. So in our simple case above, the argument passed to each operation is a valid measure, because it always decreases.**
 
-_And if I didn't add these measure?_
+_And if I didn't add these measures?_
 
 **You would get warnings that describe the cycles detected. For our example:**
 
