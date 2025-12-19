@@ -91,12 +91,18 @@ _Ah, hence the name! I see. So could QuickCheck find a counterexample here?_
 **Let's try:**
 ```
 > qc
-PO #1, FAILED in 0.001s
-Counterexample: i = 0, s = []
+PO #1, FAILED in 0.002s
+Counterexample:
+ 1: (forall s:seq of nat, i:nat &
+    => i = 0, s = []
+ 2: i in set inds s)
+    => returns false
 ----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
-(forall s:seq of (nat), i:nat &
-  i in set inds s)
+ 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+ 1: (forall s:seq of nat, i:nat &
+ 2:   i in set inds s)
+
+> 
 ```
 _Wow, that's quick!_
 
@@ -106,7 +112,7 @@ _And `qc` just means QuickCheck?_
 
 **Yes, you can actually type `quickcheck` if you prefer, but... we're trying to be quick here.**
 
-_So hold on, let me try to understand what it's saying. The PO "failed" -- that's failed to verify in some way, I guess -- and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`. Fantastic!_
+_So hold on, let me try to understand what it's saying. The PO "failed" -- that's failed to verify in some way, I guess -- and the counterexample is shown as a value for `i` and `s`. Those are from the `forall` at the start of the PO. And sure enough, `i` is not in the set `inds s`, so it returns false. Fantastic!_
 
 **Right, so we quickly identified a problem. But what should we do about it?**
 
@@ -148,12 +154,16 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
   i in set inds s)
 
 > qc
-PO #1, FAILED in 0.003s
-Counterexample: i = 1, s = []
+PO #1, FAILED in 0.001s
+Counterexample:
+ 1: (forall s:seq of nat, i:nat1 &
+    => i = 1, s = []
+ 2: i in set inds s)
+    => returns false
 ----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
-(forall s:seq of (nat), i:nat1 &
-  i in set inds s)
+ 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+ 1: (forall s:seq of nat, i:nat1 &
+ 2:   i in set inds s)
 
 > 
 ```
@@ -322,15 +332,19 @@ functions
 	g: seq of nat -> seq of nat
 	g(a) == [hd a] ^ tl a;
 
-> qc
-PO #1, FAILED in 0.012s
-Counterexample: a = []
-Causes Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
+> qc 1
+PO #1, FAILED in 2.773s
+Counterexample:
+ 1: (forall a:seq of nat &
+    => a = []
+ 2: (let s : seq of nat = g(a) in
+    => a = []
+    => Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
 ----
-f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
-(forall a:seq of (nat) &
-  (let s:seq of (nat) = g(a) in
-    s <> []))
+ 0: f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
+ 1: (forall a:seq of nat &
+ 2:   (let s : seq of nat = g(a) in
+ 3:     s <> []))
 
 ```
 **So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error if `a` is empty. You get other POs that tell you that the argument to `g(a)` cannot be empty, but until those are fixed, this PO fails during execution.**
@@ -354,15 +368,22 @@ functions
 	f(s) == card s;
 
 > qc
-PO #1, FAILED in 0.004s
-Counterexample: s = {}, T = bool
+PO #1, FAILED in 4.303s
+Counterexample:
+Types: T = bool
+ 1: (forall s:set of (@T) &
+    => s = {}
+ 2: (card s) > 0)
+    => returns false
 ----
-f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
-(forall s:set of (@T) &
-  (card s) > 0)
+ 0: f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
+ 1: (forall s:set of (@T) &
+ 2:   (card s) > 0)
+
+> 
 ```
 
-**Notice that the counterexample shows `T` bound to `bool`, which was the first of the types given in the `@QuickCheck` annotation. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
+**Notice that the counterexample shows `Types: T = bool`, which was the first of the types given in the `@QuickCheck` annotation. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
 
 _Yes, okay. Anything else?_
 

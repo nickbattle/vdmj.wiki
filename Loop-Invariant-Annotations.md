@@ -212,36 +212,68 @@ _Could we try deliberately breaking the invariant?_
 
 > qc
 PO #1, FAILED in 0.001s
-Counterexample: sv = 0, a = 1
-...
-PO #2, FAILED in 0.001s
-Counterexample: sv = 0, a = 1
-...
-PO #3, MAYBE in 0.247s
-PO #4, FAILED in 0.001s
-Counterexample: local = 1, sv = 1, a = 1 @PO line #5
+Counterexample:
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+    => sv = 0, a = 1
+ 2: (let local : nat = 0 in
+ 3: (let sv : nat = a in
+ 4: ((sv * local) = a))))
+    => returns false
 ----
-op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
-(forall a:nat, mk_Sigma(sv):Sigma &
-  (let local : nat = 0 in
-    (let sv : nat = a in
-      ((sv > 0) =>
-        (forall local:nat, sv:nat &
-          (((sv * local) = a) and (sv > 0) =>
-            (let sv : nat = (sv - 1) in
-              (let local : nat = (local + 1) in
-                ((sv * local) = a)))))))))
->
+ 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+ 2:   (let local : nat = 0 in
+ 3:     (let sv : nat = a in
+ 4:       ((sv * local) = a))))
+
+PO #2, FAILED in 0.003s
+Counterexample:
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+    => sv = 0, a = 1
+ 2: (let local : nat = 0 in
+ 3: (let sv : nat = a in
+ 4: ((sv > 0) =>
+ 5: ((sv * local) = a)))))
+    => returns false
+----
+ 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+ 2:   (let local : nat = 0 in
+ 3:     (let sv : nat = a in
+ 4:       ((sv > 0) =>
+ 5:         ((sv * local) = a)))))
+
+PO #3, MAYBE in 0.68s
+PO #4, FAILED in 0.003s
+Counterexample:
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+    => sv = 0, a = 1
+ 2: (let local : nat = 0 in
+    => local = 0
+ 3: (let sv : nat = a in
+    => sv = 1
+ 5: (forall local:nat, sv:nat &
+    => local = 1, sv = 1
+ 6: (((sv * local) = a) and (sv > 0) =>
+ 7: (let sv : nat = (sv - 1) in
+ 8: (let local : nat = (local + 1) in
+ 9: ((sv * local) = a)))))))))
+    => returns false
+----
+ 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
+ 1: (forall a:nat, mk_Sigma(sv):Sigma &
+ 2:   (let local : nat = 0 in
+ 3:     (let sv : nat = a in
+ 4:       ((sv > 0) =>
+ 5:         (forall local:nat, sv:nat &
+ 6:           (((sv * local) = a) and (sv > 0) =>
+ 7:             (let sv : nat = (sv - 1) in
+ 8:               (let local : nat = (local + 1) in
+ 9:                 ((sv * local) = a)))))))))
+
+> 
 ```
-**So now we have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such). Notice also that the PO#4 reports a counterexample is `@PO line #5`?**
-
-_Which means...?_
-
-**Line #5 in the PO is the `forall local:nat, sv:nat &` quantifier. It's saying that this is the `forall` that failed because of the variables in the counterexample, to try to help you understand what's wrong. One problem with operation POs is that you get these multi-layer foralls, and often counterexamples are found deep inside the PO, even though the same variables are also bound in outer levels.**
-
-_So this is saying that the counterexample was bound at line #5, and those values pass the invariant check and the `sv > 0` check, and can be modified by the body of the loop, but then at the end they don't satisfy the invariant._
-
-**Precisely. And no wonder, that corrupted invariant is nonsense! But hopefully you can see that an obligation like this might catch a subtle error in the loop invariant, or the loop design.**
+**So now we have counterexamples, except the subtype one, which may still be correct (it has nothing to do with the invariant as such).**
 
 _Right, I get the idea. So that's how we handle while-loops. Are the various for-loops the same?_
 

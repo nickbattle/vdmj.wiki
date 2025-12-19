@@ -92,13 +92,20 @@ functions
 PO #1, MAYBE in 0.074s
 
 > qc -fixed:size 2000
-PO #1, FAILED in 1.195s
-Counterexample: i = 1001
+PO #1, FAILED in 0.116s
+Counterexample:
+ 1: (forall i:nat1 &
+    => i = 1001
+ 2: (let s : seq of nat1 = [a | a in set {1, ..., 1000}] in
+ 3: i in set inds s))
+    => returns false
 ----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 4:48
-(forall i:nat1 &
-  (let s:seq of (nat1) = [a | a in set {1, ... ,1000}] in
-    i in set inds s))
+ 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:52
+ 1: (forall i:nat1 &
+ 2:   (let s : seq of nat1 = [a | a in set {1, ..., 1000}] in
+ 3:     i in set inds s))
+
+> 
 ```
 **So you see here that the 2000 value run took nearly 50x longer than the default run, but it successfully found a counterexample, whereas the default wasn't sure. So if the default settings don't find a counterexample, it may be worth trying a larger size like this, if you have time.**
 
@@ -140,12 +147,18 @@ s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
 i:nat1 = {1, ..., 100};
 
 > qc
-PO #1, FAILED in 0.054s
-Counterexample: i = 4, s = [1, 1, 10]
+PO #1, FAILED in 0.043s
+Counterexample:
+ 1: (forall s:seq of nat, i:nat1 &
+    => i = 4, s = [1, 1, 10]
+ 2: i in set inds s)
+    => returns false
 ----
-f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
-(forall s:seq of (nat), i:nat1 &
-  i in set inds s)
+ 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+ 1: (forall s:seq of nat, i:nat1 &
+ 2:   i in set inds s)
+
+> 
 ```
 
 **Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could create a collection of specialized range files to focus on certain subsets of the POs.**
