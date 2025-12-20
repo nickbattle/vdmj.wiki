@@ -211,65 +211,45 @@ _Could we try deliberately breaking the invariant?_
 	-- @LoopInvariant(sv * local = a)  -- NOTE! CHANGED "+" to "*" !!
 
 > qc
-PO #1, FAILED in 0.001s
+PO #1, FAILED in 0.023s
 Counterexample:
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
-    => sv = 0, a = 1
- 2: (let local : nat = 0 in
- 3: (let sv : nat = a in
- 4: ((sv * local) = a))))
-    => returns false
-----
- 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
- 2:   (let local : nat = 0 in
- 3:     (let sv : nat = a in
- 4:       ((sv * local) = a))))
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 12:38
+(forall a:nat, mk_Sigma(sv):Sigma &
+ --> sv = 0, a = 1
+  (let local : nat = 0 in
+    (let sv : nat = a in
+      ((sv * local) = a))))
+      --> returns false
 
-PO #2, FAILED in 0.003s
+PO #2, FAILED in 0.002s
 Counterexample:
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
-    => sv = 0, a = 1
- 2: (let local : nat = 0 in
- 3: (let sv : nat = a in
- 4: ((sv > 0) =>
- 5: ((sv * local) = a)))))
-    => returns false
-----
- 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
- 2:   (let local : nat = 0 in
- 3:     (let sv : nat = a in
- 4:       ((sv > 0) =>
- 5:         ((sv * local) = a)))))
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
+(forall a:nat, mk_Sigma(sv):Sigma &
+ --> sv = 0, a = 1
+  (let local : nat = 0 in
+    (let sv : nat = a in
+      ((sv > 0) =>
+        ((sv * local) = a)))))
+        --> returns false
 
-PO #3, MAYBE in 0.68s
-PO #4, FAILED in 0.003s
+PO #3, MAYBE in 0.726s
+PO #4, FAILED in 0.004s
 Counterexample:
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
-    => sv = 0, a = 1
- 2: (let local : nat = 0 in
-    => local = 0
- 3: (let sv : nat = a in
-    => sv = 1
- 5: (forall local:nat, sv:nat &
-    => local = 1, sv = 1
- 6: (((sv * local) = a) and (sv > 0) =>
- 7: (let sv : nat = (sv - 1) in
- 8: (let local : nat = (local + 1) in
- 9: ((sv * local) = a)))))))))
-    => returns false
-----
- 0: op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
- 1: (forall a:nat, mk_Sigma(sv):Sigma &
- 2:   (let local : nat = 0 in
- 3:     (let sv : nat = a in
- 4:       ((sv > 0) =>
- 5:         (forall local:nat, sv:nat &
- 6:           (((sv * local) = a) and (sv > 0) =>
- 7:             (let sv : nat = (sv - 1) in
- 8:               (let local : nat = (local + 1) in
- 9:                 ((sv * local) = a)))))))))
+op: loop invariant obligation in 'DEFAULT' (test.vdm) at line 14:9
+(forall a:nat, mk_Sigma(sv):Sigma &
+ --> sv = 0, a = 1
+  (let local : nat = 0 in
+   --> local = 0
+    (let sv : nat = a in
+     --> sv = 1
+      ((sv > 0) =>
+        (forall local:nat, sv:nat &
+         --> local = 1, sv = 1
+          (((sv * local) = a) and (sv > 0) =>
+            (let sv : nat = (sv - 1) in
+              (let local : nat = (local + 1) in
+                ((sv * local) = a)))))))))
+                --> returns false
 
 > 
 ```

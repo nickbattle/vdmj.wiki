@@ -88,22 +88,18 @@ functions
     f: nat1 -> nat
     f(i) == let s = [a | a in set {1,...,1000}] in s(i);
 
-> qc
+> qc -s fixed
 PO #1, MAYBE in 0.074s
 
-> qc -fixed:size 2000
-PO #1, FAILED in 0.116s
+> qc -s fixed -fixed:size 2000
+PO #1, FAILED in 1.289s
 Counterexample:
- 1: (forall i:nat1 &
-    => i = 1001
- 2: (let s : seq of nat1 = [a | a in set {1, ..., 1000}] in
- 3: i in set inds s))
-    => returns false
-----
- 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:52
- 1: (forall i:nat1 &
- 2:   (let s : seq of nat1 = [a | a in set {1, ..., 1000}] in
- 3:     i in set inds s))
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:52
+(forall i:nat1 &
+ --> i = 1001
+  (let s : seq of nat1 = [a | a in set {1, ..., 1000}] in
+    i in set inds s))
+    --> returns false
 
 > 
 ```
@@ -113,7 +109,11 @@ _Hmmm, so using a larger size is more likely to find a counterexample, but it wi
 
 **Exactly.**
 
-_And what are the `-fixed:create` and `-fixed:file` options for?_
+_Why did you use `-s fixed` for that example though?_
+
+**It's because, by default, there are other strategies that would be able to find the `1001` counterexample. By limiting it to the just `fixed` strategy, I could show you the problem.**
+
+_Okay. And what are the `-fixed:create` and `-fixed:file` options for?_
 
 **Remember the fixed strategy uses fixed values for each type, hence the name. It will use sensible fixed values by default, but it is possible to give your own fixed values as VDM-SL set expressions. This may help with very specialized cases, especially with complex types. You can probably imagine that an auto-generated record value, with a dozen fields, would be nonsense (albeit legal). So for cases like this, you can create a file with your own sensible values.**
 
@@ -123,7 +123,7 @@ _Ah! So that's what the `-fixed:create` does?_
 
 _Can we try that?_
 
-**Sure...**
+**Sure. Let's go back to the simple example we used, that had `f(s, i) == s(i)`.**
 ```
 > qc -fixed:create
 Created 2 default ranges in 'ranges.qc'.
@@ -132,7 +132,7 @@ Check them! Then run 'qc -s fixed'
 
 $ cat ranges.qc
 -- in 'DEFAULT' (test.vdm) at line 3:16
-s:seq of (nat) = 20;
+s:seq of nat = 20;
 -- in 'DEFAULT' (test.vdm) at line 3:16
 i:nat1 = 20;
 $
@@ -142,26 +142,23 @@ _Okay wait, I can see you've listed the "ranges.qc" file, but I was expecting to
 **But if you look at the `-fixed:create` output, it says it created two _default_ values in the ranges.qc file, _which you should check_. If you just use a number like "20", it will generate 20 values internally. But you can use explicit VDM set expressions instead. So for example, I can change the file to be...**
 ```
 -- in 'DEFAULT' (test.vdm) at line 3:16
-s:seq of (nat) = { [a, b, c] | a, b, c in set {1, ..., 10} };
+s:seq of nat = { [a, b, c] | a, b, c in set {1, ..., 10} };
 -- in 'DEFAULT' (test.vdm) at line 3:16
 i:nat1 = {1, ..., 100};
 
 > qc
-PO #1, FAILED in 0.043s
+PO #1, FAILED in 0.002s
 Counterexample:
- 1: (forall s:seq of nat, i:nat1 &
-    => i = 4, s = [1, 1, 10]
- 2: i in set inds s)
-    => returns false
-----
- 0: f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
- 1: (forall s:seq of nat, i:nat1 &
- 2:   i in set inds s)
+f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
+(forall s:seq of nat, i:nat &
+ --> i = 0, s = [1, 1, 10]
+  i in set inds s)
+  --> returns false
 
 > 
 ```
 
-**Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different ranges file. So you could create a collection of specialized range files to focus on certain subsets of the POs.**
+**Now you see the counterexample chosen comes from the three-valued sequences in `ranges.qc`. Note that the filename defaults to "ranges.qc". We could use `-fixed:file` to use a different file. So you could create a collection of specialized range files to focus on certain subsets of the POs.**
 
 _Okay, so what about the "reasons" strategy?_
 
