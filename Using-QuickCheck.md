@@ -95,7 +95,7 @@ PO #1, FAILED in 0.001s
 Counterexample:
 f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 (forall s:seq of nat, i:nat &
- --> i = 0, s = [1, 1, 10]
+ --> i = 0, s = []
   i in set inds s)
   --> returns false
 ```
@@ -159,7 +159,7 @@ f: sequence apply obligation in 'DEFAULT' (test.vdm) at line 3:16
 
 > 
 ```
-_Okay, so I see that the `i` is now a `nat1`, so it's just switched the counterexample from 0 to 1. But we're still not done fixing the spec then? We still have to fix that obligation?_
+_Okay, so I see that the `i` is now a `nat1`, so it's just switched the counterexample from `0` to `1`. But we're still not done fixing the spec then? We still have to fix that obligation?_
 
 **Yes. Any other ideas how?**
 
@@ -331,12 +331,12 @@ f: non-empty sequence obligation in 'DEFAULT' (test.vdm) at line 3:32
 (forall a:seq of nat &
  --> a = []
   (let s : seq of nat = g(a) in
-   --> z = []
+   --> z = [] in 'DEFAULT' (test.vdm) at line 6:7
    --> Error 4010: Cannot take head of empty sequence in 'DEFAULT' (test.vdm) at line 6:14
     s <> []))
 
 ```
-**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error elsewhere in `test.vdm` if the parameter to `g`, called `z`, is empty. You get other POs that tell you that the argument to `g(z)` cannot be empty, but until those are fixed, this PO fails during execution.**
+**So you can see that on the way to checking `s <> []` it has to call `g(a)`, which causes an error elsewhere on line 6 of `test.vdm` if the `z` parameter is empty. You get other POs that tell you that the argument to `g(z)` cannot be empty, but until those are fixed, this PO fails during execution.**
 
 _So it's best to try to fix POs in functions that are called first?_
 
