@@ -360,14 +360,14 @@ functions
 PO #1, FAILED in 0.016s
 Counterexample:
 f: subtype obligation in 'DEFAULT' (test.vdm) at line 3:5
-Types: T = bool
+--> @T = bool in 'DEFAULT' (test.vdm) at line 2:21
 (forall s:set of (@T) &
  --> s = {}
   (card s) > 0)
   --> returns false
 ```
 
-**Notice that the counterexample shows `Types: T = bool`, which was the first of the types given in the `@QuickCheck` annotation. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
+**Notice that the counterexample shows `--> @T = bool`, which was the first of the types given in the `@QuickCheck` annotation on line 2. This particular example would also fail with the default binding of `@T` to `real`, but you see the point.**
 
 _Yes, okay. Anything else?_
 
