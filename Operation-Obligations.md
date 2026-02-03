@@ -260,11 +260,48 @@ _And the PO context doesn't say exactly what the operation does?_
 
 **The obligation you get is exactly the same, because it is being accessed via `post_op2`. And `qc` can still analyse the obligation, because although `op2` is implicit, it is not being explicitly called from the PO.**
 
-_Ah! I see! I always wondered why implicit operations existed. That make a lot more sense now._
+_Ah! I see! I always wondered why implicit operations existed. So really, we're saying that the `post` clause of the operation is enough to satisfy the obligations, even though the explicit body of `op2` isn't defined yet?_
 
-**Good!**
+**Yes, you could look at it that way. In fact there is a `pogdep` command that will tell you which POs depend on any particular constraint function, like `post_op2` in this case:**
 
-_One more thing...?_
+```
+> pogdep post_op2
+Obligations dependent on post_op2:
+
+Proof Obligation 1: (Unproved)
+op: non-zero obligation in 'DEFAULT' (test.vdm) at line 16:17
+(forall a:nat, mk_Sigma(sv, xv):Sigma &
+  (let sv : nat = (a + 1) in
+    ((a > 10) =>
+      (let $oldState = mk_Sigma(sv, xv) in
+        (forall xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
+          sv <> 0)))))
+
+Proof Obligation 3: (Unproved)
+op: subtype obligation in 'DEFAULT' (test.vdm) at line 16:17
+(forall a:nat, mk_Sigma(sv, xv):Sigma &
+  (let sv : nat = (a + 1) in
+    ((a > 10) =>
+      (let $oldState = mk_Sigma(sv, xv) in
+        (forall xv:nat & post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
+          is_nat((1 / sv)))))))
+
+Proof Obligation 5: (Unproved)
+op2; post_op2: total function obligation in 'DEFAULT' (test.vdm) at line 21:13
+(forall a:nat, oldSigma:Sigma, Sigma:Sigma &
+  is_(post_op2(a, oldSigma, Sigma), bool))
+
+Proof Obligation 6: (Unproved)
+op2: operation satisfiability obligation in 'DEFAULT' (test.vdm) at line 19:5
+(forall a:nat, oldstate:Sigma &
+  exists newstate:Sigma & post_op2(a, oldstate, newstate))
+
+> 
+```
+
+**So you see that all of the selected POs include a dependency on `post_op2`. So this particular postcondition has to be able to satisfy all of these POs.**
+
+_Okay, useful. One more thing...?_
 
 **Go on.**
 
