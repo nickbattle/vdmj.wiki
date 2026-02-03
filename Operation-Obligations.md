@@ -299,7 +299,7 @@ op2: operation satisfiability obligation in 'DEFAULT' (test.vdm) at line 19:5
 > 
 ```
 
-**So you see that all of the selected POs include a dependency on `post_op2`. So this particular postcondition has to be able to satisfy all of these POs.**
+**You see that all of the selected POs include a dependency on `post_op2`? So this particular postcondition has to be able to satisfy these POs.**
 
 _Okay, useful. One more thing...?_
 
