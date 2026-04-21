@@ -301,7 +301,23 @@ op2: operation satisfiability obligation in 'DEFAULT' (test.vdm) at line 19:5
 
 **You see that all of the selected POs include a dependency on `post_op2`? So this particular postcondition has to be able to satisfy these POs.**
 
-_Okay, useful. One more thing...?_
+_What would happen if there was a precondition?_
+
+**Two things change. You get a separate PO to say that the precondition will always be met at the point of the call. But the call obligation itself also uses `pre_op` to further qualify the states, along with the `post_op`, like this:**
+
+```
+    ...
+	forall xv:nat &
+	    pre_op2((a + 1), $oldState) and
+		post_op2((a + 1), $oldState, mk_Sigma(sv, xv)) => -- Call to op2
+	...
+```
+
+_You mean we know the precondition holds at this point, so we can include it in the mix to help to clarify what state we're in?_
+
+**Exactly. The separate PO tells us that the precondition is always met, as an _obligation_. But the operation call can then use that fact in the context for the call itself. It may eliminate some `xv` values, for example.**
+
+_Okay, that makes sense. One more thing...?_
 
 **Go on.**
 
