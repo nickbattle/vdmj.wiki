@@ -28,7 +28,7 @@ _Maybe it would be clearer if you gave me an example. What sort of things can yo
   * **new actions on lifecycle events, like type checking**
   * **new command-line switches to influence the new analys(es)**
   * **new commands for the console**
-  * **new code lenses (in VDM-VSCode)**
+  * **new code lenses or inlay hints (in VDM-VSCode)**
   * **new LSP or DAP protocol extensions (in VDM-VSCode)**
 * **It can add new external format readers to access other data sources**
 * **It can add new global commands**
