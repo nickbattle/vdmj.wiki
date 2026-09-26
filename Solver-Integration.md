@@ -144,7 +144,7 @@ _But that doesn't sound like proving the expression?_
 
 **Agreed. But if we change it to "not (a + b = c)", then it will find variable values that make the original expression _false_. So if the expression we pass is a proof obligation, and the solver finds variables that make "not PO" true, then PO is false, which is a counterexample. Similarly, if it can determined that there are absolutely no counterexamples to "not PO", then PO must always be true, which is a proof.**
 
-_Ah! I see. So you just have to send the PO to the solver?_
+_Ah! I see. So you just have to send "not PO" to the solver?_
 
 **Yes. That "just" means translating the PO into the solver's language, called `SMT-LIB`, and also translating any parts of the specification that the obligation uses, like functions and constants referenced. But yes, that's all you have to do. If you use the `-v` option with "smt", it will show you the `SMT-LIB` output:**
 
