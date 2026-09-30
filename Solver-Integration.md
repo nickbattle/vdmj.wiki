@@ -36,13 +36,13 @@ PO #1, PROVED in 0.015s
 >
 
 > smt -?
-Usage: smt [-v][-<solver>] <PO#> [<PO#>...]
+Usage: smt [-v][-<solver>] all | <PO#> [<PO#>...]
 >
 ```
 
 _So it's `PROVED` now, not `MAYBE`?_
 
-**Exactly. The `smt` tool has translated the proof obligation and part of the specification into a language called `SMT-LIB` and then submitted that to a solver called [`Z3`](https://microsoft.github.io/z3guide/). The solver is able to look at the obligation more deeply than QuickCheck, and conclude that there are definitely no counterexamples. Hence the obligation is always true, which is the proof that we really want.**
+**Exactly. The `smt` tool has translated the proof obligation and submitted it to a solver called [`Z3`](https://microsoft.github.io/z3guide/). The solver is able to look at the obligation more deeply than QuickCheck, and conclude that there are definitely no counterexamples. Hence the obligation is always true, which is the proof that we really want.**
 
 _And presumably the `PROVABLE` cases we had before are provable now too?_
 
@@ -66,7 +66,7 @@ PO #2, PROVED in 0.005s
 
 _And the prover will be able to find counterexamples, if obligations are not provable?_
 
-**Yes, that's right. For example, if we trim our example back to the original, where the body is simply `s(i)`, then the solver will produce an obvious counterexample:**
+**Right. For example, if we trim our example back to the original, where the body is simply `s(i)`, then the solver will produce an obvious counterexample:**
 
 ```
 > pog
@@ -89,7 +89,7 @@ i = 1
 > 
 ```
 
-_So... an obvious question, but why would anyone bother with QuickCheck, if obligations can be proved or disproved by the SMT solver?_
+_So... an obvious question, but why would anyone bother with QuickCheck, if obligations can be proved or disproved by the solver?_
 
 **Well, firstly because the current VDM coverage of the solver is very limited. This will improve over time, but after the easy translations have been made, the remainder get progressively harder to do. The second reason is to do with performance. Although the examples given here are trivial and are solved or failed very quickly, in general a solver is doing much more work than QuickCheck and takes longer. It has to spawn an external process for the solver, for example. So we expect a typical workflow to use QuickCheck to do bulk checking for counterexamples, and then the `PROVBLE` and `MAYBE` cases can be handed to a solver for deeper consideration.**
 
@@ -117,7 +117,7 @@ Failed to execute solver: Unknown solver type: xyz
 
 _Those solvers aren't part of VDMJ, so presumably you have to install them yourself, somehow?_
 
-**Right. VDMJ will launch the solver as a stand alone process. So you have to install Z3 and/or CVC5 on your machine such that the commands "z3" and/or "cvc5" are available on the default path. VDMJ will then start a child process and commmunicate with it to send the SMT-LIB description to solve and get the result.**
+**Correct. VDMJ will launch the solver as a stand alone process. So you have to install Z3 and/or CVC5 on your machine such that the commands "z3" and/or "cvc5" are available on the default path. VDMJ will then start a child process and commmunicate with it to send the PO to solve and get the result.**
 
 _Okay. And what happens if an obligation includes something that the tool cannot yet handle?_
 
@@ -134,11 +134,11 @@ Failed to execute solver: No expansion for TCIsExpression
 > 
 ```
 
-_You've mentioned "SMT" several times. What does that stand for?_
+_You've mentioned "SMT" several times and the tool is "smt". What does it stand for?_
 
-**It stands for "Satisfiability modulo theories". There's a wikipedia [page](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories) that explains more about it.**
+**It stands for "Satisfiability Modulo Theories". There's a wikipedia [page](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories) that explains more about it.**
 
-**The idea is that a _solver_ takes a boolean expression, like "a + b = c" and tries to find an assignment of values to the variables that "solves" it -- makes it true. This example is trivially solved by `a=1, b=1, c=2`. But to solve that, the tool had to know about the "theory of integers" (I'm assuming these are integer variables).**
+**The idea is that a _solver_ takes a boolean expression, like "a + b = c" and tries to find an assignment of values to the variables that "solves" it -- makes it true. This example is trivially solved by `a=1, b=1, c=2`. But to solve that, the tool had to know about the "theory of integers" (if we assume these are integer variables).**
 
 _But that doesn't sound like proving the expression?_
 
@@ -244,5 +244,10 @@ i = 1
 
 **This may be more complicated that you were expecting. But a lot of the `SMT-LIB` translation is concerned with handling the VDM `nat` variables as `SMT-LIB` `Int` values, which requires explicit encoding of the invariant that a `nat` value is always greater than zero. Similarly, the constraint that the index of a sequence lookup must be within the sequence's range has to be explicitly encoded.**
 
-**The `(get-model)` command at the end requests counterexample values, if any are found. The "smt" tool then converts those back to VDM notation, before presenting them to the user.**
+**The `(check-sat)` command asks the solver to check for satisfiability. The `(get-model)` command at the end requests counterexample values, if any are found. The "smt" tool then converts those back to VDM notation, before presenting them to the user.**
 
+_Okay. So you said this is experimental. Is it being actively developed further?_
+
+**Yes, this is quite an important tool in the VDMJ suite. So we're trying to extend it to cope with as much of VDM as possible. That's quite hard, but...**
+
+_But having a solid proof worth it!_
