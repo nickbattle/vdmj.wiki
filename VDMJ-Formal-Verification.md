@@ -68,7 +68,7 @@ _Sounds simple!! (Just kidding, it sounds quite hard?)_
 
 _You mean it can do these proofs for me?_
 
-**Sometimes, yes. We have [experimental support](Solver-Integration.md) that uses a _proof assistant_. But VDMJ can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
+**Sometimes, yes. We have [experimental support](Solver-Integration) that uses a _proof assistant_. But VDMJ can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
 
 _But it doesn't just prove these POs?_
 
