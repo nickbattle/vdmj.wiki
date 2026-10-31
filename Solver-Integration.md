@@ -42,7 +42,7 @@ Usage: smt [-v][-<solver>] all | <PO#> [<PO#>...]
 
 _So it's `PROVED` now, not `MAYBE`?_
 
-**Exactly. The `smt` tool has translated the proof obligation and submitted it to a solver called [`Z3`](https://microsoft.github.io/z3guide/). The solver is able to look at the obligation more deeply than QuickCheck, and conclude that there are definitely no counterexamples. Hence the obligation is always true, which is the proof that we really want.**
+**Exactly. The `smt` tool has translated the proof obligation and submitted it to a solver called [Z3](https://microsoft.github.io/z3guide/). The solver is able to look at the obligation more deeply than QuickCheck, and conclude that there are definitely no counterexamples. Hence the obligation is always true, which is the proof that we really want.**
 
 _And presumably the `PROVABLE` cases we had before are provable now too?_
 
@@ -107,7 +107,7 @@ _That's quite surprising. I mean, aren't solvers supposed to be powerful tools?_
 
 _You say "them", as though there are multiple solvers available?_
 
-**Yes, the "smt" tool knows about two, called Z3 and [CVC5](https://cvc5.github.io/), but there are others and these can be added as plugins. By default "smt" uses Z3, but you can choose the solver to use with a command line option. So if (say) Z3 gives you a `MAYBE`, you can try CVC5.**
+**Yes, the "smt" tool knows about two, called [Z3](https://microsoft.github.io/z3guide/) and [CVC5](https://cvc5.github.io/), but there are others and these can be added as plugins. By default "smt" uses Z3, but you can choose the solver to use with a command line option. So if (say) Z3 gives you a `MAYBE`, you can try CVC5.**
 
 ```
 > smt -z3 2
@@ -150,7 +150,7 @@ _But that doesn't sound like proving the expression?_
 
 _Ah! I see. So you just have to send "not PO" to the solver?_
 
-**Yes. That "just" means translating the PO into the solver's language, called [`SMT-LIB`](https://smt-lib.org/), and also translating any parts of the specification that the obligation uses, like functions and constants referenced. But yes, that's all you have to do. If you use the `-v` option with "smt", it will show you the `SMT-LIB` output:**
+**Yes. That "just" means translating the PO into the solver's language, called [SMT-LIB](https://smt-lib.org/), and also translating any parts of the specification that the obligation uses, like functions and constants referenced. But yes, that's all you have to do. If you use the `-v` option with "smt", it will show you the SMT-LIB output:**
 
 ```
 > pog    
@@ -246,7 +246,7 @@ i = 1
 > 
 ```
 
-**This may be more complicated that you were expecting. But a lot of the `SMT-LIB` translation is concerned with handling the VDM `nat` variables as `SMT-LIB` `Int` values, which requires explicit encoding of the invariant that a `nat` value is always greater than zero. Similarly, the constraint that the index of a sequence lookup must be within the sequence's range has to be explicitly encoded.**
+**This may be more complicated that you were expecting. But a lot of the SMT-LIB translation is concerned with handling the VDM `nat` variables as SMT-LIB `Int` values, which requires explicit encoding of the invariant that a `nat` value is always greater than zero. Similarly, the constraint that the index of a sequence lookup must be within the sequence's range has to be explicitly encoded.**
 
 **The `(check-sat)` command asks the solver to check for satisfiability. The `(get-model)` command at the end requests counterexample values, if any are found. The "smt" tool then converts those back to VDM notation, before presenting them to the user.**
 
