@@ -68,15 +68,15 @@ _Sounds simple!! (Just kidding, it sounds quite hard?)_
 
 _You mean it can do these proofs for me?_
 
-**Ah no, that requires a _proof assistant_. But VDMJ can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
+**Sometimes, yes. We have [experimental support](Solver-Integration.md) that uses a _proof assistant_. But VDMJ can sometimes _disprove_ things very quickly, usually when you've made some very obvious mistakes.**
 
-_But it doesn't help me prove these POs?_
+_But it doesn't just prove these POs?_
 
-**It may be able to show you that some obligations look easily provable. That's useful, because it tells you how healthy your specification is. But ultimately, you need to use a proof assistant to discharge proof obligations.**
+**It may be able to show you that some obligations look easily provable. That's useful, because it tells you how healthy your specification is. But ultimately, you need to use a proof assistant to discharge proof obligations. As I said, we have experimental support for this and it does work for some POs, but it is currently very limited.**
 
 _So it sounds like VDMJ will help you get yourself into a position where proof looks possible, but not actually complete those proofs for you?_
 
-**That's about right. To do the final step, you would translate your specification and its obligations into another formalism and use its proof assistant. VDMJ can help with the translation, but not with the proof process after that.**
+**That's about right. To do the final step, you would translate your specification and its obligations into another formalism and use its proof assistant. We're working on this at the moment.**
 
 _But, hold on. If I have to translate it in order to prove it, why not just write the specification in this other formalism to begin with, if it has better proof support?_
 
@@ -84,7 +84,7 @@ _But, hold on. If I have to translate it in order to prove it, why not just writ
 
 _But translating things is awkward too, surely?_
 
-**Yes, it's not ideal. But the idea is that it's easier to write your specification in an expressive formalism, like VDM, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL or Lean or whatever.**
+**Yes, it's not ideal. But the idea is that it's easier to write your specification in an expressive formalism, like VDM-SL, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL, Lean, SMT-LIB or whatever.**
 
 _Okay, I get the idea. So if I want to go through this process, where should I start?_
 
