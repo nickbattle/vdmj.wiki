@@ -76,7 +76,7 @@ _But it doesn't just prove these POs?_
 
 _So it sounds like VDMJ will help you get yourself into a position where proof looks possible, but not actually complete those proofs for you?_
 
-**That's about right. To do the final step, you would translate your specification and its obligations into another formalism and use its proof assistant. We're working on this at the moment.**
+**That's about right. To do the final step, we translate the specification and its obligations into another formalism and use its proof assistant. We're working on this at the moment using [SMT solvers](Solver-Integration).**
 
 _But, hold on. If I have to translate it in order to prove it, why not just write the specification in this other formalism to begin with, if it has better proof support?_
 
@@ -84,7 +84,7 @@ _But, hold on. If I have to translate it in order to prove it, why not just writ
 
 _But translating things is awkward too, surely?_
 
-**Yes, it's not ideal. But the idea is that it's easier to write your specification in an expressive formalism, like VDM-SL, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL, Lean, SMT-LIB or whatever.**
+**Yes, it's not easy. But the idea is that it's easier to write your specification in an expressive formalism, like VDM-SL, and translate that automatically into a very complicated (but provable) version in another language. So you have the convenience of writing VDM, and the automatic translator has the problem of translating that into Isabelle/HOL, Lean, SMT-LIB or whatever.**
 
 _Okay, I get the idea. So if I want to go through this process, where should I start?_
 

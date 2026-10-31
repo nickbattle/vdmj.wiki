@@ -91,11 +91,15 @@ i = 1
 
 _So... an obvious question, but why would anyone bother with QuickCheck, if obligations can be proved or disproved by the solver?_
 
-**Well, firstly because the current VDM coverage of the solver is very limited. This will improve over time, but after the easy translations have been made, the remainder get progressively harder to do. The second reason is to do with performance. Although the examples given here are trivial and are solved or failed very quickly, in general a solver is doing much more work than QuickCheck and takes longer. It has to spawn an external process for the solver, for example. So we expect a typical workflow to use QuickCheck to do bulk checking for counterexamples, and then the `PROVBLE` and `MAYBE` cases can be handed to a solver for deeper consideration.**
+**Well, firstly because the current VDM coverage of the solver is very limited. This will improve over time, but after the easy translations have been made, the remainder get progressively harder to do.**
+
+**The second reason is that QuickCheck counterexamples are a lot more detailed, showing you the full evaluation of the obligation at each level with `-->` comments. This level of detail isn't available with a solver, because the lower levels are not available in the model produced.**
+
+**The final reason is to do with performance. Although the examples given here are trivial and are solved or failed very quickly, in general a solver is doing much more work than QuickCheck and takes longer. It has to spawn an external process for the solver, for example. So we expect a typical workflow to use QuickCheck to do bulk checking for counterexamples, and then the `PROVBLE` and `MAYBE` cases can be handed to a solver for deeper consideration.**
 
 _Can the solver produce a `MAYBE`, or is it always proved or disproved?_
 
-**Yes, if the obligation is very complicated, or if it uses a "theory" which the solver isn't very good at, then it may produce a `MAYBE` result. It has the same meaning as in QuickCheck, roughly "I tried, but I couldn't work out if this was true or false."**
+**If an obligation is very complicated, or if it uses a "theory" which the solver isn't very good at, then it may produce a `MAYBE` result. It has the same meaning as in QuickCheck, roughly "I tried, but I couldn't work out if this was true or false."**
 
 _That's quite surprising. I mean, aren't solvers supposed to be powerful tools?_
 
@@ -103,7 +107,7 @@ _That's quite surprising. I mean, aren't solvers supposed to be powerful tools?_
 
 _You say "them", as though there are multiple solvers available?_
 
-**Yes, the "smt" tool knows about two, called Z3 and CVC5, but there are others. By default "smt" uses Z3, but you can choose the solver to use with a command line option. So if (say) Z3 gives you a `MAYBE`, you can try CVC5.**
+**Yes, the "smt" tool knows about two, called Z3 and [CVC5](https://cvc5.github.io/), but there are others and these can be added as plugins. By default "smt" uses Z3, but you can choose the solver to use with a command line option. So if (say) Z3 gives you a `MAYBE`, you can try CVC5.**
 
 ```
 > smt -z3 2
@@ -117,11 +121,11 @@ Failed to execute solver: Unknown solver type: xyz
 
 _Those solvers aren't part of VDMJ, so presumably you have to install them yourself, somehow?_
 
-**Correct. VDMJ will launch the solver as a stand alone process. So you have to install Z3 and/or CVC5 on your machine such that the commands "z3" and/or "cvc5" are available on the default path. VDMJ will then start a child process and commmunicate with it to send the PO to solve and get the result.**
+**That's right. VDMJ will launch the solver as a stand alone process. So you have to install Z3 and/or CVC5 on your machine such that the commands "z3" and/or "cvc5" are available on the default path. VDMJ will then start a child process and commmunicate with it to send the PO to solve and get the result.**
 
 _Okay. And what happens if an obligation includes something that the tool cannot yet handle?_
 
-**The proof attempt stops and it gives you some indication of what VDM expression caused the problem. For example:**
+**The proof attempt stops and it gives you some indication of what VDM expression caused the problem. But note that the tool only needs to understand the part of your specification that is used by the PO. So you may still be able to prove some POs, even if your spec contains complex expressions which we can't translate. For example:**
 
 ```
 Proof Obligation 1: (Unproved)
@@ -134,7 +138,7 @@ Failed to execute solver: No expansion for TCIsExpression
 > 
 ```
 
-_You've mentioned "SMT" several times and the tool is "smt". What does it stand for?_
+_You've mentioned "SMT" several times, and the tool is "smt". What does it stand for?_
 
 **It stands for "Satisfiability Modulo Theories". There's a wikipedia [page](https://en.wikipedia.org/wiki/Satisfiability_modulo_theories) that explains more about it.**
 
@@ -142,11 +146,11 @@ _You've mentioned "SMT" several times and the tool is "smt". What does it stand 
 
 _But that doesn't sound like proving the expression?_
 
-**Agreed. But if we change it to "not (a + b = c)", then it will find variable values that make the original expression _false_. So if the expression we pass is a proof obligation, and the solver finds variables that make "not PO" true, then PO is false, which is a counterexample. Similarly, if it can determined that there are absolutely no counterexamples to "not PO", then PO must always be true, which is a proof.**
+**Agreed. But if we change it to "not (a + b = c)", then it will find variable values that make the original expression _false_. So if the expression we pass is a proof obligation, and the solver finds variables that make "not PO" true, then PO is false, which is a counterexample. Similarly, if it can determined that there are absolutely no solutions to "not PO", then PO must _always_ be true, which is a proof.**
 
 _Ah! I see. So you just have to send "not PO" to the solver?_
 
-**Yes. That "just" means translating the PO into the solver's language, called `SMT-LIB`, and also translating any parts of the specification that the obligation uses, like functions and constants referenced. But yes, that's all you have to do. If you use the `-v` option with "smt", it will show you the `SMT-LIB` output:**
+**Yes. That "just" means translating the PO into the solver's language, called [`SMT-LIB`](https://smt-lib.org/), and also translating any parts of the specification that the obligation uses, like functions and constants referenced. But yes, that's all you have to do. If you use the `-v` option with "smt", it will show you the `SMT-LIB` output:**
 
 ```
 > pog    
@@ -250,4 +254,4 @@ _Okay. So you said this is experimental. Is it being actively developed further?
 
 **Yes, this is quite an important tool in the VDMJ suite. So we're trying to extend it to cope with as much of VDM as possible. That's quite hard, but...**
 
-_But having a solid proof worth it!_
+_But having a solid proof is worth it!_
