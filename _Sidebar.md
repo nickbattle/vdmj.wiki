@@ -16,6 +16,7 @@
     - [Operation Obligations](Operation-Obligations)
     - [Loop Invariant Annotations](Loop-Invariant-Annotations)
     - [Combinatorial Testing Guide](Combinatorial-Testing-Guide)
+	- [SMT Solver Integration](Solver-Integration)
 - VDMJ Help for Tool Developers
   - [VDMJ Plugin Architecture](VDMJ-Plugin-Architecture)
   - [VDMJ High Level Design](VDMJ-High-Level-Design)
