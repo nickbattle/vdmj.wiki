@@ -12,7 +12,7 @@ _So it's only partial support at the moment?_
 
 _Can you show me?_
 
-**Of course. If you remember, we had a simple example function that indexed a sequence. We added a precondition to check that the index was within range, and QuickCheck gave us a `MAYBE` result.**
+**Of course. If you remember, we had a [simple example](Using-QuickCheck#maybe-example) function that indexed a sequence. We added a precondition to check that the index was within range, and QuickCheck gave us a `MAYBE` result.**
 
 ```
 > pog
@@ -46,7 +46,7 @@ _So it's `PROVED` now, not `MAYBE`?_
 
 _And presumably the `PROVABLE` cases we had before are provable now too?_
 
-**Yes, hopefully! So if I add the `if i in set inds s then s(i) else 0` clause, that generates a `PROVABLE` from QuickCheck, which we can now prove:**
+**Yes, hopefully! So if I add the [`if i in set inds s then s(i) else 0`](Using-QuickCheck#provable-example) clause, that generates a `PROVABLE` from QuickCheck, which we can now prove:**
 
 ```
 Proof Obligation 2: (Unproved)
@@ -66,7 +66,7 @@ PO #2, PROVED in 0.005s
 
 _And the prover will be able to find counterexamples, if obligations are not provable?_
 
-**Right. For example, if we trim our example back to the original, where the body is simply `s(i)`, then the solver will produce an obvious counterexample:**
+**Right. For example, if we trim our example back to the [original](Using-QuickCheck#original-example), where the body is simply `s(i)`, then the solver will produce an obvious counterexample:**
 
 ```
 > pog

@@ -89,6 +89,7 @@ _But can't the tools do that for me?_
 _Ah, hence the name! I see. So could QuickCheck find a counterexample here?_
 
 **Let's try:**
+<a id="original-example"></a>
 ```
 > qc
 PO #1, FAILED in 0.001s
@@ -166,7 +167,7 @@ _Okay, so I see that the `i` is now a `nat1`, so it's just switched the countere
 _All I can think of is spelling it out... adding a precondition that says the index matches the sequence?_
 
 **Okay let's try that... I'll add a precondition that says `i in set inds s`**
-
+<a id="maybe-example"></a>
 ```
 > pog
 Generated 1 proof obligation:
@@ -190,7 +191,7 @@ _But if there are no counterexamples, it must always be true, surely?_
 
 _Oh. I was hoping we could prove things. That's an important part of using formal specification, right?_
 
-**Yes, if you want very high confidence in your specification, you need to prove its obligations. But that is a non-trivial process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck `MAYBE` is not the same as a proof. It's necessary, but not sufficient.**
+**Yes, if you want very high confidence in your specification, you need to [prove its obligations](Solver-Integration). But that is a non-trivial process in general. The QuickCheck tool is trying to quickly catch the "stupid cases" where you have missed a check or a precondition and so on. That helps improve specifications, but a QuickCheck `MAYBE` is not the same as a proof. It's necessary, but not sufficient.**
 
 _So `qc` can't really prove anything?_
 
@@ -198,9 +199,10 @@ _So `qc` can't really prove anything?_
 
 _But this still only means that it should be provable, not that it is actually proved?_
 
-**Yes. We have to be careful with what we claim about proof. QuickCheck is not a prover/solver and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have good reason to believe that a proof should be easy to find, and the tool may explain how it came to that conclusion. This is very useful, but it is not a formal proof.**
+**Yes. We have to be careful with what we claim about proof. QuickCheck is not a [prover/solver](Solver-Integration) and there are lots of subtle aspects to fully formal proof that the tool cannot analyse. But if we claim an obligation is `PROVABLE` it means we have good reason to believe that a proof should be easy to find, and the tool may explain how it came to that conclusion. This is very useful, but it is not a formal proof.**
 
 **So for example, if I wrap the `s(i)` result in a check, like `if i in set inds s then s(i) else 0`, you get the following:**
+<a id="provable-example"></a>
 ```
 > pog
 Generated 1 proof obligation:
@@ -219,7 +221,7 @@ PO #1, PROVABLE by trivial (i in set (inds s)) in 0.001s
 
 _So why didn't that work with that same clause in the precondition?_
 
-**That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't _quickly_ tell that it matches the simple pattern. A more powerful proof engine would be able to do that though.**
+**That's because the precondition uses `pre_f(s, i)` as the test in the PO. So `qc` can't _quickly_ tell that it matches the simple pattern. A more powerful [proof engine](Solver-Integration) would be able to do that though.**
 
 _And you said that finite types could be checked exhaustively? Does that lead to a provable PO?_
 
